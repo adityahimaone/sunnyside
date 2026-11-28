@@ -1,14 +1,14 @@
 ---
 name: sunnyside-brand-system
-version: 6.0.0
-description: 'Unbounded, single-pass brand identity, design system and multi-effect procedural surface generator (v6.0). Starts with a 7-question Step 0 ask_question scope gate: surface/style (Auto + 7 picks resolving into a 28-contract style library), rail (2 shapes), hero (8 shapes plus 8 composition recipes), mark construction, colour polarity (1 or 2 scopes, binding on toggle and tokens), build scope (Rapid Brand Kit, Full Showcase, or 3-Set Exploration), and add-ons (including Apple-style Dimensional Anatomy Sheets). Uses a unified declarative forge (scripts/forge.mjs), Kuwayama-grade parametric SVG marks with ownable wordmark cuts + 6-mark companion cast, 6-panel 3000x2250 brandkit board, CVD Color Vision Deficiency ΔE_OK safety gates, Anti-AI-Default reflex audits, 5 composable multi-effect surface recipes (print-press, ordered-dither, optical-glass, atmospheric-scrim, dimensional-spec), and seamless handoff to downstream sunnyside-taste-ui, sunnyside-components, and sunnyside-review skills.'
+version: 7.0.0
+description: 'Unbounded, single-pass brand identity, design system and multi-effect procedural surface generator (v7.0). Starts with a 7-question Step 0 ask_question scope gate: surface/style (Auto + 7 picks resolving into a 28-contract style library), rail (2 shapes), hero (8 shapes plus 8 composition recipes), mark construction, colour polarity (1 or 2 scopes, binding on toggle and tokens), build scope (Rapid Brand Kit, Full Showcase, or 3-Set Exploration), and add-ons (including Apple-style Dimensional Anatomy Sheets). Uses a unified declarative forge (scripts/forge.mjs), Kuwayama-grade parametric SVG marks with ownable wordmark cuts + 6-mark companion cast, 6-panel 3000x2250 WebP brandkit board, CVD Color Vision Deficiency ΔE_OK safety gates, Anti-AI-Default mechanical reflex audits, 5 composable multi-effect surface recipes (print-press, ordered-dither, optical-glass, atmospheric-scrim, dimensional-spec), and seamless handoff to downstream sunnyside-taste-ui, sunnyside-components, and sunnyside-review skills.'
 metadata:
   author: adityahimaone
   source: https://github.com/adityahimaone/sunnyside
-  version: '6.0.0'
+  version: '7.0.0'
 ---
 
-# SUNNYSIDE BRAND SYSTEM ENGINE (v6.0 · Unified Declarative Forge · Multi-Effect Engine · CVD & Anti-AI Gates)
+# SUNNYSIDE BRAND SYSTEM ENGINE (v7.0 · Unified Atomic Forge · Mechanical Gates · WebP Boards)
 
 You are a Principal Design Engineer & Brand Architect. Execute with zero looping tasks, zero placeholder copy (`Lorem ipsum` or generic `Acme` filler), zero emoji UI chrome, and flagship-grade visual engineering.
 
@@ -253,15 +253,17 @@ The footer is a second composition derived from the hero shape:
 Instead of writing custom ad-hoc build scripts per case, write a compact `<slug>.brand.json` and run:
 
 ```bash
-node skills/sunnyside-brand-system/scripts/forge.mjs --spec brand/<slug>.brand.json --root . --board --gates
+node skills/sunnyside-brand-system/scripts/forge.mjs --spec brand/<slug>.brand.json --root . --board --register --figma --gates
 ```
 
-In <2 seconds, `forge.mjs`:
+In <2 seconds (atomic temp-dir staging), `forge.mjs`:
 1. Validates schema, computes WCAG contrast, and performs CVD color-blindness simulation.
-2. Generates all 10 brand SVGs + 6 companion cast marks.
-3. Invokes `field-forge.mjs` for the 10 procedural surface recipes (`riso`, `bayer`, `glass`, `mesh`, `scrim`, `anatomy`).
-4. Writes `tokens.json`, `<slug>-tokens.css`, and `DESIGN.md`.
-5. Renders the 3000x2250 6-panel `<slug>-brandkit.png` board and executes static gates.
+2. Generates all 10 brand SVGs + 6 companion cast marks via `scripts/lib/mark-engine.mjs`.
+3. Invokes `scripts/lib/fields.mjs` for procedural surface recipes (`riso`, `bayer`, `glass`, `mesh`, `scrim`, `anatomy`).
+4. Writes `tokens.json`, `<slug>-tokens.css`, and machine-checked `DESIGN.md` (with contrast FAILs + CVD table).
+5. Renders the 3000x2250 6-panel `<slug>-brandkit.webp` board (`--png` on export), registers the case in `cases.ts`/`case-fonts.ts`, and executes static gates.
+
+Use `--peek --hue <0-360> --slug <slug> --name "<Name>"` to check hue separation before authoring, and `--retrofit` to complete legacy `DESIGN.md` files.
 
 ---
 
@@ -269,20 +271,23 @@ In <2 seconds, `forge.mjs`:
 
 Run static verification:
 ```bash
-node skills/sunnyside-brand-system/scripts/gates.mjs --slug <slug>
+node skills/sunnyside-brand-system/scripts/gates.mjs --slug <slug> --root .
+node skills/sunnyside-brand-system/scripts/gates.mjs --all --root .
 node skills/sunnyside-brand-system/scripts/gates.mjs --self-test
+node skills/sunnyside-brand-system/scripts/gates.mjs --check-sync --root .
 ```
 
-The 9 static gates:
+The 10 static gates:
 1. `detach`: score $\ge 70$ vs sibling design systems.
 2. `display face`: unique foundry display face.
 3. `palette`: 100% token parity between `tokens.json` and CSS.
 4. `font`: all `--font-*` aliases declared in layout.
 5. `contrast`: recomputed from hex, matching stated ratios, $\ge 1$ published failing pair.
 6. `cvd`: Deuteranopia & Protanopia safety ($\Delta E_{\text{OK}} \ge 0.045$).
-7. `reflex`: anti-AI-default display face, single/dual scope parity, text-free vector marks.
-8. `assets`: license records for all stock media.
-9. `export`: Figma plugin smoke validation when exported.
+7. `reflex`: mechanical font ban across tokens/CSS/Layout/pages/`*-figma.html`, single/dual scope parity, text-free vector marks.
+8. `manifest`: 10/10 SVGs, 6/6 cast, 3000×2250 WebP ($\le 750\text{ KB}$), `DESIGN.md` contrast+CVD, `cases.ts` + page route, per-case size budget ($\le 3.5\text{ MB}$).
+9. `assets`: license records for all stock media.
+10. `export`: Figma plugin smoke validation when exported.
 
 ---
 

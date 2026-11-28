@@ -127,3 +127,33 @@ export function auditCvdSafety(colorPairs, threshold = 0.045) {
 
   return { pass, results }
 }
+
+/**
+ * Format CVD simulation results as a Markdown section for DESIGN.md.
+ */
+export function formatCvdMarkdown(audit, threshold = 0.045) {
+  const results = audit?.results || []
+  if (!results.length) {
+    return [
+      '## CVD Safety Gate',
+      '',
+      `No chromatic status/accent pairs available for CVD simulation (threshold: ΔE_OK ≥ ${threshold}).`,
+    ].join('\n')
+  }
+  const minDelta = Math.min(...results.map((r) => r.minCvd))
+  const lines = [
+    '## CVD Safety Gate',
+    '',
+    `Deuteranopia, Protanopia, and Tritanopia simulated in OKLab across ${results.length} pair(s) (threshold: ΔE_OK ≥ ${threshold}). Minimum ΔE_OK = **${minDelta.toFixed(3)}** — **${audit.pass ? 'PASS' : 'NON-COLOR INDICATORS REQUIRED'}**.`,
+    '',
+    '| Pair | Deuteranopia ΔE_OK | Protanopia ΔE_OK | Tritanopia ΔE_OK | Min ΔE_OK | Status |',
+    '|---|---:|---:|---:|---:|---|',
+  ]
+  for (const r of results) {
+    lines.push(
+      `| ${r.label} | ${r.dEDeut.toFixed(3)} | ${r.dEProt.toFixed(3)} | ${r.dETrit.toFixed(3)} | ${r.minCvd.toFixed(3)} | ${r.pass ? 'PASS' : 'WARN (use shape/text)'} |`
+    )
+  }
+  return lines.join('\n')
+}
+

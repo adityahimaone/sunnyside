@@ -1,8 +1,8 @@
 # implement-brand-system
 
 The execution half of the brand-system flow. It takes an approved kit and ships
-the proof page, not a new identity. Its rules are fused from the
-[ui-skills audit](../sunnyside-brand-system/references/ui-skills-fusion.md).
+the proof page, not a new identity. Its rules come from
+[`sunnyside-brand-system`](../sunnyside-brand-system/SKILL.md).
 
 ```text
 brief → sunnyside-brand-system → approved kit → implement-brand-system → page
@@ -42,9 +42,7 @@ npx skills add adityahimaone/sunnyside --skill sunnyside-brand-system --full-dep
 ## Files
 
 - `SKILL.md` — inputs, handoff, sequence, recipes, QA gate, fidelity contract.
-- `../sunnyside-brand-system/references/ui-skills-fusion.md` — the audit of the
-  ui-skills registry and the fused rules.
+- `../sunnyside-brand-system/references/styles.md` — 28-contract style library.
+- `../sunnyside-brand-system/references/surfaces.md` — 18 canonical material systems.
 - `../sunnyside-brand-system/templates/` — `design-system.html`, HTML/TSX scaffolds.
-- `../sunnyside-brand-system/references/visual-directions.md` — modern material systems.
-- `../sunnyside-brand-system/references/workspace-contexts.md` — surface selection.
-- `../sunnyside-brand-system/scripts/` — `audit.mjs` and `qa.mjs`.
+- `../sunnyside-brand-system/scripts/` — `gates.mjs` and `qa.mjs`.

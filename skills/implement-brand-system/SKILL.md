@@ -13,8 +13,8 @@ Take the kit, ship the proof. This skill starts **after** the brand decision is
 approved. If the mark, palette, type or one effect is still moving, stop and use
 `sunnyside-brand-system` first.
 
-It is the execution half of the flow, built from the same
-[ui-skills audit](../sunnyside-brand-system/references/ui-skills-fusion.md):
+It is the execution half of the flow, built from the
+[Sunnyside brand system rules](../sunnyside-brand-system/SKILL.md):
 
 ```
 brief → sunnyside-brand-system → approved kit → sunnyside-taste-ui / implement-brand-system → proof page
@@ -104,8 +104,8 @@ palette is a different brand.
 | **Pen** | A `.pen` source already exists | Use `pen-dev`; the code tokens and page are still the product |
 
 Use `templates/design-system.html` for a specimen, `templates/single-page.html`
-for a mockup, `templates/figma-doc.html` (generated via `scripts/figma-html.mjs`)
-for the 8-sheet white-background Convertible Figma / HTML-to-Design sheet at
+for a mockup, `scripts/figma-html.mjs` for the 8-sheet white-background
+Convertible Figma / HTML-to-Design sheet at
 `public/brand/<slug>/<slug>-figma.html`, and `templates/case-page.tsx` for a case
 route. Always link to `/brand/<slug>/<slug>-figma.html` in the Hero and Footer of
 the showcase page. Copy them; do not rebuild a page shell. If the host has no
@@ -296,14 +296,13 @@ Routes — only if the host has a router:
 - If there is no route (standalone HTML, Storybook, pen), skip this block and
   report **Not applicable**; do not create empty metadata or a sitemap.
 
-Read `sunnyside-brand-system/references/workspace-contexts.md` for the full
-context matrix.
+Read `sunnyside-brand-system/references/styles.md` and `sunnyside-brand-system/references/surfaces.md` for the full
+surface & context matrix.
 
 Optional QA (skipped by default when `"Skip Audit & E2E Tests (Test Later)"` is chosen to save API tokens; run only when requested, or print these commands for the user to run later):
 
 ```bash
 node <path-to-sunnyside-brand-system>/scripts/gates.mjs --slug <slug>
-node <path-to-sunnyside-brand-system>/scripts/audit.mjs --manifest audit.json
 node <path-to-sunnyside-brand-system>/scripts/qa.mjs \
   --url <the surface URL or file:// path> \
   --out docs/screenshots --name <slug> --quick
@@ -375,14 +374,11 @@ print, add PDF/PNG + rules. Keep generated output generated.
 ## References
 
 - `sunnyside-brand-system/SKILL.md` — the brand decision and handoff.
-- `sunnyside-brand-system/references/ui-skills-fusion.md` — the audit and fused
-  rules behind this skill.
-- `sunnyside-brand-system/references/visual-directions.md` — modern material systems.
-- `sunnyside-brand-system/references/workspace-contexts.md` — app, docs, portfolio,
-  standalone, Storybook, pen, print.
-- `sunnyside-brand-system/references/design-systems.md` — shadcn/Radix, forms.
-- `sunnyside-brand-system/references/typography.md` — type gate.
-- `sunnyside-brand-system/references/verification.md` — ship checklist.
+- `sunnyside-brand-system/references/styles.md` — 28-contract style library, aliases, and scoped overrides.
+- `sunnyside-brand-system/references/surfaces.md` — 18 canonical nine-slot material contracts.
+- `sunnyside-brand-system/references/form-theming.md` — accessible form recipes per surface contract.
+- `sunnyside-brand-system/references/craft-bar.md` — typography, mark discipline, and craft bar.
+- `sunnyside-brand-system/references/gates.md` — static gates and verification checklist.
 - `pen-dev/SKILL.md` — if the source is a `.pen`.
 - `sunnyside-brand-system/templates/` — `design-system.html`, `single-page.html`,
   `case-page.tsx`, `brandkit.html`.

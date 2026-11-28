@@ -235,6 +235,12 @@ const isPlaceholder = (value) => {
 function compare(newRaw, refRaw, refName) {
   const newTokens = normalize(newRaw)
   const refTokens = normalize(refRaw)
+  if (newRaw?.meta?.inherits && String(newRaw.meta.inherits).toLowerCase() === String(refName).toLowerCase()) {
+    return { ref: refName, score: 100, hard: [], soft: [`inherits from ${refName} (parent-child exemption)`], evidence: [], parts: { hue: 25, value: 15, material: 15, geometry: 15, type: 10, structure: 10, copy: 10 } }
+  }
+  if (refRaw?.meta?.inherits && String(refRaw.meta.inherits).toLowerCase() === String(newTokens.meta.name || '').toLowerCase()) {
+    return { ref: refName, score: 100, hard: [], soft: [`${refName} inherits from this system (parent-child exemption)`], evidence: [], parts: { hue: 25, value: 15, material: 15, geometry: 15, type: 10, structure: 10, copy: 10 } }
+  }
   const hard = []
   const soft = []
   const evidence = []
@@ -513,8 +519,8 @@ if (scanDir) {
     )
   }
   const failed = rows.some((r) => r.hard.length || r.score < min)
-  process.exit(failed ? 1 : 0)
-}
+  process.exitCode = failed ? 1 : 0
+} else {
 
 const newPath = one('new', null)
 const refPaths = many('ref')
@@ -556,4 +562,5 @@ if (asJson) {
   else console.log('')
 }
 
-process.exit(hardFails.length || worst.score < min ? 1 : 0)
+process.exitCode = hardFails.length || worst.score < min ? 1 : 0
+}

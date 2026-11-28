@@ -54,17 +54,16 @@ test('multi-ramp archetype uses primaryAccent rather than colliding on every dis
   assert.equal(res.results[0].parts.hue, 25)
 })
 
-test('init-system.mjs supports --archetype and --modules in --peek mode', () => {
+test('forge.mjs supports --peek mode for OKLCH hue-seed collision check', () => {
   const r = tmp()
-  const res = run('init-system.mjs', [
+  const res = run('forge.mjs', [
+    '--peek',
     '--slug', 'meridian',
     '--name', 'Meridian',
     '--hue', '210',
-    '--archetype', 'multi-ramp',
-    '--modules', 'forms,cast,apps',
     '--root', r,
-    '--peek',
   ])
   assert.equal(res.code, 0)
   assert.match(res.out, /Meridian/)
+  assert.match(res.out, /"hue": 210/)
 })
