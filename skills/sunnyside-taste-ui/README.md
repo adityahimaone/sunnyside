@@ -1,20 +1,20 @@
-# sunnyside-taste-ui
+# sunnyside-taste-ui (v2.0.0)
 
-**Post-Brand Landing Pages, Web Apps & Living Faux-UI Stages**
+**Post-Brand Landing Pages, Web Apps, Motion Craft & Measured Browser QA**
 
-`sunnyside-taste-ui` is the downstream skill invoked after `sunnyside-brand-system`. It ingests an approved brand kit (`tokens.json`, `<slug>-tokens.css`, `DESIGN.md`, `public/brand/<slug>/`) and builds production landing pages, web applications, marketing showcases, and interactive product stages.
+`sunnyside-taste-ui` ingests an approved v7.0 Sunnyside brand kit (`tokens.json`, `<slug>-tokens.css`, `DESIGN.md`, `public/brand/<slug>/`) and ships production interfaces verified by a zero-dependency Node 22 + CDP browser QA suite.
 
-## What it does
+## What's New in v2.0.0
 
-1. **Zero-Drift Brand Ingestion**: Strictly binds to the approved OKLCH tokens and chosen surface contract (#1–#28).
-2. **Business-Kind Routing**: Chooses the appropriate visual idioms, macrostructures, and interaction physics for software/AI, hardware, creative studios, places/hospitality, and editorial projects.
-3. **Living Product Stages (`stageshow`)**: Embeds real interactive faux-UI stages (`Window`, `Phone`, `Terminal`, `Receipt`) with real domain data and cursor choreography instead of generic screenshots.
-4. **Anti-Slop Floor Enforcement**: Rejects cliché SaaS eyebrows, unmeasured scrims, nested cards, and unconstrained headlines.
-5. **Deterministic Scaffolder (`scripts/scaffold-ui.mjs`)**: Scaffolds a complete token-wired React/CSS Modules or standalone HTML skeleton in seconds.
+1. **Measured Browser QA Suite (`scripts/`)**: `inspect.mjs` (1440/1024/768/390/375 + 844×390 landscape, light+dark contrast, 200% zoom, reduced motion), `lint.mjs` (zero-drift + Emil 11-row motion checklist + soft-button-radius ban), `copy-lint.mjs`, `perf.mjs`, `shoot.mjs`, `consistency.mjs`, and `gate.mjs` (max 3 rounds, 14-pass Awwwards-weighted score).
+2. **Art Direction & Copy Discipline (`references/taste-rules.md`)**: Subject inventory, `"On this page, X becomes Y"` + Competitor Test, claims-with-proof, pre-markup copy deck, One Live Thing (`[data-live-thing]`), Fullness, Adapted Imagery Floor, and Numeric Craft Laws.
+3. **Motion & Interaction Craft (`references/motion.md`)**: Frequency/purpose framework, custom curves, `< 300ms` UI cap, `clip-path: inset()` patterns, `@starting-style`, origin-aware popovers, spring/gesture rules, and tiered `prefers-reduced-motion`.
+4. **Layout, Dials & Design Records**: 11 hero layouts (`data/hero-layouts.json`), 17 motion presets (`data/gsap-presets.json`), `--variance / --motion / --density` dials, auto stack detection, and persisted `design-system/<slug>/MASTER.md`.
+5. **Asset & Reference Helpers**: `search-ref.mjs`, `icons.mjs`, `photos.mjs`, `effects.mjs`, `moments.mjs`.
 
-## Usage
+## Quick Start
 
 ```bash
-# Scaffold a landing page skeleton for a brand
-node skills/sunnyside-taste-ui/scripts/scaffold-ui.mjs --slug tavola --kind hospitality --out features/tavola/landing
+node skills/sunnyside-taste-ui/scripts/scaffold-ui.mjs --slug ledger --root . --infer
+node skills/sunnyside-taste-ui/scripts/gate.mjs dist/landing-page/ledger/index.html --slug ledger --kind software --source src/pages/landing-page/ledger.astro,src/features/ledger/ledger-landing.css --brand-root . --root dist --record design-system/ledger/MASTER.md
 ```

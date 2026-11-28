@@ -1,0 +1,27 @@
+{
+  "astro": {
+    "detect": ["astro.config.mjs", "astro.config.ts", "package.json#astro"],
+    "routePattern": "src/pages/landing-page/<slug>.astro",
+    "stylePattern": "src/features/<slug>/<slug>-landing.css",
+    "fontRegistration": "src/data/case-fonts.ts",
+    "notes": "Zero JS shipped by default; use scoped <script> for the One Live Thing and theme toggle."
+  },
+  "nextjs": {
+    "detect": ["next.config.ts", "next.config.mjs", "package.json#next"],
+    "routePattern": "app/<slug>/page.tsx",
+    "stylePattern": "features/<slug>/landing/landing.module.css",
+    "notes": "Keep server components by default; isolate interactive live-thing and Act cursor inside a 'use client' leaf."
+  },
+  "react-vite": {
+    "detect": ["vite.config.ts", "package.json#react"],
+    "routePattern": "src/pages/<Slug>Landing.tsx",
+    "stylePattern": "src/features/<slug>/<slug>-landing.module.css",
+    "notes": "Import <slug>-tokens.css in app entry or page wrapper."
+  },
+  "html": {
+    "detect": ["fallback when no framework package.json is found"],
+    "routePattern": "index.html",
+    "stylePattern": "inline <style> wired to <link rel=\"stylesheet\" href=\"/brand/<slug>/<slug>-tokens.css\">",
+    "notes": "Serve over 127.0.0.1 via inspect.mjs (never file://)."
+  }
+}

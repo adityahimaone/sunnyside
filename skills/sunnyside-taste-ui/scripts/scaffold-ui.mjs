@@ -1,30 +1,34 @@
 #!/usr/bin/env node
 /**
- * scaffold-ui.mjs — Deterministic Landing Page & Faux-UI Scaffolder
+ * scaffold-ui.mjs — v2.0 Brand-Aware Scaffolder & Design Record Persister
  *
- * Reads features/<slug>/tokens.json and scaffolds a token-wired React/CSS Modules
- * or standalone HTML page matching the brand's surface contract and macrostructure.
+ * Reads tokens.json (via lib/tokens.mjs), auto-detects stack, optionally persists
+ * design-system/<slug>/MASTER.md (skip-if-exists unless --force), and scaffolds
+ * zero-drift Astro, Next.js TSX, or standalone HTML landing starters.
  *
  * Usage:
- *   node skills/sunnyside-taste-ui/scripts/scaffold-ui.mjs --slug <slug> [--kind software|hardware|hospitality|editorial] [--out <dir>] [--html]
+ *   node scripts/scaffold-ui.mjs --slug <slug> [--kind software|hardware|studio|place|editorial]
+ *     [--hero product|split|editorial|place] [--variance 6] [--motion 5] [--density 6]
+ *     [--idea "..."] [--persist] [--page <name>] [--force] [--out <dir>] [--html] [--infer] [--root .]
  */
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { inferGateDefaults, readBrandKit } from './lib/tokens.mjs'
 
 const args = process.argv.slice(2)
-const flag = (name, fallback) => {
-  const i = args.indexOf(`--${name}`)
-  return i === -1 ? fallback : args[i + 1]
+const flag = (n, fb) => {
+  const i = args.indexOf(`--${n}`)
+  return i === -1 ? fb : args[i + 1]
 }
-const has = (name) => args.includes(`--${name}`)
+const has = (n) => args.includes(`--${n}`)
 
 if (has('help') || !args.length) {
   console.log(`
-Sunnyside Taste UI Scaffolder
+Sunnyside Taste UI Scaffolder (v2.0)
 Usage:
-  node scaffold-ui.mjs --slug <slug> [--kind software|hardware|hospitality|editorial] [--out <dir>] [--html] [--root .]
+  node scripts/scaffold-ui.mjs --slug <slug> [--kind <kind>] [--hero <id>] [--variance 1-10] [--motion 1-10] [--density 1-10]
+    [--idea "..."] [--persist] [--page <name>] [--force] [--out <dir>] [--html] [--infer] [--root .]
 `)
   process.exit(0)
 }
@@ -36,433 +40,191 @@ if (!slug) {
   process.exit(1)
 }
 
-const kind = flag('kind', 'software')
-const outDir = resolve(root, flag('out', join('features', slug, 'landing')))
-const isHtml = has('html')
-
-// Resolve tokens.json
-const candidateTokens = [
-  join(root, 'features', slug, 'tokens.json'),
-  join(root, 'features', 'design-system', 'tokens.json'),
-  join(root, 'public', 'brand', slug, 'tokens.json'),
-]
-const tokenPath = candidateTokens.find(existsSync)
-if (!tokenPath) {
-  console.error(`scaffold-ui: tokens.json not found for slug "${slug}". Run brand forge first.`)
-  process.exit(1)
+const inferred = inferGateDefaults(root, slug)
+if (has('infer')) {
+  console.log(JSON.stringify(inferred, null, 2))
+  process.exit(0)
 }
 
-const tokens = JSON.parse(await readFile(tokenPath, 'utf8'))
-const meta = tokens.meta || {}
-const brandName = meta.name || slug
-const ns = meta.namespace || `--${slug.slice(0, 2)}-`
+const kit = readBrandKit(root, slug)
+const kind = flag('kind', inferred.kind)
+const hero = flag('hero', inferred.heroLayout)
+const stack = has('html') ? 'html' : flag('stack', inferred.stack)
+const variance = Number(flag('variance', String(inferred.dials.variance)))
+const motion = Number(flag('motion', String(inferred.dials.motion)))
+const density = Number(flag('density', String(inferred.dials.density)))
+const idea = flag('idea', `On this page, ${kit.name} becomes ${kit.essence || 'a living proof instrument'}.`)
+const ns = kit.namespace
 
+const padBlock = density >= 8 ? '64px' : density <= 3 ? '128px' : '96px'
+
+// Persist MASTER.md (+ optional pages/<page>.md) with skip-if-exists / --force rule
+if (has('persist')) {
+  const dsDir = join(root, 'design-system', slug)
+  const masterPath = join(dsDir, 'MASTER.md')
+  await mkdir(dsDir, { recursive: true })
+  if (existsSync(masterPath) && !has('force')) {
+    console.log(`scaffold-ui: skipped existing ${masterPath} (pass --force to overwrite)`)
+  } else {
+    const masterMd = `# ${kit.name} — Landing Design Record (v2.0)
+
+- **Slug:** \`${slug}\` · **Kind:** \`${kind}\` · **Hero:** \`${hero}\` · **Stack:** \`${stack}\`
+- **Surface Contract:** ${kit.surface} · **Polarity:** ${kit.polarity} · **Namespace:** \`${ns}\`
+- **Dials:** \`--variance ${variance}\` · \`--motion ${motion}\` · \`--density ${density}\`
+- **Fonts:** Display \`${kit.fonts.display}\` · Reading \`${kit.fonts.reading}\` · Mono \`${kit.fonts.mono}\`
+
+## Idea Sentence
+> ${idea}
+
+## Subject Inventory (8–12 items)
+1. ${kit.name} primary mark & lockup (\`/brand/${slug}/mark.svg\`)
+2. ${kit.primitives.slice(0, 4).map((p) => p.name).join(', ')} token palette
+3. Domain-specific live interactive specimen (\`[data-live-thing]\`)
+4. Measured contrast failures documented honestly (${kit.contrastFails.length} fail pair(s))
+
+## Claims With Proof
+| Section | Claim | Proof |
+|---|---|---|
+| 01 Hero | Core capability stated in <= 2 lines | Interactive \`[data-live-thing]\` in first screen |
+| 02 Ledger | Real operational metrics | Tabular spec table (\`tabular-nums\`) |
+| 03 Close | Zero-drift brand provenance | Token sheet & close band |
+
+## Copy Deck
+- **H1:** ${kit.name} built to specification.
+- **Lede:** ${kit.essence || 'Measured tokens, honest contrast, and zero decorative filler.'}
+- **Primary CTA:** Open ${kit.name} console
+`
+    await writeFile(masterPath, masterMd, 'utf8')
+    console.log(`scaffold-ui: persisted ${masterPath}`)
+  }
+
+  const pageName = flag('page', '')
+  if (pageName) {
+    const pagesDir = join(dsDir, 'pages')
+    const pagePath = join(pagesDir, `${pageName}.md`)
+    await mkdir(pagesDir, { recursive: true })
+    if (existsSync(pagePath) && !has('force')) {
+      console.log(`scaffold-ui: skipped existing ${pagePath} (pass --force to overwrite)`)
+    } else {
+      await writeFile(pagePath, `# ${kit.name} — Page Override (${pageName})\n\n- **Kind:** ${kind}\n- **Hero:** ${hero}\n- **Dials:** variance=${variance}, motion=${motion}, density=${density}\n`, 'utf8')
+      console.log(`scaffold-ui: persisted ${pagePath}`)
+    }
+  }
+}
+
+const outDir = resolve(root, flag('out', join('features', slug, 'landing')))
 await mkdir(outDir, { recursive: true })
 
-if (isHtml) {
-  // Generate standalone HTML
-  const htmlContent = `<!DOCTYPE html>
+const zeroDriftCss = `.page {
+  background: var(${ns}surface-page);
+  color: var(${ns}text-primary);
+  min-height: 100vh;
+  font-family: var(${ns}font-reading);
+}
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+.page :focus-visible {
+  outline: 2px solid var(${ns}accent);
+  outline-offset: 3px;
+}
+.hero {
+  padding-block: ${padBlock};
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.headline {
+  font-family: var(${ns}font-display);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  background: var(${ns}accent);
+  color: var(${ns}surface-page);
+  border-radius: var(${ns}radius-sm, 0px);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btnPrimary:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btnPrimary:hover {
+    transform: translateY(-1px);
+  }
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btnPrimary { transition: background-color 140ms ease; }
+  .btnPrimary:active, .btnPrimary:hover { transform: none; }
+}
+`
+
+if (stack === 'html') {
+  const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${brandName} — Living Interface</title>
-  <link rel="stylesheet" href="/brand/${slug}/${slug}-tokens.css">
-  <style>
-    :root {
-      --font-display: ${tokens.type?.[0]?.value || 'system-ui'};
-      --font-reading: ${tokens.type?.[1]?.value || 'system-ui'};
-      --font-mono: ${tokens.type?.[2]?.value || 'monospace'};
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(${ns}surface-page, #faf7f2);
-      color: var(${ns}text-primary, #111111);
-      font-family: var(--font-reading);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    header.nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: color-mix(in oklab, var(${ns}surface-page, #faf7f2) 90%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 8%, transparent);
-      padding: 16px 0;
-    }
-    .navInner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brandTitle {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 18px;
-    }
-    .hero {
-      padding: 96px 0 64px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: center;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(40px, 5.5vw, 72px);
-      line-height: 0.96;
-      letter-spacing: -0.03em;
-      max-width: 18ch;
-      margin-bottom: 24px;
-    }
-    .hero p {
-      font-size: 18px;
-      max-width: 46ch;
-      margin-bottom: 32px;
-      color: var(${ns}text-primary, #111);
-    }
-    .ctaButton {
-      display: inline-block;
-      background: var(${ns}accent, #d84b2a);
-      color: #fff;
-      padding: 12px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .ctaButton:active {
-      transform: scale(0.97);
-    }
-    .fauxStage {
-      background: var(${ns}surface-plate, #ffffff);
-      border: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 12%, transparent);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.08);
-    }
-    .metricLedger {
-      padding: 64px 0;
-      border-top: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 12%, transparent);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-    .metricItem dt {
-      font-size: 13px;
-      color: color-mix(in oklab, var(${ns}text-primary, #111) 62%, transparent);
-      margin-bottom: 6px;
-    }
-    .metricItem dd {
-      font-size: 28px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    footer.receipt {
-      border-top: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 16%, transparent);
-      padding: 48px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 14px;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${kit.name} — Living Interface</title>
+  <link rel="stylesheet" href="/brand/${slug}/${slug}-tokens.css" />
+  <style>${zeroDriftCss}</style>
 </head>
-<body>
-  <header class="nav">
-    <div class="wrap navInner">
-      <div class="brandTitle">${brandName}</div>
-      <a href="#action" class="ctaButton" style="padding: 6px 16px; font-size: 14px;">Open Console</a>
-    </div>
-  </header>
-
-  <main class="wrap">
+<body class="page">
+  <header class="wrap"><a href="#main">${kit.name}</a></header>
+  <main id="main" class="wrap">
     <section class="hero">
       <div>
-        <h1>Built for deep operations.</h1>
-        <p>${meta.promise || meta.essence || 'A living interface engineered with zero drift, verified contrast, and tactile physical physics.'}</p>
-        <a href="#action" class="ctaButton">Explore the Platform &rarr;</a>
+        <h1 class="headline">${kit.name} built to specification.</h1>
+        <p>${kit.essence || 'Zero-drift tokens and measured contrast.'}</p>
+        <a class="btnPrimary" href="#live">Inspect live stage</a>
       </div>
-      <div class="fauxStage">
-        <div style="font-family: var(--font-mono); font-size: 12px; color: var(${ns}accent, #d84b2a); margin-bottom: 12px;">ACTIVE CLUSTER &middot; 48ms</div>
-        <div style="height: 180px; display: grid; place-items: center; border: 1px dashed color-mix(in oklab, var(${ns}text-primary, #111) 18%, transparent); border-radius: 8px;">
-          <span>Living Product Stage</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="metricLedger">
-      <dl class="metricItem"><dt>Active nodes</dt><dd>1,024</dd></dl>
-      <dl class="metricItem"><dt>P99 Latency</dt><dd>0.84ms</dd></dl>
-      <dl class="metricItem"><dt>Availability</dt><dd>99.995%</dd></dl>
-      <dl class="metricItem"><dt>Telemetry points</dt><dd>14.2M/s</dd></dl>
+      <div id="live" data-live-thing data-faux-ui>Interactive ${kit.name} stage</div>
     </section>
   </main>
-
-  <footer class="receipt wrap">
-    <div>${brandName} &middot; Field Manual 2026</div>
-    <div>Zero AI-defaults &middot; Pure brand tokens</div>
-  </footer>
+  <footer class="wrap"><span>${kit.name} · ${kit.surface}</span></footer>
 </body>
 </html>
 `
-  const htmlFile = join(outDir, 'index.html')
-  await writeFile(htmlFile, htmlContent, 'utf8')
-  console.log(`scaffold-ui: written standalone HTML → ${htmlFile}`)
+  await writeFile(join(outDir, 'index.html'), html, 'utf8')
+  console.log(`scaffold-ui: written HTML → ${join(outDir, 'index.html')}`)
 } else {
-  // Scaffolding Next.js React TSX + CSS Modules
-  const tsxContent = `import React from 'react'
+  const tsx = `import React from 'react'
 import styles from './landing.module.css'
 
-export function ${brandName.replace(/[^a-zA-Z0-9]/g, '')}LandingPage() {
+export function ${kit.name.replace(/[^a-zA-Z0-9]/g, '')}Landing() {
   return (
     <div className={styles.page}>
-      <header className={styles.nav}>
-        <div className={styles.wrap}>
-          <div className={styles.navInner}>
-            <div className={styles.brandTitle}>${brandName}</div>
-            <a href="#action" className={styles.ctaButtonSm}>Console &rarr;</a>
-          </div>
-        </div>
-      </header>
-
-      <main className={styles.wrap}>
+      <main id="main" className={styles.wrap}>
         <section className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <h1 className={styles.headline}>Built for deep operations.</h1>
-            <p className={styles.lede}>
-              ${meta.promise || meta.essence || 'Engineered with zero drift, verified contrast, and tactile physical physics.'}
-            </p>
-            <div className={styles.actionRow}>
-              <a href="#action" className={styles.ctaButton}>Get Started &rarr;</a>
-              <a href="#docs" className={styles.linkPlain}>Read the spec &rarr;</a>
-            </div>
+          <div>
+            <h1 className={styles.headline}>${kit.name} built to specification.</h1>
+            <p>${kit.essence || 'Zero-drift tokens and measured contrast.'}</p>
+            <a className={styles.btnPrimary} href="#live">Inspect live stage</a>
           </div>
-
-          <div className={styles.stageSlot}>
-            <div className={styles.fauxWindow}>
-              <div className={styles.stageTitlebar}>
-                <span className={styles.dot} />
-                <span className={styles.dot} />
-                <span className={styles.dot} />
-                <span className={styles.stagePath}>cluster.app / live</span>
-              </div>
-              <div className={styles.stageInner}>
-                <div className={styles.stageBadge}>Operational &middot; 0.4ms</div>
-                <div className={styles.stagePlaceholder}>Live telemetry stage</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.ledger}>
-          <dl className={styles.ledgerCell}><dt>Active nodes</dt><dd>1,024</dd></dl>
-          <dl className={styles.ledgerCell}><dt>P99 Latency</dt><dd>0.84ms</dd></dl>
-          <dl className={styles.ledgerCell}><dt>Availability</dt><dd>99.995%</dd></dl>
-          <dl className={styles.ledgerCell}><dt>Throughput</dt><dd>14.2 GB/s</dd></dl>
+          <div id="live" data-live-thing data-faux-ui>Interactive ${kit.name} stage</div>
         </section>
       </main>
-
-      <footer className={styles.footer}>
-        <div className={styles.wrap}>
-          <div className={styles.footerInner}>
-            <span>${brandName} &middot; Shipped 2026</span>
-            <span>Verified WCAG AA &middot; Zero slop</span>
-          </div>
-        </div>
-      </footer>
+      <footer className={styles.wrap}><span>${kit.name} · ${kit.surface}</span></footer>
     </div>
   )
 }
 `
-
-  const cssContent = `.page {
-  background: var(${ns}surface-page, #faf7f2);
-  color: var(${ns}text-primary, #111111);
-  min-height: 100vh;
-  font-family: var(${ns}font-reading, sans-serif);
-}
-
-.wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: color-mix(in oklab, var(${ns}surface-page, #faf7f2) 90%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 8%, transparent);
-  padding: 16px 0;
-}
-
-.navInner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brandTitle {
-  font-family: var(${ns}font-display, sans-serif);
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.hero {
-  padding: 96px 0 64px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
-}
-
-.headline {
-  font-family: var(${ns}font-display, sans-serif);
-  font-size: clamp(38px, 5.2vw, 68px);
-  line-height: 0.96;
-  letter-spacing: -0.03em;
-  max-width: 18ch;
-  margin-bottom: 24px;
-}
-
-.lede {
-  font-size: 18px;
-  max-width: 46ch;
-  line-height: 1.55;
-  margin-bottom: 32px;
-}
-
-.actionRow {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.ctaButton {
-  background: var(${ns}accent, #d84b2a);
-  color: #fff;
-  padding: 12px 28px;
-  border-radius: var(${ns}radius-sm, 8px);
-  text-decoration: none;
-  font-weight: 600;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ctaButton:active {
-  transform: scale(0.97);
-}
-
-.ctaButtonSm {
-  background: var(${ns}accent, #d84b2a);
-  color: #fff;
-  padding: 6px 16px;
-  border-radius: var(${ns}radius-sm, 8px);
-  text-decoration: none;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-
-.linkPlain {
-  color: var(${ns}text-primary, #111);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.fauxWindow {
-  background: var(${ns}surface-plate, #ffffff);
-  border: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 12%, transparent);
-  border-radius: var(${ns}radius-lg, 16px);
-  overflow: hidden;
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.08);
-}
-
-.stageTitlebar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  background: color-mix(in oklab, var(${ns}surface-plate, #fff) 94%, var(${ns}text-primary, #000));
-  border-bottom: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 8%, transparent);
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(${ns}text-primary, #111) 24%, transparent);
-}
-
-.stagePath {
-  font-family: var(${ns}font-mono, monospace);
-  font-size: 11px;
-  margin-left: 12px;
-  color: color-mix(in oklab, var(${ns}text-primary, #111) 60%, transparent);
-}
-
-.stageInner {
-  padding: 24px;
-}
-
-.stageBadge {
-  font-family: var(${ns}font-mono, monospace);
-  font-size: 11.5px;
-  color: var(${ns}accent, #d84b2a);
-  margin-bottom: 16px;
-}
-
-.stagePlaceholder {
-  height: 200px;
-  display: grid;
-  place-items: center;
-  border: 1px dashed color-mix(in oklab, var(${ns}text-primary, #111) 16%, transparent);
-  border-radius: 8px;
-  font-size: 14px;
-  color: color-mix(in oklab, var(${ns}text-primary, #111) 60%, transparent);
-}
-
-.ledger {
-  padding: 64px 0;
-  border-top: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 12%, transparent);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-}
-
-.ledgerCell dt {
-  font-size: 13px;
-  color: color-mix(in oklab, var(${ns}text-primary, #111) 62%, transparent);
-  margin-bottom: 6px;
-}
-
-.ledgerCell dd {
-  font-size: 28px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.footer {
-  border-top: 1px solid color-mix(in oklab, var(${ns}text-primary, #111) 16%, transparent);
-  padding: 48px 0;
-}
-
-.footerInner {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  color: color-mix(in oklab, var(${ns}text-primary, #111) 75%, transparent);
-}
-`
-
-  await writeFile(join(outDir, 'landing.tsx'), tsxContent, 'utf8')
-  await writeFile(join(outDir, 'landing.module.css'), cssContent, 'utf8')
-  console.log(`scaffold-ui: written React landing page → ${join(outDir, 'landing.tsx')}`)
+  await writeFile(join(outDir, 'landing.tsx'), tsx, 'utf8')
+  await writeFile(join(outDir, 'landing.module.css'), zeroDriftCss, 'utf8')
+  console.log(`scaffold-ui: written React starter → ${join(outDir, 'landing.tsx')}`)
 }

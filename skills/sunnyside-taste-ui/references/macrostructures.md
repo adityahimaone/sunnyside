@@ -71,7 +71,23 @@ A great interface is defined by its narrative macrostructure, not by swapping ac
 
 ---
 
-## 6. The Floor: Non-Negotiable Layout Discipline
+## 6. Hero Layouts (11 Tested Variants) & Design Dials
+
+Choose **by fit** from the brand kit's surface contract (query via `scripts/search-ref.mjs --domain hero`):
+`split` · `centred` · `product` · `photo` · `place` · `collage` · `editorial` · `word` · `film` · `statement` · `triptych`.
+
+Every hero must pass the **long-headline stress test** (`<= 2` lines at `1440px`, `1024px`, and `390px`) and derive its remaining sections from `Claims With Proof` (delete any section with no distinct claim).
+
+### Design Dials (`--variance / --motion / --density`, 1–10)
+| Dial | 1–3 (Low) | 4–7 (Mid) | 8–10 (High) |
+|---|---|---|---|
+| `--variance` | Centred / single-column calm | Balanced split / product stage | Bold asymmetric bento / editorial |
+| `--motion` | Subtle press + hover (`<=180ms`) | Clip-path + stagger + tab pill | Choreographed scroll/Act stage |
+| `--density` | Spacious (`128px` section blocks) | Standard (`96px` section blocks) | Dense ledger (`64px` blocks, compact tables) |
+
+---
+
+## 7. The Floor: Non-Negotiable Layout Discipline
 
 1. **One Section Per Screen**: Every major section should hold focus for a standard `1440×900` laptop viewport.
 2. **Equal Edge Margins**: Container left and right margins must be mathematically identical.
