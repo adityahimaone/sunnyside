@@ -9,7 +9,8 @@
  *   node scripts/brandkit-board.mjs --slug <slug> [--root .] [--png] [--browser]
  *   node scripts/brandkit-board.mjs --retrofit [--root .] [--slug <slug>]
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -24,7 +25,15 @@ const esc = (s) =>
     .replaceAll('"', '&quot;')
 
 async function loadSharp(root) {
-  for (const base of [root, process.cwd(), '/Users/adityahimawan/Development/design-system']) {
+  const here = dirname(fileURLToPath(import.meta.url))
+  const candidates = [
+    root,
+    process.cwd(),
+    resolve(here, '../../..'),
+    resolve(here, '../../../..'),
+    '/Users/adityahimawan/Development/design-system',
+  ]
+  for (const base of [...new Set(candidates)]) {
     const pkg = join(base, 'package.json')
     if (existsSync(pkg)) {
       try {
@@ -32,8 +41,19 @@ async function loadSharp(root) {
         return req('sharp')
       } catch {}
     }
+    const directMod = join(base, 'node_modules', 'sharp', 'package.json')
+    if (existsSync(directMod)) {
+      try {
+        const req = createRequire(directMod)
+        return req('sharp')
+      } catch {}
+    }
   }
-  return (await import('sharp')).default
+  try {
+    return (await import('sharp')).default
+  } catch {
+    return null
+  }
 }
 
 function extractInnerSvg(svgText) {
@@ -303,6 +323,28 @@ export async function renderBrandkitBoard({ slug, root = '.', tokensPath = '', b
   if (writeHtml || useBrowser) writeFileSync(htmlOut, html, 'utf8')
 
   const sharp = await loadSharp(resolvedRoot)
+  if (!sharp && !useBrowser) {
+    // Fallback when sharp is absent: try Chrome/Brave headless + cwebp if available
+    const chrome = [
+      process.env.CHROME_PATH,
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+      '/usr/bin/google-chrome',
+      '/usr/bin/chromium',
+      '/usr/bin/chromium-browser',
+    ].find((p) => p && existsSync(p))
+    if (chrome) {
+      if (!writeHtml) writeFileSync(htmlOut, html, 'utf8')
+      const tmpPng = outPng
+      try {
+        execFileSync(chrome, ['--headless=new', '--disable-gpu', '--window-size=1500,1125', '--force-device-scale-factor=2', `--screenshot=${tmpPng}`, pathToFileURL(htmlOut).href], { stdio: 'ignore' })
+        execFileSync('cwebp', ['-quiet', '-q', '86', '-resize', '3000', '2250', tmpPng, '-o', outWebp], { stdio: 'ignore' })
+        if (!emitPng && existsSync(tmpPng)) unlinkSync(tmpPng)
+        return { outWebp, width: 3000, height: 2250 }
+      } catch {}
+    }
+    throw new Error("Board rasterization requires 'sharp' (run `npm install --no-save sharp` or install inside the workspace) or Chrome + cwebp.")
+  }
   if (useBrowser) {
     const { chromium } = await import('playwright')
     const sysChrome = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser'].find((p) => existsSync(p))
@@ -312,8 +354,14 @@ export async function renderBrandkitBoard({ slug, root = '.', tokensPath = '', b
     await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]))
     const pngBuf = await page.locator('body').screenshot({ type: 'png' })
     await browser.close()
-    await sharp(pngBuf).webp({ quality: 86 }).toFile(outWebp)
-    if (emitPng) writeFileSync(outPng, pngBuf)
+    if (!sharp) {
+      writeFileSync(outPng, pngBuf)
+      execFileSync('cwebp', ['-quiet', '-q', '86', '-resize', '3000', '2250', outPng, '-o', outWebp], { stdio: 'ignore' })
+      if (!emitPng && existsSync(outPng)) unlinkSync(outPng)
+    } else {
+      await sharp(pngBuf).webp({ quality: 86 }).toFile(outWebp)
+      if (emitPng) writeFileSync(outPng, pngBuf)
+    }
   } else {
     const svg = buildBoardSvg({ slug, tk, pal, fonts, castItems, heroDataUri, lockupSvg, markSvg, compactSvg, passesCount, failsCount, minCvd })
     await sharp(Buffer.from(svg)).resize(3000, 2250).webp({ quality: 86 }).toFile(outWebp)
