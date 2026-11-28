@@ -16,7 +16,7 @@
  *   --out        screenshot directory; defaults to docs/screenshots
  *   --report     Markdown report; defaults to docs/<slug>-qa.md
  *   --json       JSON report; defaults to <out>/<slug>-qa.json
- *   --manifest   audit manifest; audit.mjs runs from the manifest directory
+ *   --manifest   legacy flag enabling static gates.mjs check
  *   --mark       mark family directory; score-mark.py runs on it
  *   --sections   also capture #foundation, #marks, #colour, #applications
  *   --quick      skip the 390 dark run, full-page captures and sections

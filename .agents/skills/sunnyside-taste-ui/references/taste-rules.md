@@ -65,3 +65,16 @@ Brand tokens supply the **values**; these laws govern the **relationships**:
 | Random deal lottery & seed numbers | Brand kit already defines identity; `scaffold-ui.mjs --infer` + fit-based choice replaces random dice. |
 | `mailto:` / `#checkout` dummy CTAs | Sunnyside builds real routes and product flows. |
 | Auto-generating new palettes/fonts (`search.py`) | Contradicts **Zero-Drift Brand Ingestion**; `search-ref.mjs` is read-only web guidance. |
+
+---
+
+## Worked Examples (Verified Cases)
+
+- **Ledger (`software` · glass pane):**
+  - *Subject Inventory (10 items):* 1. Split ledger row, 2. Receipt OCR crop, 3. Uncategorized inbox queue, 4. Settlement batch timestamp, 5. Category tag chip, 6. Reconciliation variance delta, 7. Period close lock, 8. Multi-currency FX rate, 9. Export CSV/JSON button, 10. Audit-trail hash.
+  - *Idea Sentence:* "On this page, bookkeeping software becomes a tactile glass audit desk where every split line and variance chip settles live."
+  - *Competitor Test:* Fails if swapped to QuickBooks/Xero because the glass audit desk + live split-settlement micro-ledger is tied directly to Ledger's Tactile Glass & Crisp Grid surface.
+- **Daybook (`place` · editorial gallery):**
+  - *Subject Inventory (10 items):* 1. Film-grain bookshop interior plate, 2. Staff handwritten shelf card, 3. Sunday poetry reading broadside, 4. Linen-bound stock ledger, 5. Espresso bar counter ticket, 6. Press-printed bookmark, 7. Neighborhood reading hours, 8. Author signing table, 9. Window display seasonal rotation, 10. Mail-order parcel stamp.
+  - *Idea Sentence:* "On this page, an independent bookshop becomes an editorial reading room with archival film plates and a live shelf-note selector."
+  - *Competitor Test:* Fails for Amazon/Barnes & Noble because it is anchored to Daybook's physical shelf cards, reading hours, and archival plates.

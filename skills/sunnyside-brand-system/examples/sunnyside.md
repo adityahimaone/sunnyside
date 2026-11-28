@@ -2,7 +2,7 @@
 
 The worked example that sets the v2.4 bar. The files live in the repository:
 
-- Board: `design/brand/brandkit.html` → `design/brand/sunnyside-brandkit.png`
+- Board: `public/brand/sunnyside/sunnyside-brandkit.webp` (3000 × 2250)
 - Brand guide: `design/brand/README.md`
 - Visual reference: `design.md`
 - Specimen: `https://adityahimaone.space/sunnyside`
@@ -84,7 +84,7 @@ per composition is plenty.**
 
 The cast is optional for corporate brands. It is not a second logo set, and it
 is not a sticker pack. Each mark has one job, one cut line and one flat fill.
-`scripts/cast-forge.mjs --config examples/configs/sunnyside-cast.json` draws a
+`scripts/forge.mjs` (`scripts/lib/mark-engine.mjs`) draws a
 starting set; the real assets are hand-refined.
 
 ## The composition
@@ -147,7 +147,7 @@ A page with five logo variants and no wordmark, cast or rule fails the bar.
 - `references/craft-bar.md` — the two tracks, the drawn gate, the mark system,
   the Case 01 numbers and the anti-slop list.
 - `templates/marks-section.html` — the four-movement composition.
-- `scripts/cast-forge.mjs` — a 4–6 cast from one config.
+- `scripts/forge.mjs` (`scripts/lib/mark-engine.mjs`) — 6-mark cast from one brand spec.
 - `references/gates.md` — the mark-system checks and the QA pass.
 - `scripts/qa.mjs` — one command for audit + score + browser.
 

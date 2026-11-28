@@ -8,7 +8,7 @@ a half-light V — one architectural monogram split by its material.
 - Live case: `/design-system/vitrine`
 - Case library: `/design-system`
 - Manual section: `/design-engineering#case-vitrine`
-- Board: `/brand/vitrine/vitrine-brandkit.png`
+- Board: `/brand/vitrine/vitrine-brandkit.webp`
 - Tokens: `features/vitrine/tokens.json`
 - Story: `design/brand/vitrine/story.md`
 - Bake-off: `design/brand/vitrine/explorations/marks-v2.5.html`

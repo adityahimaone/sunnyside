@@ -1,5 +1,19 @@
 # Changelog — `sunnyside-brand-system`
 
+## v7.1.0 (2026-11-29)
+
+### Added
+- **26-case `.brand.json` backfill & `spec.overrides`:** Added declarative `.brand.json` specs for all 26 retrofitted/legacy cases in `design-system/brand/` (`28/28` total), with honest `spec.overrides` support in `scripts/forge.mjs` so hand-tuned SVGs, multi-layer CSS, legacy token schemas, and editorial `DESIGN.md` prose reproduce byte-identically in temp-directory round-trip tests.
+- **Doc-consistency gate (`scripts/gates.mjs --check-docs`):** Fails if `SKILL.md`, `references/`, `templates/`, or `examples/` cite non-existent `scripts/`/`references/`/`templates/`/`data/` files or stale `1500 × 1125` / deleted-script names; wired into `.github/workflows/skill-check.yml`.
+
+### Fixed
+- **Stale v6.0 documentation references:** Removed deleted script citations (`field-forge.mjs`, `brand-forge.mjs`, `cast-forge.mjs`, `figma-forge.mjs`, `figma-bind.mjs`, `render-board.mjs`, `audit.mjs`, `references/research.md`, `references/immersive.md`) and `1500 × 1125` / `.png` board claims from `SKILL.md`, `README.md`, `templates/`, `examples/`, and `references/`.
+- **Report accuracy:** Corrected `SKILL-V7-REPORT.md` to state the exact `tokens.json` rule (`src/features/<slug>/tokens.json` canonical across `28/28`, optional drift-checked `public/brand/<slug>/tokens.json` in `4/28`) and re-measured Apple M1 timings.
+
+### Why & Impact (29 Nov 2026 Audit)
+- **Why:** The 29 Nov 2026 audit verified 28/28 gates passing, but flagged 26 missing `.brand.json` specs, stale `field-forge.mjs` / `1500 × 1125` PNG text in `SKILL.md`, imprecise `tokens.json` sync wording, and unverified timing claims.
+- **Impact on existing cases:** Zero visual or deliverable drift on the 28 shipped cases; all 28 now have declarative `brand/<slug>.brand.json` specs that round-trip byte-identically (`0` diffs) in temp regeneration tests.
+
 ## v7.0.0 (2026-11-29)
 
 ### Added

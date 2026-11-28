@@ -18,7 +18,7 @@ Define one small object. The logo and the fields both read it.
 | `density` | compact / cosy / roomy | n/a | field height + gap |
 | `label` | sentence / mono-caps / small-caps | n/a | label style |
 
-`scripts/brand-forge.mjs` derives `--field-*` tokens and `<slug>-forms.css` from
+`scripts/forge.mjs` derives `--field-*` tokens and `<slug>-forms.css` from
 this object and writes a working `forms.html`. Hand-written fields follow the
 same table.
 
@@ -74,7 +74,7 @@ publish the failing pair in §03 with the job it may not do.
 ## 3. Tokens, not values
 
 Fields read **component tokens**; components read semantic; semantic reads
-primitive. No raw hex inside field CSS (`audit.mjs` fails it).
+primitive. No raw hex inside field CSS (`scripts/gates.mjs` fails it).
 
 ```css
 --field-bg      --field-fg      --field-border   --field-radius
@@ -83,7 +83,7 @@ primitive. No raw hex inside field CSS (`audit.mjs` fails it).
 ```
 
 Dark theme: re-derive, do not invert. A hard ink offset vanishes on an ink
-ground, so the dark scope swaps it for the core colour (`brand-forge` does this).
+ground, so the dark scope swaps it for the core colour (`scripts/forge.mjs` does this).
 
 ## 4. States are part of the theme
 

@@ -56,3 +56,25 @@ When auditing or reporting UI code fixes, always format findings as a markdown t
 
 - **Existing page redesign:** Run `lint.mjs` + `inspect.mjs` + `shoot.mjs` on the existing page **first**, list measured findings and keep real domain copy/behavior before redrawing.
 - **0-results / fallback rule:** In `search-ref.mjs` or browser/asset lookups, retry once with a broader term; if still empty, label any fallback explicitly as a fallback and **never report an unrun check as passing**.
+
+---
+
+## v2.1.0 Scoring Rubric & Auditable `.taste-ui/gate-<slug>.json` Schema
+
+- **Base scores & failure penalties (unchanged):**
+  - Design (`40%`): base `9.6`, `-0.8` per Design rule finding.
+  - Usability (`30%`): base `9.5`, `-0.8` per Usability rule finding.
+  - Creativity (`20%`): base `9.4`, `-0.7` per Creativity rule finding.
+  - Content (`10%`): base `9.6`, `-0.9` per Content rule finding.
+  - Any `FAIL` caps weighted total at `<= 6.9`.
+- **Measured positive bonuses (v2.1.0, clamped at `10.0` per dimension):**
+  - Design: `+0.15` `high-contrast-aaa` (`minContrast >= 7.0`), `+0.15` `expressive-type-scale` (`typeRatio >= 3.0`), `+0.10` `zero-lint-consistency-warns`.
+  - Usability: `+0.20` `zero-cls-lean-dom` (`cls === 0 && domNodes <= 400`), `+0.15` `strict-image-hygiene` (0 missing dims & 0 missing `loading="lazy"`), `+0.15` `zoom-and-target-clean`.
+  - Creativity: `+0.20` `multi-control-live-thing` (`liveThingControls >= 3`), `+0.20` `dual-stage-or-rich-plates` (`hasFauxUi || realPhotoCount >= 2`), `+0.20` `interactive-dual-scope` (`hasThemeToggle`).
+  - Content: `+0.20` `tight-h1-arithmetic` (`1 <= h1Words <= 6 && 1 <= h1Chars <= 42`), `+0.20` `thorough-master-record` (`inventoryCount >= 9 && claimsCount >= 3`).
+- **Persisted JSON fields (`.taste-ui/gate-<slug>.json`):** `rubricVersion` (`"2.1.0"`), `slug`, `kind`, `round`, `status`, `score`, `baseScores`, `bonuses`, `bonusDetails`, `penalties`, `breakdown`, `metrics`, `failCount`, `warnCount`, `findings`, `updatedAt`.
+
+## Worked Examples (Verified Cases)
+
+- **Ledger (`software`):** Self-hosted `Geist Sans` (`public/fonts/geist/Geist.ttf`) and `Geist Mono` (`geist-mono.woff2`) resolve `font-family` cleanly with `0 FAIL · 0 WARN`, `10`-item `MASTER.md` inventory, and differentiated `gate.mjs` score above `9.53`.
+- **Gloaming (`editorial`):** Existing v1.0 case audited directly with `gate.mjs` to establish a baseline without modifying its design.

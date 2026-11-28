@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { lintCopyFile } from '../copy-lint.mjs'
+import { verifyMasterRecord } from '../consistency.mjs'
 import { detectStack, readBrandKit } from '../lib/tokens.mjs'
 import { lintSourceFiles } from '../lint.mjs'
 import { searchRef } from '../search-ref.mjs'
@@ -109,4 +110,21 @@ test('scaffold-ui --persist writes MASTER.md and skips existing unless --force',
 test('gate.mjs --self-test exits 0', () => {
   const out = execFileSync(process.execPath, [join(scriptsDir, 'gate.mjs'), '--self-test'], { encoding: 'utf8' })
   assert.ok(/Self-test:\s*7\/7/.test(out))
+})
+
+test('verifyMasterRecord fails MASTER.md with 4-item inventory (inventory-count-8-12)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'taste-cons-'))
+  try {
+    const master = join(dir, 'MASTER.md')
+    writeFileSync(
+      master,
+      `# Demo MASTER\n\n## Idea Sentence\nOn this page, demo becomes tactile.\n\n## Subject Inventory (8–12 items)\n1. Mark\n2. Palette\n3. Specimen\n4. Note\n\n## Claims With Proof\n| Section | Claim | Proof |\n|---|---|---|\n| Hero | Fast | Verified |\n`,
+    )
+    const res = verifyMasterRecord(master)
+    assert.equal(res.ok, false)
+    assert.equal(res.inventoryCount, 4)
+    assert.ok(res.findings.some((f) => f.rule === 'inventory-count-8-12' && f.severity === 'FAIL'))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

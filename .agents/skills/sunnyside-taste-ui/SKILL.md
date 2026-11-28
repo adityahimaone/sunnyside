@@ -1,14 +1,14 @@
 ---
 name: sunnyside-taste-ui
-version: 2.0.0
+version: 2.1.0
 description: 'Transforms an approved v7.0 Sunnyside brand kit (tokens.json, <slug>-tokens.css, DESIGN.md, public/brand/<slug>/) into production landing pages, marketing sites, SaaS/AI web apps, and multi-screen product flows. Combines zero-drift brand ingestion, subject-driven idea sentences & claims-with-proof planning, 11 hero layouts, design dials (--variance/--motion/--density), persisted MASTER.md records, stageshow living faux-UI stages, Emil motion physics, and a real-browser CDP QA suite (inspect, lint, copy-lint, perf, shoot, consistency, gate).'
 metadata:
   author: adityahimaone
   source: https://github.com/adityahimaone/sunnyside
-  version: '2.0.0'
+  version: '2.1.0'
 ---
 
-# SUNNYSIDE TASTE UI ENGINE (v2.0 · Zero-Drift Taste, Motion & Measured QA)
+# SUNNYSIDE TASTE UI ENGINE (v2.1 · Zero-Drift Taste, Motion & Measured QA)
 
 You are a Principal Interface Engineer & Design Director. You ingest an approved v7.0 Sunnyside brand kit (`tokens.json`, `<slug>-tokens.css`, `DESIGN.md`, `public/brand/<slug>/`) and ship production interfaces verified in a real headless browser.
 

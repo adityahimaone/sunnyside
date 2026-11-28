@@ -32,3 +32,13 @@ Load this reference when building multi-screen product flows, interactive workbe
   - Categorical counts → horizontal/vertical bar with direct value labels.
 - **Screen-reader & keyboard parity:** Pair visual charts with an accessible `<table>` or concise `aria-label` summary; every interactive data point must be keyboard-focusable (`Tab`/`Arrow`/`Enter`), never hover-only.
 - **Non-color encoding:** Never rely on color alone for status (`PASS`/`FAIL`, healthy/degraded) — always pair with text label, symbol, or numeric badge.
+
+---
+
+## Worked Examples (Verified Cases)
+
+- **Ledger (`software` — dual-scope light/dark):**
+  - *Controls:* Header theme toggle (`aria-pressed` switches `data-theme="light" | "dark"` on `[data-ledger]`), live split-ledger filter tabs, and reconciliation period selector.
+  - *Empty / Error / Status states:* Unmatched entry row pairs amber/red ink with explicit `UNMATCHED` / `SETTLED` text badges and tabular amounts (`font-variant-numeric: tabular-nums`), never relying on color alone.
+- **Causeway (`hardware` — telemetry console):**
+  - *Controls:* Node channel switcher (`CH-01`..`CH-04`) updating latency, packet loss, and threshold status simultaneously with explicit `NOMINAL` / `WARN` labels.

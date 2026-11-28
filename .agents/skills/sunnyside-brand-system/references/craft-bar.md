@@ -145,7 +145,7 @@ lying. Copy the principle, not the sun.
 - A heart/leaf/drop: one closed path, one cut line, one optional vein.
 - Test the cast at 24px, 48px and 96px. It does not need a 16px favicon.
 
-Use `scripts/cast-forge.mjs` for a drawn starting set, then edit the paths. The
+Use `scripts/forge.mjs` (`scripts/lib/mark-engine.mjs`) for a drawn starting set, then edit the paths. The
 script is a draft, not a taste test.
 
 ## 5. The wordmark
@@ -197,10 +197,9 @@ constructed, not eyeballed.
 
 - `templates/marks-section.html` — the four-movement composition, copyable into
   a page or board.
-- `scripts/cast-forge.mjs` — 4–6 cast marks from one config; one cut line, one
-  fill, one job each. `--list` shows the vocabulary; `--init` starts a config.
-  Add `"cast": "public/brand/<slug>/cast"` to `audit.json` on the drawn track;
-  `audit.mjs` checks the 64 grid, the cut line, live text and the 4–6 count.
+- `scripts/forge.mjs` (`scripts/lib/mark-engine.mjs`) — 6 cast marks from one spec; one cut line, one
+  fill, one job each.
+  `scripts/gates.mjs` checks the 64 grid, the cut line, `<text>`-free paths and the 6-mark count.
 - `examples/configs/sunnyside-cast.json` — the Case 01 cast, as a worked config.
 - `templates/design-system.html` and `templates/brandkit.html` — the marks
   section and the cast panel are already wired into the starters.

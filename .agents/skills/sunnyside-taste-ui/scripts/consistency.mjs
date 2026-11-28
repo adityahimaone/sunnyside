@@ -28,19 +28,47 @@ Usage:
   process.exit(0)
 }
 
+export function verifyMasterRecord(recordPath) {
+  const findings = []
+  let inventoryCount = 0
+  let claimsCount = 0
+  if (!existsSync(recordPath)) {
+    findings.push({ severity: 'FAIL', rule: 'missing-master-record', detail: `Design record not found: ${recordPath}` })
+    return { ok: false, findings, inventoryCount, claimsCount }
+  }
+  const md = readFileSync(recordPath, 'utf8')
+  if (!/idea sentence|on this page/i.test(md)) findings.push({ severity: 'WARN', rule: 'record-idea', detail: 'MASTER.md missing Idea Sentence' })
+  if (!/claims|proof/i.test(md)) findings.push({ severity: 'WARN', rule: 'record-claims', detail: 'MASTER.md missing Claims-with-proof table' })
+  const invSection = md.match(/##\s+Subject Inventory[^\n]*\n([\s\S]*?)(?=\n##\s+|$)/i)?.[1] || ''
+  inventoryCount = invSection
+    .split('\n')
+    .filter((l) => /^\s*(?:\d+\.|[-*])\s+\S+/.test(l)).length
+  if (inventoryCount < 8 || inventoryCount > 12) {
+    findings.push({
+      severity: 'FAIL',
+      rule: 'inventory-count-8-12',
+      detail: `MASTER.md Subject Inventory has ${inventoryCount} item(s); 8–12 concrete items required`,
+    })
+  }
+  const claimsSection = md.match(/##\s+Claims With Proof[^\n]*\n([\s\S]*?)(?=\n##\s+|$)/i)?.[1] || ''
+  claimsCount = claimsSection
+    .split('\n')
+    .filter((l) => /^\|/.test(l.trim()) && !/^\|[\s-|]+$/.test(l.trim()) && !/^\|\s*Section\s*\|/i.test(l.trim())).length
+  return { ok: !findings.some((f) => f.severity === 'FAIL'), findings, inventoryCount, claimsCount }
+}
+
 export async function runConsistency(opts) {
   const kit = readBrandKit(opts.brandRoot || '.', opts.slug)
   const findings = []
 
-  // Verify MASTER.md design record if provided
+  // Verify MASTER.md design record + 8-12 subject inventory count if provided
+  let inventoryCount = 0
+  let claimsCount = 0
   if (opts.recordPath) {
-    if (!existsSync(opts.recordPath)) {
-      findings.push({ severity: 'FAIL', rule: 'missing-master-record', detail: `Design record not found: ${opts.recordPath}` })
-    } else {
-      const md = readFileSync(opts.recordPath, 'utf8')
-      if (!/idea sentence|on this page/i.test(md)) findings.push({ severity: 'WARN', rule: 'record-idea', detail: 'MASTER.md missing Idea Sentence' })
-      if (!/claims|proof/i.test(md)) findings.push({ severity: 'WARN', rule: 'record-claims', detail: 'MASTER.md missing Claims-with-proof table' })
-    }
+    const rec = verifyMasterRecord(opts.recordPath)
+    findings.push(...rec.findings)
+    inventoryCount = rec.inventoryCount
+    claimsCount = rec.claimsCount
   }
 
   const srv = await serveStaticIfNeeded(opts.target, opts.rootDir)
@@ -83,7 +111,7 @@ export async function runConsistency(opts) {
     }
 
     const fails = findings.filter((f) => f.severity === 'FAIL')
-    return { ok: fails.length === 0, slug: kit.slug, surface: kit.surface, failCount: fails.length, findings, dom }
+    return { ok: fails.length === 0, slug: kit.slug, surface: kit.surface, inventoryCount, claimsCount, failCount: fails.length, findings, dom }
   } finally {
     await srv.close()
   }

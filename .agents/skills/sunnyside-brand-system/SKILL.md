@@ -1,14 +1,14 @@
 ---
 name: sunnyside-brand-system
-version: 7.0.0
-description: 'Unbounded, single-pass brand identity, design system and multi-effect procedural surface generator (v7.0). Starts with a 7-question Step 0 ask_question scope gate: surface/style (Auto + 7 picks resolving into a 28-contract style library), rail (2 shapes), hero (8 shapes plus 8 composition recipes), mark construction, colour polarity (1 or 2 scopes, binding on toggle and tokens), build scope (Rapid Brand Kit, Full Showcase, or 3-Set Exploration), and add-ons (including Apple-style Dimensional Anatomy Sheets). Uses a unified declarative forge (scripts/forge.mjs), Kuwayama-grade parametric SVG marks with ownable wordmark cuts + 6-mark companion cast, 6-panel 3000x2250 WebP brandkit board, CVD Color Vision Deficiency ΔE_OK safety gates, Anti-AI-Default mechanical reflex audits, 5 composable multi-effect surface recipes (print-press, ordered-dither, optical-glass, atmospheric-scrim, dimensional-spec), and seamless handoff to downstream sunnyside-taste-ui, sunnyside-components, and sunnyside-review skills.'
+version: 7.1.0
+description: 'Unbounded, single-pass brand identity, design system and multi-effect procedural surface generator (v7.1). Starts with a 7-question Step 0 ask_question scope gate: surface/style (Auto + 7 picks resolving into a 28-contract style library), rail (2 shapes), hero (8 shapes plus 8 composition recipes), mark construction, colour polarity (1 or 2 scopes, binding on toggle and tokens), build scope (Rapid Brand Kit, Full Showcase, or 3-Set Exploration), and add-ons (including Apple-style Dimensional Anatomy Sheets). Uses a unified declarative forge (scripts/forge.mjs), Kuwayama-grade parametric SVG marks with ownable wordmark cuts + 6-mark companion cast, 6-panel 3000x2250 WebP brandkit board, CVD Color Vision Deficiency ΔE_OK safety gates, Anti-AI-Default mechanical reflex audits, 5 composable multi-effect surface recipes (print-press, ordered-dither, optical-glass, atmospheric-scrim, dimensional-spec), and seamless handoff to downstream sunnyside-taste-ui, sunnyside-components, and sunnyside-review skills.'
 metadata:
   author: adityahimaone
   source: https://github.com/adityahimaone/sunnyside
-  version: '7.0.0'
+  version: '7.1.0'
 ---
 
-# SUNNYSIDE BRAND SYSTEM ENGINE (v7.0 · Unified Atomic Forge · Mechanical Gates · WebP Boards)
+# SUNNYSIDE BRAND SYSTEM ENGINE (v7.1 · Unified Atomic Forge · Mechanical Gates · WebP Boards)
 
 You are a Principal Design Engineer & Brand Architect. Execute with zero looping tasks, zero placeholder copy (`Lorem ipsum` or generic `Acme` filler), zero emoji UI chrome, and flagship-grade visual engineering.
 
@@ -185,7 +185,7 @@ Construct bespoke `<svg viewBox="0 0 64 64">` marks using mathematical vector di
 ### Pillar IV: Open-Foundry Typography & Multi-Effect Surface Engine
 Never default to generic Inter + Roboto. Synthesize a **3-Role Font Stack** (`--xx-font-display`, `--xx-font-reading`, `--xx-font-mono`) with live imports.
 
-#### Pillar IV.B: Composable Multi-Effect Recipes (`field-forge.mjs`)
+#### Pillar IV.B: Composable Multi-Effect Recipes (`scripts/lib/fields.mjs`)
 1. **`print-press` / `riso`**: Dual-drum misregistration plate (`2px -1.5px` offset, simulated multiply blend, paper grain filter) (`Contracts #1, #2, #3, #12`).
 2. **`ordered-dither` / `bayer`**: Token-locked Bayer 4×4 / 8×8 matrix and halftone dot screens (`Contracts #2, #6, #14, #16`).
 3. **`optical-glass`**: 1px specular top highlight + mullion hairline grid + solid reading plate (`Contracts #15, #19, #21, #27`).
@@ -216,7 +216,7 @@ Every hero declares its **relation** (`below`, `beside`, `inside`, `on`, `around
 - `<h1>` is two lines or fewer at 1440, 1024, and 390.
 
 #### Mandatory 6-Panel Brandkit Board (`brandkit-board.mjs`)
-Every case MUST generate a real **`1500 × 1125` (`3000 × 2250` @2x) 6-Panel Brand Kit Board** (`<slug>-brandkit.png` & `.webp`).
+Every case MUST generate a real **`3000 × 2250` 6-Panel Brand Kit Board** (`<slug>-brandkit.webp`; PNG emitted only on export via `--png`).
 
 ---
 
@@ -275,6 +275,7 @@ node skills/sunnyside-brand-system/scripts/gates.mjs --slug <slug> --root .
 node skills/sunnyside-brand-system/scripts/gates.mjs --all --root .
 node skills/sunnyside-brand-system/scripts/gates.mjs --self-test
 node skills/sunnyside-brand-system/scripts/gates.mjs --check-sync --root .
+node skills/sunnyside-brand-system/scripts/gates.mjs --check-docs --root .
 ```
 
 The 10 static gates:

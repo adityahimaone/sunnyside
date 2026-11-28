@@ -65,3 +65,11 @@ Before writing any animation, check **Frequency** and **Purpose**:
   - Never mutate CSS custom properties on a parent container with many children on every frame — update `element.style.transform` directly or use WAAPI (`element.animate(...)`).
   - Pause offscreen loops with `IntersectionObserver` and `document.visibilityState`.
 - **Debugging Discipline:** Test at `2x–5x` slow-motion in DevTools Animations panel, inspect frame-by-frame, and test touch drawers on a real device over local IP before sign-off.
+
+---
+
+## Worked Examples (Verified Cases)
+
+- **Ledger (`software`):** Interactive split-allocation slider & category tabs in `[data-live-thing]` transition via `160ms cubic-bezier(0.22, 1, 0.36, 1)` on `transform` and `opacity` only (`transition: all` banned). Under `prefers-reduced-motion: reduce`, the live split state still updates immediately without animated travel, satisfying `reduced-motion-payoff`.
+- **Causeway (`hardware`):** Telemetry probe selector in `[data-live-thing]` switches channel readings and SVG trace highlights using `180ms` `ease-out` stroke/opacity transitions; hover states are gated inside `@media (hover: hover) and (pointer: fine)` so touch viewports never stick.
+- **Gloaming (`editorial`):** Scroll-triggered section reveals (preset `fade-up`) use `transform: translateY(16px)` → `0` and `opacity: 0` → `1` once per element, never `scale(0)` and never looping indefinitely.

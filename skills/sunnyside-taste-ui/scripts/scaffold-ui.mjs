@@ -78,9 +78,13 @@ if (has('persist')) {
 
 ## Subject Inventory (8–12 items)
 1. ${kit.name} primary mark & lockup (\`/brand/${slug}/mark.svg\`)
-2. ${kit.primitives.slice(0, 4).map((p) => p.name).join(', ')} token palette
-3. Domain-specific live interactive specimen (\`[data-live-thing]\`)
-4. Measured contrast failures documented honestly (${kit.contrastFails.length} fail pair(s))
+2. ${kit.primitives.slice(0, 4).map((p) => p.name).join(', ')} token primitives (${kit.primitives.length} total)
+3. Surface contract: ${kit.surface} (${kit.polarity} scope)
+4. Typography stack: ${kit.fonts.display} / ${kit.fonts.reading} / ${kit.fonts.mono}
+5. Hero architecture: ${hero} relation matched to ${kind}
+6. Domain-specific live interactive specimen (\`[data-live-thing]\`)
+7. Measured contrast ledger (${kit.contrastFails.length} documented fail pair(s))
+8. Brand provenance & 6-mark companion cast (\`/brand/${slug}/cast/\`)
 
 ## Claims With Proof
 | Section | Claim | Proof |

@@ -120,6 +120,73 @@ export async function checkSkillSync(repoRoot) {
   return { ok: true, detail: 'all 5 skill locations in sync' }
 }
 
+/* ── --check-docs ────────────────────────────────────────────────────────── */
+
+export async function checkSkillDocs(repoRoot) {
+  const skillDirs = [
+    join(repoRoot, 'skills', 'sunnyside-brand-system'),
+    join(repoRoot, 'skills', 'sunnyside-taste-ui'),
+  ].filter(existsSync)
+
+  const bannedInSkillMd = [
+    'field-forge.mjs',
+    'brand-forge.mjs',
+    'cast-forge.mjs',
+    'init-system.mjs',
+    'figma-forge.mjs',
+    '1500 × 1125',
+    '1500x1125',
+  ]
+  const problems = []
+
+  for (const sDir of skillDirs) {
+    const sName = sDir.split('/').pop()
+    const scanFiles = []
+    const walk = async (d) => {
+      for (const e of await readdir(d, { withFileTypes: true })) {
+        if (e.name === 'node_modules' || e.name.startsWith('.')) continue
+        const p = join(d, e.name)
+        if (e.isDirectory()) await walk(p)
+        else if (/\.(md|html)$/i.test(e.name) && !/^(CHANGELOG|SKILL-V\d.*REPORT)\.md$/i.test(e.name)) scanFiles.push(p)
+      }
+    }
+    await walk(sDir)
+
+    for (const fp of scanFiles) {
+      let txt = await readFile(fp, 'utf8')
+      if (fp.endsWith('README.md')) {
+        // Historical v6/v5/v4 sections in README.md document past releases; check top overview + v7+ sections + directory box
+        const histIdx = txt.indexOf('\n## v6.0.0')
+        const boxIdx = txt.indexOf('\n## What is in the box')
+        if (histIdx !== -1 && boxIdx > histIdx) {
+          txt = txt.slice(0, histIdx) + txt.slice(boxIdx)
+        }
+      }
+      if (fp.endsWith('SKILL.md')) {
+        for (const b of bannedInSkillMd) {
+          if (txt.includes(b)) problems.push(`${sName}/SKILL.md contains stale reference "${b}"`)
+        }
+      }
+      const matches = txt.matchAll(/\b((?:scripts|references|templates|examples|data)\/[A-Za-z0-9_./-]+\.(?:mjs|py|sh|md|html|json|js))\b/g)
+      for (const m of matches) {
+        const rel = m[1]
+        if (rel.includes('<') || rel.includes('*') || rel.includes('...')) continue
+        // Ignore historical v4/v5 references explicitly inside README archive if any slipped through
+        const target = join(sDir, rel)
+        if (!existsSync(target)) {
+          problems.push(`${sName}/${fp.slice(sDir.length + 1)} cites missing file "${rel}"`)
+        }
+      }
+    }
+  }
+
+  return {
+    ok: problems.length === 0,
+    detail: problems.length ? `${problems.length} doc error(s): ${problems.slice(0, 4).join(' · ')}` : `verified ${skillDirs.length} skill doc trees (0 broken links or stale citations)`,
+    problems,
+  }
+}
+
 /* ── --self-test ─────────────────────────────────────────────────────────── */
 
 export async function runSelfTest() {
@@ -165,29 +232,37 @@ export async function runSelfTest() {
   return false
 }
 
-if (args.includes('--check-sync')) {
-  const root = resolve(flag('root', '.'))
-  const res = await checkSkillSync(root)
-  console.log(`${res.ok ? 'PASS' : 'FAIL'}  skill-sync  ${res.detail}`)
-  process.exitCode = res.ok ? 0 : 1
-} else if (args.includes('--self-test')) {
-  const ok = await runSelfTest()
-  const slugArg = flag('slug')
-  if (!slugArg || slugArg === true) {
-    process.exitCode = ok ? 0 : 1
+const isMain = Boolean(process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url)))
+if (isMain) {
+  if (args.includes('--check-sync')) {
+    const root = resolve(flag('root', '.'))
+    const res = await checkSkillSync(root)
+    console.log(`${res.ok ? 'PASS' : 'FAIL'}  skill-sync  ${res.detail}`)
+    process.exitCode = res.ok ? 0 : 1
+  } else if (args.includes('--check-docs')) {
+    const root = resolve(flag('root', '.'))
+    const res = await checkSkillDocs(root)
+    console.log(`${res.ok ? 'PASS' : 'FAIL'}  skill-docs  ${res.detail}`)
+    process.exitCode = res.ok ? 0 : 1
+  } else if (args.includes('--self-test')) {
+    const ok = await runSelfTest()
+    const slugArg = flag('slug')
+    if (!slugArg || slugArg === true) {
+      process.exitCode = ok ? 0 : 1
+    } else {
+      if (!ok) process.exit(1)
+      await runSingleCase(slugArg)
+    }
+  } else if (args.includes('--all')) {
+    await runAllCases()
   } else {
-    if (!ok) process.exit(1)
-    await runSingleCase(slugArg)
+    const slug = flag('slug')
+    if (!slug || slug === true) {
+      console.error('Usage: node scripts/gates.mjs --slug <slug> [--root .] [--refs refs/] [--min 70] [--json] [--all] [--self-test] [--check-sync] [--check-docs]')
+      process.exit(1)
+    }
+    await runSingleCase(slug)
   }
-} else if (args.includes('--all')) {
-  await runAllCases()
-} else {
-  const slug = flag('slug')
-  if (!slug || slug === true) {
-    console.error('Usage: node scripts/gates.mjs --slug <slug> [--root .] [--refs refs/] [--min 70] [--json] [--all] [--self-test] [--check-sync]')
-    process.exit(1)
-  }
-  await runSingleCase(slug)
 }
 
 /* ── single case runner ──────────────────────────────────────────────────── */

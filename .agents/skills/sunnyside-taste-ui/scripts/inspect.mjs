@@ -194,7 +194,28 @@ const DOM_AUDIT_FN = `((opts) => {
     }
   }
 
-  return { width: window.innerWidth, height: window.innerHeight, overflow, h1Lines, h1Px, bodyPx, typeRatio, minContrast, worstPair, findings };
+  let liveThingControls = 0
+  let hasFauxUi = false
+  let hasThemeToggle = false
+  let realPhotoCount = 0
+  let h1Chars = 0
+  let h1Words = 0
+  if (opts.width >= 1200) {
+    liveThingControls = document.querySelectorAll('[data-live-thing] button, [data-live-thing] input, [data-live-thing] select').length
+    hasFauxUi = Boolean(document.querySelector('[data-faux-ui]'))
+    hasThemeToggle = Boolean(document.querySelector('header button[aria-pressed]'))
+    realPhotoCount = Array.from(document.querySelectorAll('img')).filter((img) => {
+      const r = img.getBoundingClientRect()
+      return img.complete && img.naturalWidth > 0 && r.width >= 80 && r.height >= 60
+    }).length
+    if (h1) {
+      const t = h1.textContent.trim().replace(/\\s+/g, ' ')
+      h1Chars = t.length
+      h1Words = t ? t.split(' ').length : 0
+    }
+  }
+
+  return { width: window.innerWidth, height: window.innerHeight, overflow, h1Lines, h1Px, bodyPx, typeRatio, minContrast, worstPair, liveThingControls, hasFauxUi, hasThemeToggle, realPhotoCount, h1Chars, h1Words, findings };
 })`
 
 export async function runInspect(opts) {

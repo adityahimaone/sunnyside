@@ -1,8 +1,14 @@
-# sunnyside-taste-ui (v2.0.0)
+# sunnyside-taste-ui (v2.1.0)
 
 **Post-Brand Landing Pages, Web Apps, Motion Craft & Measured Browser QA**
 
 `sunnyside-taste-ui` ingests an approved v7.0 Sunnyside brand kit (`tokens.json`, `<slug>-tokens.css`, `DESIGN.md`, `public/brand/<slug>/`) and ships production interfaces verified by a zero-dependency Node 22 + CDP browser QA suite.
+
+## What's New in v2.1.0
+
+1. **Positive-Bonus Scoring & Auditable Gate JSON (`gate.mjs`, `inspect.mjs`)**: Retains all v2.0 failure penalties and the `<= 6.9` fail cap while rewarding measured craft bonuses (`high-contrast-aaa`, `expressive-type-scale`, `zero-lint-consistency-warns`, `zero-cls-lean-dom`, `strict-image-hygiene`, `zoom-and-target-clean`, `multi-control-live-thing`, `dual-stage-or-rich-plates`, `interactive-dual-scope`, `tight-h1-arithmetic`, `thorough-master-record`) and persisting full breakdown, bonuses, metrics, and findings to `.taste-ui/gate-<slug>.json`.
+2. **Enforced 8–12 Subject Inventory (`consistency.mjs`, `scaffold-ui.mjs`)**: `inventory-count-8-12` fails `MASTER.md` records with fewer than 8 or more than 12 inventory items; `scaffold-ui.mjs --persist` emits 8 kit-derived items by default.
+3. **Worked Examples Across References (`references/*.md`)**: Every reference file includes concrete examples from verified builds (`ledger`, `causeway`, `daybook`, `gloaming`).
 
 ## What's New in v2.0.0
 

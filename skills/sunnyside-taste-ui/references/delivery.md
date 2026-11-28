@@ -25,3 +25,16 @@ Every completed build must report:
 3. **Measured Gate & Critique Scores:** `gate.mjs` status (`PASS`/`OPEN`), weighted `X.X/10` score + `(D / U / C / Co)` breakdown, and viewport check summary (`1440..375`, landscape, dark contrast, reduced motion).
 4. **Zero-Drift & Provenance:** Confirmation of zero raw hex/arbitrary values, plus photography provenance credits (`photos.mjs --credits`) and any stand-ins or sample data clearly labeled.
 5. **Unchecked Items:** Explicitly state anything that could not be verified — never claim an unrun check passed.
+
+---
+
+## Worked Example (Verified Delivery)
+
+```text
+Brand Kit:   Ledger (ledger · software · Tactile Glass & Crisp Grid)
+Build:       dist/landing-page/ledger/index.html (Astro static build)
+Fonts:       Geist Sans + Geist Mono self-hosted under public/fonts/geist/
+Gate:        PASS · round 1/3 · 0 FAIL · 0 WARN (rubricVersion 2.1.0)
+Record:      design-system/ledger/MASTER.md (10 inventory items · 4 claims-with-proof)
+Artifact:    .taste-ui/gate-ledger.json (persisted breakdown, bonuses, metrics, findings)
+```
