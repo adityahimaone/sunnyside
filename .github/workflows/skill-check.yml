@@ -37,8 +37,10 @@ jobs:
           diff -rq skills/sunnyside-print .agents/skills/sunnyside-print
           diff -rq skills/sunnyside-thumbnail .agents/skills/sunnyside-thumbnail
           diff -rq skills/implement-brand-system .agents/skills/implement-brand-system
-      - name: Install sharp for board WebP rasterization tests
-        run: npm install --no-save --no-package-lock sharp
+      - name: Install sharp in isolated dir for board WebP rasterization tests
+        run: |
+          npm install --prefix "${{ runner.temp }}/sharp-tools" --no-save sharp
+          echo "SHARP_PATH=${{ runner.temp }}/sharp-tools" >> "$GITHUB_ENV"
       - name: Unit tests
         run: |
           node --test "skills/sunnyside-brand-system/scripts/test/*.test.mjs"
