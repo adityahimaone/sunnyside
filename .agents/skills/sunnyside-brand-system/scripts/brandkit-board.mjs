@@ -27,12 +27,13 @@ const esc = (s) =>
 async function loadSharp(root) {
   const here = dirname(fileURLToPath(import.meta.url))
   const candidates = [
+    process.env.SHARP_PATH,
     root,
     process.cwd(),
     resolve(here, '../../..'),
     resolve(here, '../../../..'),
     '/Users/adityahimawan/Development/design-system',
-  ]
+  ].filter(Boolean)
   for (const base of [...new Set(candidates)]) {
     const pkg = join(base, 'package.json')
     if (existsSync(pkg)) {
