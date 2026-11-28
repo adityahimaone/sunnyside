@@ -1,14 +1,32 @@
 {
   "name": "Huginn",
   "slug": "huginn",
-  "concept": "bracket",
-  "palette": { "paper": "#EBE5D8", "paperHi": "#F4EFE5", "ink": "#141413", "field": "#E03C1F", "core": "#F4EFE5", "spark": "#E03C1F", "muted": "#6B6155", "danger": "#A31810", "success": "#2C5B45" },
-  "dna": { "edge": "none", "offset": 0, "stroke": 0, "radius": 0, "tile": "none", "density": "cosy", "label": "mono-caps", "ring": "solid", "font": { "display": "Fraunces", "ui": "Inter", "mono": "JetBrains Mono" } },
-  "params": {},
-  "story": {
-    "belief": "An agent should think and remember in the open.",
-    "enemy": "Black-box assistants that forget what they decided.",
-    "promise": "Two brackets, one bridge: what thought and memory agree on is the answer.",
-    "proof": "Every decision is logged with its reason and can be replayed."
+  "namespace": "--hg-",
+  "case": "03",
+  "polarity": "light",
+  "collection": "press",
+  "fonts": {
+    "display": "Bodoni Moda",
+    "reading": "Instrument Sans",
+    "mono": "JetBrains Mono"
+  },
+  "primitives": [
+    { "name": "paper", "value": "#EBE5D8", "role": "Uncoated cream ground" },
+    { "name": "plate", "value": "#F4EFE5", "role": "Elevated card sheet" },
+    { "name": "ink", "value": "#141413", "role": "Obsidian reading ink" },
+    { "name": "muted", "value": "#6B6155", "role": "Warm stone caption" },
+    { "name": "signal", "value": "#E03C1F", "role": "Vermillion decision pin" },
+    { "name": "danger", "value": "#A31810", "role": "Rejected branch" },
+    { "name": "success", "value": "#2C5B45", "role": "Verified trace" }
+  ],
+  "mark": {
+    "geometry": "bracket",
+    "compact": "monogram"
+  },
+  "synthesis": {
+    "essence": "An agent should think and remember in the open.",
+    "oneSentence": "Two brackets, one bridge: what thought and memory agree on is the answer.",
+    "surface": "Editorial Print",
+    "track": "constructed"
   }
 }

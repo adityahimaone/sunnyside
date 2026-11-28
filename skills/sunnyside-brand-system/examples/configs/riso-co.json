@@ -1,14 +1,32 @@
 {
   "name": "Riso Co.",
   "slug": "riso-co",
-  "concept": "planes",
-  "palette": { "paper": "#F1EDE4", "paperHi": "#F1EDE4", "ink": "#1B1712", "field": "#F2542D", "core": "#F2542D", "spark": "#1D63FF", "muted": "#6B6155", "danger": "#B3261E", "success": "#1F7A4D" },
-  "dna": { "edge": "none", "offset": 0, "stroke": 0, "radius": 0, "tile": "none", "density": "cosy", "label": "mono-caps", "ring": "offset", "font": { "display": "Space Grotesk", "ui": "Inter", "mono": "Space Mono" } },
-  "params": { "lens": "#2B192E" },
-  "story": {
-    "belief": "Two honest colours beat ten fake ones.",
-    "enemy": "Print that hides its process.",
-    "promise": "Two sheared sheets where the overlap is the point.",
-    "proof": "Every file ships as separated spot-colour layers."
+  "namespace": "--rc-",
+  "case": "04",
+  "polarity": "light",
+  "collection": "press",
+  "fonts": {
+    "display": "Space Grotesk",
+    "reading": "Geist",
+    "mono": "Space Mono"
+  },
+  "primitives": [
+    { "name": "paper", "value": "#F1EDE4", "role": "270gsm unbleached vellum" },
+    { "name": "plate", "value": "#FBF8F0", "role": "Lighter input sheet" },
+    { "name": "ink", "value": "#1B1712", "role": "Soy carbon ink" },
+    { "name": "muted", "value": "#6B6155", "role": "Secondary ink" },
+    { "name": "signal", "value": "#F2542D", "role": "Fluorescent orange drum" },
+    { "name": "danger", "value": "#B3261E", "role": "Registration fault" },
+    { "name": "success", "value": "#1D63FF", "role": "Federal blue drum" }
+  ],
+  "mark": {
+    "geometry": "planes",
+    "compact": "offset-square"
+  },
+  "synthesis": {
+    "essence": "Two honest colours beat ten fake ones.",
+    "oneSentence": "Two sheared sheets where the overprint is the point.",
+    "surface": "Risograph Print",
+    "track": "constructed"
   }
 }

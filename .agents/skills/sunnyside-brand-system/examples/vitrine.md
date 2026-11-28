@@ -52,7 +52,7 @@ under the words that explain it.
 
 ## Five families, one material
 
-`brand-forge.mjs --bakeoff` generated bracket, planes, louvers, ribbon and
+`forge.mjs` generates the primary mark, compact mark, lockups, and 6-mark cast.
 horizon on one palette. All five pass `score-mark.py`. The architectural
 monogram was re-drawn as the half-light V and won on silhouette and meaning; the
 other four lost because Huginn, Riso and Hachure already own those silhouettes.

@@ -1,36 +1,37 @@
 /**
  * One reader for every tokens.json the repo has shipped.
  *
- * Five shapes exist, and each script used to guess for itself, which is how a gate came to be
- * blind to Hachure (`role`/`face`), skip Huginn, and never see Clearing. Read them here, once.
- *
  *   readTokens(path) → {
- *     path, shape, name, namespace, idea,
- *     primitives: [{ name, value, hex, role }],   hex is null for non-hex values (oklch, rgba…)
- *     contrast:   [{ label, fg, bg, ratio }],     accepts fg/bg, a/b, and `pair` as the label
+ *     path, shape, name, namespace, idea, oneSentence, archetype, meta, raw,
+ *     theme, sections,
+ *     primitives: [{ name, value, hex, role }],
+ *     contrast:   [{ label, fg, bg, ratio, note, kind, pass, job }],
  *     type:       [{ name, value, family, size, weight }],
- *     radius, space: [{ name, value }]            numbers become px
+ *     radius, space: [{ name, value }]
  *   }
- *   findTokens(root, slug) → path | null          features/<slug>/tokens.json, else
- *                                                 public/brand/<slug>/<slug>-tokens.json
- *
- * Detection is by key, never by case name. An unreadable shape returns shape "unknown" and empty
- * lists; callers decide whether that is a SKIP or a FAIL.
+ *   findTokens(root, slug) → path | null
+ *   findCss(root, slug)    → path | null
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 export function findTokens(root, slug) {
-  /* Next.js repos keep cases under `src/features/<slug>/`, and some Astro repos
-   * ship the token file unprefixed at `public/brand/<slug>/tokens.json`. Both
-   * were invisible to the first version of this lookup, which is why a
-   * design-system repo with 25 cases resolved only 9 of them. */
   const candidates = [
-    join(root, 'features', slug, 'tokens.json'),
     join(root, 'src', 'features', slug, 'tokens.json'),
-    join(root, 'public', 'brand', slug, `${slug}-tokens.json`),
-    join(root, 'public', 'brand', slug, 'tokens.json'),
+    join(root, 'features', slug, 'tokens.json'),
     ...(slug === 'sunnyside' ? [join(root, 'features', 'design-system', 'tokens.json')] : []),
+    join(root, 'public', 'brand', slug, 'tokens.json'),
+    join(root, 'public', 'brand', slug, `${slug}-tokens.json`),
+  ]
+  return candidates.find(existsSync) ?? null
+}
+
+export function findCss(root, slug) {
+  const candidates = [
+    join(root, 'src', 'features', slug, `${slug}-tokens.css`),
+    join(root, 'features', slug, `${slug}-tokens.css`),
+    ...(slug === 'sunnyside' ? [join(root, 'features', 'design-system', 'sunnyside-tokens.css')] : []),
+    join(root, 'public', 'brand', slug, `${slug}-tokens.css`),
   ]
   return candidates.find(existsSync) ?? null
 }
@@ -58,23 +59,48 @@ function scale(x) {
 }
 
 function parseContrast(c, primitives) {
+  const byName = new Map()
+  for (const p of primitives) {
+    if (p.hex) {
+      byName.set(p.name.toLowerCase(), p.hex)
+      byName.set(p.name.toLowerCase().replace(/^--[a-z0-9]+-/, ''), p.hex)
+    }
+  }
+  const resolveVal = (v) => {
+    if (!v) return null
+    const s = String(v).trim()
+    if (HEX.test(s)) return s
+    return byName.get(s.toLowerCase()) ?? byName.get(s.toLowerCase().replace(/^--[a-z0-9]+-/, '')) ?? null
+  }
+  const resolveHexFromText = (str) => {
+    const m = String(str ?? '').match(/#[0-9a-f]{3,6}/i)
+    if (m) return m[0]
+    for (const [k, hex] of byName) if (hex && String(str).toLowerCase().includes(k)) return hex
+    return null
+  }
+
   if (Array.isArray(c)) {
-    return c.map((p) => ({
-      label: p.label ?? p.pair ?? p.text ?? '',
-      fg: p.fg ?? p.a,
-      bg: p.bg ?? p.b,
-      ratio: typeof p.ratio === 'number' ? p.ratio : p.ratio ? Number(String(p.ratio).replace(',', '.').replace(/:1$/, '')) : null,
-    }))
+    return c.map((p) => {
+      const fgRaw = p.fg ?? p.a
+      const bgRaw = p.bg ?? p.b
+      const fg = resolveVal(fgRaw) ?? fgRaw
+      const bg = resolveVal(bgRaw) ?? bgRaw
+      const label = p.label ?? p.pair ?? p.text ?? (p.a && p.b ? `${p.a} on ${p.b}` : '')
+      const ratio = typeof p.ratio === 'number' ? p.ratio : p.ratio ? Number(String(p.ratio).replace(',', '.').replace(/:1$/, '')) : null
+      return {
+        label,
+        fg,
+        bg,
+        ratio,
+        ...(p.note ? { note: p.note } : {}),
+        ...(p.kind ? { kind: p.kind } : {}),
+        ...(typeof p.pass === 'boolean' ? { pass: p.pass } : {}),
+        ...(p.job ? { job: p.job } : {}),
+      }
+    })
   }
   if (c && typeof c === 'object') {
     const out = []
-    const byName = new Map(primitives.map((p) => [p.name.toLowerCase(), p.hex]))
-    const resolveHex = (str) => {
-      const m = String(str ?? '').match(/#[0-9a-f]{3,6}/i)
-      if (m) return m[0]
-      for (const [k, hex] of byName) if (hex && String(str).toLowerCase().includes(k)) return hex
-      return null
-    }
     for (const scope of ['light', 'dark']) {
       if (c[scope] && typeof c[scope] === 'object') {
         for (const [label, r] of Object.entries(c[scope])) {
@@ -85,8 +111,8 @@ function parseContrast(c, primitives) {
     }
     if (c.failing && typeof c.failing === 'object') {
       const f = c.failing
-      const fg = f.fg ?? f.a ?? resolveHex(f.pair)
-      const bg = f.bg ?? f.b ?? (fg ? '#ffffff' : null)
+      const fg = resolveVal(f.fg ?? f.a) ?? resolveHexFromText(f.pair)
+      const bg = resolveVal(f.bg ?? f.b) ?? (fg ? '#ffffff' : null)
       const ratio = typeof f.ratio === 'number' ? f.ratio : Number(String(f.ratio ?? '').replace(/:1$/, ''))
       out.push({ label: f.pair ?? f.label ?? 'failing', fg, bg, ratio: Number.isNaN(ratio) ? null : ratio })
     }

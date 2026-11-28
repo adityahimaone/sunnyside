@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1500px; height: 1125px; background: #fffaf1; color: #191a2e; font-family: 'Geist', system-ui, sans-serif; padding: 28px; }
+  #board { width: 1444px; height: 1069px; display: grid; grid-template-columns: 836px 588px; grid-template-rows: 576px 236px 217px; gap: 20px; }
+  .panel { border-radius: 16px; overflow: hidden; position: relative; border: 1px solid rgba(0,0,0,0.12); background: #f3ecdf; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .p-hero { background: #191a2e; color: #f3ecdf; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 32px; }
+  .p-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .p-hero__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,13,11,0.48) 0%, rgba(16,13,11,0.16) 40%, rgba(16,13,11,0.84) 100%); z-index: 1; }
+  .p-hero__top, .p-hero__bottom { position: relative; z-index: 2; }
+  .p-hero__top { display: flex; justify-content: space-between; opacity: 0.85; }
+  .p-hero__title { font-family: 'Syne', Georgia, serif; font-size: 48px; line-height: 1.0; letter-spacing: -0.03em; font-weight: 600; max-width: 15ch; margin: 14px 0 12px; }
+  .p-hero__sub { font-size: 14.5px; line-height: 1.55; opacity: 0.88; max-width: 52ch; }
+  .p-mark { background: #191a2e; color: #f3ecdf; padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .p-pal { padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .p-pal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .swatch { border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.12); background: #fff; }
+  .swatch__color { height: 104px; }
+  .swatch__meta { padding: 8px 9px; }
+  .swatch__name { font-size: 11px; font-weight: 700; display: block; color: #191a2e; }
+  .swatch__hex { font-family: 'Geist Mono', monospace; font-size: 9.5px; color: #555; }
+  .p-type, .p-cast { padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .p-cast__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-items: center; }
+  .p-rules { background: #191a2e; color: #f3ecdf; padding: 18px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .p-rules ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .p-rules li { font-size: 11.25px; line-height: 1.38; opacity: 0.85; padding-left: 14px; position: relative; }
+  .p-rules li::before { content: ''; position: absolute; left: 0; top: 5px; width: 6px; height: 6px; border-radius: 99px; background: #3d53d6; }
+</style>
+</head>
+<body>
+  <div id="board">
+    <div class="panel p-hero">
+      
+      <div class="p-hero__scrim"></div>
+      <div class="p-hero__top"><span class="mono">BRAND KIT · 1.0.0 · SUNNYSIDE</span><span class="mono">DRAWN TRACK · 64 GRID</span></div>
+      <div class="p-hero__bottom">
+        <img src="lockup-reverse.svg" alt="Sunnyside" style="height:36px;width:auto;" />
+        <h1 class="p-hero__title">Sunnyside</h1>
+        <p class="p-hero__sub">The design system behind Side A: warm paper, dark ink, one loud cobalt field, and a drawn sun cast with hard offset shadows.</p>
+      </div>
+    </div>
+    <div class="panel p-mark">
+      <div style="display:flex;justify-content:space-between;opacity:0.6;" class="mono"><span>LOGO / 01 · 64 GRID</span><span>CLEARSPACE 8</span></div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin:auto 0;"><img src="mark-reverse.svg" width="128" height="128" alt="" /><img src="mark-compact-reverse.svg" width="32" height="32" alt="" /></div>
+      <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:16px;display:flex;justify-content:space-between;" class="mono"><span>64 · 32 · 16 COMPACT</span><span>SEPARATE 16PX DRAWING</span></div>
+    </div>
+    <div class="panel p-pal">
+      <div style="display:flex;justify-content:space-between;opacity:0.65;" class="mono"><span>PALETTE / 13 PRIMITIVES</span><span>6 PASS · 2 FAILS · ΔE_OK 0.280</span></div>
+      <div class="p-pal__grid"><div class="swatch"><div class="swatch__color" style="background:#f3ecdf;"></div><div class="swatch__meta"><span class="swatch__name">paper</span><span class="swatch__hex">#f3ecdf</span></div></div><div class="swatch"><div class="swatch__color" style="background:#fffaf1;"></div><div class="swatch__meta"><span class="swatch__name">paper-hi</span><span class="swatch__hex">#fffaf1</span></div></div><div class="swatch"><div class="swatch__color" style="background:#e9dfcf;"></div><div class="swatch__meta"><span class="swatch__name">paper-lo</span><span class="swatch__hex">#e9dfcf</span></div></div><div class="swatch"><div class="swatch__color" style="background:#191a2e;"></div><div class="swatch__meta"><span class="swatch__name">ink</span><span class="swatch__hex">#191a2e</span></div></div><div class="swatch"><div class="swatch__color" style="background:#5f5b6e;"></div><div class="swatch__meta"><span class="swatch__name">muted</span><span class="swatch__hex">#5f5b6e</span></div></div><div class="swatch"><div class="swatch__color" style="background:#3d53d6;"></div><div class="swatch__meta"><span class="swatch__name">cobalt</span><span class="swatch__hex">#3d53d6</span></div></div><div class="swatch"><div class="swatch__color" style="background:#2c3cae;"></div><div class="swatch__meta"><span class="swatch__name">cobalt-ink</span><span class="swatch__hex">#2c3cae</span></div></div></div>
+    </div>
+    <div class="panel p-type">
+      <div style="display:flex;justify-content:space-between;opacity:0.65;" class="mono"><span>TYPE / 03 VOICES</span><span>OPTICAL STACK</span></div>
+      <div><div style="font-family:'Syne',serif;font-size:28px;margin-bottom:6px;">Syne · Aa 14:30</div><div style="font-size:14px;opacity:0.8;">Geist · 64ch reading measure</div><div class="mono" style="margin-top:8px;color:#3d53d6;">Geist Mono · TABULAR-NUMS</div></div>
+    </div>
+    <div class="panel p-cast">
+      <div style="display:flex;justify-content:space-between;opacity:0.65;" class="mono"><span>CAST / 6 COMPANION MARKS</span><span>64-UNIT GRID</span></div>
+      <div class="p-cast__grid"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><img src="cast/bolt.svg" width="38" height="38" alt="" /><span class="mono">bolt</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><img src="cast/burst.svg" width="38" height="38" alt="" /><span class="mono">burst</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><img src="cast/daisy.svg" width="38" height="38" alt="" /><span class="mono">daisy</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><img src="cast/heart.svg" width="38" height="38" alt="" /><span class="mono">heart</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><img src="cast/smiley.svg" width="38" height="38" alt="" /><span class="mono">smiley</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><img src="cast/sun.svg" width="38" height="38" alt="" /><span class="mono">sun</span></div></div>
+    </div>
+    <div class="panel p-rules">
+      <div style="display:flex;justify-content:space-between;opacity:0.55;" class="mono"><span>ARCHITECTURAL LAWS</span><span>GATE V7.0</span></div>
+      <ul>
+        <li><b>Honest contrast ledger.</b> Failing pairs are assigned graphic-only jobs and published.</li>
+        <li><b>Separate 16px compact.</b> Favicons swap to a simplified vector drawing below 24px.</li>
+        <li><b>CVD safety gate.</b> Deuteranopia &amp; Protanopia ΔE_OK ≥ 0.045 verified.</li>
+      </ul>
+      <div style="display:flex;justify-content:space-between;opacity:0.45;" class="mono"><span>SUNNYSIDE</span><span>SUNNYSIDE V7.0</span></div>
+    </div>
+  </div>
+</body>
+</html>

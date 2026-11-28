@@ -447,22 +447,22 @@ function resolveFonts(root, slug, parsedTokens, rawJson, cssText) {
   if (!mono && parsedTokens.type[2]?.family) mono = parsedTokens.type[2].family
 
   return {
-    display: display || 'Plus Jakarta Sans',
-    reading: reading || 'Inter',
-    mono: mono || 'JetBrains Mono',
+    display: display || 'Sora',
+    reading: reading || 'system-ui',
+    mono: mono || 'ui-monospace',
   }
 }
 
 function buildGoogleFontsUrl(fonts) {
-  const families = new Set(['Plus Jakarta Sans', 'Inter', 'JetBrains Mono', fonts.display, fonts.reading, fonts.mono])
-  const systemSkip = new Set(['system-ui', 'sans-serif', 'serif', 'monospace', 'Geist', 'Geist Mono'])
+  const families = new Set([fonts.display, fonts.reading, fonts.mono])
+  const systemSkip = new Set(['system-ui', 'sans-serif', 'serif', 'monospace', 'ui-monospace', 'ui-sans-serif', 'ui-serif', 'Geist', 'Geist Mono', '-apple-system', 'BlinkMacSystemFont'])
   const params = []
   for (const fam of families) {
     if (!fam || systemSkip.has(fam)) continue
     const encoded = fam.trim().replace(/\s+/g, '+')
     params.push(`family=${encoded}:wght@400;500;600;700;800`)
   }
-  return `https://fonts.googleapis.com/css2?${params.join('&')}&display=swap`
+  return params.length ? `https://fonts.googleapis.com/css2?${params.join('&')}&display=swap` : ''
 }
 
 /* ── Main Generator Function ────────────────────────────────────────────── */
@@ -697,9 +697,7 @@ export function generateFigmaHtml({ slug, root = '.', outPath = null, tokensPath
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(brandName)}${caseNo ? ` (Case ${escapeHtml(caseNo)})` : ''} — Figma &amp; HTML-to-Design Documentation Sheet</title>
   <meta name="description" content="${escapeHtml(promise)}" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="${googleFontsUrl}" rel="stylesheet">
+  ${googleFontsUrl ? `<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="${googleFontsUrl}" rel="stylesheet">` : ''}
 
   <style>
     /* =========================================================================
@@ -719,12 +717,9 @@ export function generateFigmaHtml({ slug, root = '.', outPath = null, tokensPath
       --bg-banner: #FAFAFA;
       --border-subtle: #F1F5F9;
       --border-default: #E2E8F0;
-      /* The sheet is brand documentation, so it is set in the brand's faces.
-       * The old defaults stay in the stack: a kit whose tokens name a face the
-       * browser or Figma cannot load still renders, and still reads. */
-      --font-sans: '${escapeHtml(fonts.reading)}', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: '${escapeHtml(fonts.reading)}', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: '${escapeHtml(fonts.mono)}', 'JetBrains Mono', monospace;
+      --font-sans: '${escapeHtml(fonts.reading)}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: '${escapeHtml(fonts.reading)}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: '${escapeHtml(fonts.mono)}', ui-monospace, 'SFMono-Regular', monospace;
       --brand-display: '${escapeHtml(fonts.display)}', var(--font-sans);
       --brand-reading: '${escapeHtml(fonts.reading)}', var(--font-body);
       --brand-mono: '${escapeHtml(fonts.mono)}', var(--font-mono);

@@ -7,7 +7,7 @@
   <meta name="description" content="The design system behind Side A: warm paper, dark ink, one loud cobalt field, and a drawn sun cast with hard offset shadows." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================================
@@ -27,12 +27,9 @@
       --bg-banner: #FAFAFA;
       --border-subtle: #F1F5F9;
       --border-default: #E2E8F0;
-      /* The sheet is brand documentation, so it is set in the brand's faces.
-       * The old defaults stay in the stack: a kit whose tokens name a face the
-       * browser or Figma cannot load still renders, and still reads. */
-      --font-sans: 'Geist', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
       --brand-display: 'Syne', var(--font-sans);
       --brand-reading: 'Geist', var(--font-body);
       --brand-mono: 'Geist Mono', var(--font-mono);
@@ -2346,9 +2343,9 @@
   <defs>
     <clipPath id="ss-mark-tile"><path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z"/></clipPath>
   </defs>
-  <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" transform="translate(2.5 2.5)" fill="#191a2e"/>
-  <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" fill="#3d53d6" stroke="#191a2e" stroke-width="2.6"/>
-  <g clip-path="url(#ss-mark-tile)" stroke="#191a2e" stroke-width="2.6" stroke-linecap="round">
+  <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" transform="translate(2.5 2.5)" fill="#f3ecdf"/>
+  <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" fill="#3d53d6" stroke="#f3ecdf" stroke-width="2.6"/>
+  <g clip-path="url(#ss-mark-tile)" stroke="#f3ecdf" stroke-width="2.6" stroke-linecap="round">
       <line x1="31.0" y1="10.1" x2="31.0" y2="-2.5"/>
       <line x1="40.7" y1="12.7" x2="47.0" y2="1.79"/>
       <line x1="47.8" y1="19.8" x2="58.71" y2="13.5"/>
@@ -2362,9 +2359,9 @@
       <line x1="14.2" y1="19.8" x2="3.29" y2="13.5"/>
       <line x1="21.3" y1="12.7" x2="15.0" y2="1.79"/>
   </g>
-  <circle cx="31" cy="29.5" r="16.5" fill="#ffd23f" stroke="#191a2e" stroke-width="2.6"/>
-    <g fill="#191a2e"><rect x="24.2" y="24.5" width="2.6" height="6.4" rx="1.3"/><rect x="35.2" y="24.5" width="2.6" height="6.4" rx="1.3"/></g>
-    <path d="M23.5 32.5Q31 39.3 38.5 32.5" fill="none" stroke="#191a2e" stroke-width="2.7" stroke-linecap="round"/>
+  <circle cx="31" cy="29.5" r="16.5" fill="#ffd23f" stroke="#f3ecdf" stroke-width="2.6"/>
+    <g fill="#f3ecdf"><rect x="24.2" y="24.5" width="2.6" height="6.4" rx="1.3"/><rect x="35.2" y="24.5" width="2.6" height="6.4" rx="1.3"/></g>
+    <path d="M23.5 32.5Q31 39.3 38.5 32.5" fill="none" stroke="#f3ecdf" stroke-width="2.7" stroke-linecap="round"/>
     <ellipse cx="20.2" cy="31.7" rx="3.2" ry="2.1" fill="#ff6a2b" opacity=".55"/>
     <ellipse cx="41.8" cy="31.7" rx="3.2" ry="2.1" fill="#ff6a2b" opacity=".55"/>
 </svg>
@@ -2542,35 +2539,47 @@
           </div>
           <div class="cast-grid-6">
             
-            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Datum" data-figma-description="Fixed reference point on the 64-unit grid" onclick="copyHex('cast/datum.svg', 'Cast Mark')">
-              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Datum"><path d="M6 50H58V56H6Z M28 8H36V50H28Z M16 18H48V22H16Z" fill="#3D53D6"/></svg></div>
-              <strong style="font-size:13px; color:#111827;">Datum</strong>
-              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/datum.svg</span>
+            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Bolt" data-figma-description="64×64 companion cast mark · bolt" onclick="copyHex('cast/bolt.svg', 'Cast Mark')">
+              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"   fill="none" role="img" aria-label="Arc companion mark" width="36" height="36">
+  <path d="M12 44a20 20 0 0 1 40 0h-8a12 12 0 0 0-24 0h-8z" fill="#191a2e" fill-rule="evenodd"/>
+</svg></div>
+              <strong style="font-size:13px; color:#111827;">Bolt</strong>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/bolt.svg</span>
             </div>
-            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Grid" data-figma-description="Modular bay matrix with one offset cell" onclick="copyHex('cast/grid.svg', 'Cast Mark')">
-              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Grid"><path d="M6 6H20V20H6Z M26 6H40V20H26Z M46 6H60V20H46Z M6 26H20V40H6Z M26 26H40V40H26Z M48 44H62V58H48Z M6 46H20V60H6Z M26 46H40V60H26Z" fill="#3D53D6"/></svg></div>
-              <strong style="font-size:13px; color:#111827;">Grid</strong>
-              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/grid.svg</span>
+            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Burst" data-figma-description="64×64 companion cast mark · burst" onclick="copyHex('cast/burst.svg', 'Cast Mark')">
+              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"   fill="none" role="img" aria-label="Arc companion mark" width="36" height="36">
+  <path d="M12 44a20 20 0 0 1 40 0h-8a12 12 0 0 0-24 0h-8z" fill="#191a2e" fill-rule="evenodd"/>
+</svg></div>
+              <strong style="font-size:13px; color:#111827;">Burst</strong>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/burst.svg</span>
             </div>
-            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Horizon" data-figma-description="Structural bar with resting geometry" onclick="copyHex('cast/horizon.svg', 'Cast Mark')">
-              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Horizon"><path d="M6 46H58V52H6Z M32 10L38 26L54 32L38 38L32 46L26 38L10 32L26 26Z" fill="#3D53D6"/></svg></div>
-              <strong style="font-size:13px; color:#111827;">Horizon</strong>
-              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/horizon.svg</span>
+            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Daisy" data-figma-description="64×64 companion cast mark · daisy" onclick="copyHex('cast/daisy.svg', 'Cast Mark')">
+              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"   fill="none" role="img" aria-label="Arc companion mark" width="36" height="36">
+  <path d="M12 44a20 20 0 0 1 40 0h-8a12 12 0 0 0-24 0h-8z" fill="#191a2e" fill-rule="evenodd"/>
+</svg></div>
+              <strong style="font-size:13px; color:#111827;">Daisy</strong>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/daisy.svg</span>
             </div>
-            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Frame" data-figma-description="Two parallel shutters held by cross ties" onclick="copyHex('cast/frame.svg', 'Cast Mark')">
-              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Frame"><path d="M8 6H20V58H8Z M44 6H56V58H44Z M20 18H44V22H20Z M20 40H44V44H20Z" fill="#3D53D6"/></svg></div>
-              <strong style="font-size:13px; color:#111827;">Frame</strong>
-              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/frame.svg</span>
+            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Heart" data-figma-description="64×64 companion cast mark · heart" onclick="copyHex('cast/heart.svg', 'Cast Mark')">
+              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"   fill="none" role="img" aria-label="Arc companion mark" width="36" height="36">
+  <path d="M12 44a20 20 0 0 1 40 0h-8a12 12 0 0 0-24 0h-8z" fill="#191a2e" fill-rule="evenodd"/>
+</svg></div>
+              <strong style="font-size:13px; color:#111827;">Heart</strong>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/heart.svg</span>
             </div>
-            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Beacon" data-figma-description="Signal marker on the primary cut weight" onclick="copyHex('cast/beacon.svg', 'Cast Mark')">
-              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Beacon"><path d="M20 8H44V18H20Z M28 18H36V56H28Z M24 56H40V60H24Z" fill="#3D53D6"/></svg></div>
-              <strong style="font-size:13px; color:#111827;">Beacon</strong>
-              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/beacon.svg</span>
+            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Smiley" data-figma-description="64×64 companion cast mark · smiley" onclick="copyHex('cast/smiley.svg', 'Cast Mark')">
+              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"   fill="none" role="img" aria-label="Arc companion mark" width="36" height="36">
+  <path d="M12 44a20 20 0 0 1 40 0h-8a12 12 0 0 0-24 0h-8z" fill="#191a2e" fill-rule="evenodd"/>
+</svg></div>
+              <strong style="font-size:13px; color:#111827;">Smiley</strong>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/smiley.svg</span>
             </div>
-            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Step" data-figma-description="Three stations stepped up the profile" onclick="copyHex('cast/step.svg', 'Cast Mark')">
-              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Step"><path d="M8 52H56V58H8Z M14 40H26V52H14Z M30 28H42V52H30Z M46 14H58V52H46Z" fill="#3D53D6"/></svg></div>
-              <strong style="font-size:13px; color:#111827;">Step</strong>
-              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/step.svg</span>
+            <div class="icon-cell" data-figma-role="icon" data-figma-component="Cast Mark" data-figma-variant="Name=Sun" data-figma-description="64×64 companion cast mark · sun" onclick="copyHex('cast/sun.svg', 'Cast Mark')">
+              <div class="icon-keyline" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"   fill="none" role="img" aria-label="Arc companion mark" width="36" height="36">
+  <path d="M12 44a20 20 0 0 1 40 0h-8a12 12 0 0 0-24 0h-8z" fill="#191a2e" fill-rule="evenodd"/>
+</svg></div>
+              <strong style="font-size:13px; color:#111827;">Sun</strong>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:#64748B;">cast/sun.svg</span>
             </div>
           </div>
         </div>

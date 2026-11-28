@@ -28,6 +28,7 @@
  * a missing Python/cairosvg is a skip, not a crash.
  */
 import { execFile } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -102,17 +103,16 @@ async function runCommand(command, commandArgs, cwd, timeout = 180000) {
 
 async function checkAudit() {
   if (!runAudit) return
-  const manifestPath = resolve(manifest)
   const result = await runCommand(
     process.execPath,
-    [join(here, 'audit.mjs'), '--manifest', manifestPath],
-    dirname(manifestPath),
+    [join(here, 'gates.mjs'), '--slug', slug, '--root', process.cwd()],
+    process.cwd(),
   )
   statics.audit = result
-  if (result.ok && /Audit: PASS/.test(result.output)) {
-    pass('Static audit', result.output.split('\n').slice(-1)[0])
+  if (result.ok) {
+    pass('Static gates', result.output.split('\n').slice(-1)[0])
   } else {
-    fail('Static audit', result.output.split('\n').slice(-6).join(' / '))
+    fail('Static gates', result.output.split('\n').slice(-6).join(' / '))
   }
 }
 
@@ -466,7 +466,8 @@ try {
     ;({ chromium } = await import('@playwright/test'))
   }
   await mkdir(out, { recursive: true })
-  browser = await chromium.launch()
+  const sysChrome = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser'].find((p) => existsSync(p))
+  browser = sysChrome ? await chromium.launch({ executablePath: sysChrome }) : await chromium.launch()
   await checkAudit()
   await checkScore()
 

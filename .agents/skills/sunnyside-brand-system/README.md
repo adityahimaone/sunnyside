@@ -6,6 +6,13 @@ and static quality gates.
 
 Built from shipped cases (listed in `references/case-evidence.md`), starting with Sunnyside, Vitrine, Huginn, Riso Co., Hachure, Cove, Strand, Clearing, Porphyry, Jakarta, Bluewater, Vesper, Halation, and Tavola. The method travels; the marks do not.
 
+## v7.0.0: Atomic Forge, Mechanical Gates, WebP Boards & 27-Case Retrofit
+
+- **Single Entry Point (`scripts/forge.mjs`)**: Atomic temp-dir staging generates 10/10 SVGs, 6-mark cast, procedural fields, `tokens.json`, `<slug>-tokens.css`, machine-checked `DESIGN.md` (with computed contrast FAILs and CVD $\Delta E_{\text{OK}}$ table), 3000×2250 WebP board, and host registration (`cases.ts`, `collections.ts`, `case-fonts.ts`, route page) in one run.
+- **Fast Sharp Board Pipeline (`scripts/brandkit-board.mjs`)**: Renders canonical 3000×2250 `<slug>-brandkit.webp` boards via `sharp` in <700 ms (with `--retrofit` batch mode and `--png` export).
+- **Mechanical Gate Enforcement (`scripts/gates.mjs`)**: Adds `manifest` (10/10 SVGs, 6/6 cast, 3000×2250 WebP $\le 750\text{ KB}$, `DESIGN.md` contrast+CVD, index+page, 3.5 MB case budget), mechanical font reflex scanning across `Layout.astro` / pages / `*-figma.html`, `--all` repo sweeps, and `--check-sync`.
+- **Script Consolidation**: Consolidated 34 scripts into 18 active scripts + shared `scripts/lib/` (`mark-engine.mjs`, `fields.mjs`, `design-md.mjs`, `hue-seed.mjs`, `tokens.mjs`, `cvd.mjs`), removing 16 legacy duplicates, 6 dead templates, and 3 unused references.
+
 ## v6.0.0: Unified Declarative Forge, Multi-Effect Engine, CVD & Anti-AI Reflex Gates
 
 - **Unified Declarative Forge (`scripts/forge.mjs`)**: Consolidates ad-hoc scripting into a deterministic, single-pass pipeline reading `<slug>.brand.json` and emitting tokens, CSS, SVGs, 6-mark companion cast, DESIGN.md, and 3000×2250 6-panel boards in under 2 seconds.
