@@ -38,9 +38,14 @@ jobs:
           diff -rq skills/sunnyside-thumbnail .agents/skills/sunnyside-thumbnail
           diff -rq skills/implement-brand-system .agents/skills/implement-brand-system
       - name: Unit tests
-        run: node --test "skills/sunnyside-brand-system/scripts/test/*.test.mjs"
-      - name: Static gates self-test
-        run: node skills/sunnyside-brand-system/scripts/gates.mjs --self-test
+        run: |
+          node --test "skills/sunnyside-brand-system/scripts/test/*.test.mjs"
+          node --test "skills/sunnyside-taste-ui/scripts/test/*.test.mjs"
+      - name: Static gates self-test & doc check
+        run: |
+          node skills/sunnyside-brand-system/scripts/gates.mjs --self-test
+          node skills/sunnyside-brand-system/scripts/gates.mjs --check-docs --root .
+          node skills/sunnyside-taste-ui/scripts/gate.mjs --self-test
       # Sunnyside is the known-good case that ships in this repo
       - name: Known-good case still clears every gate
         run: node skills/sunnyside-brand-system/scripts/gates.mjs --slug sunnyside

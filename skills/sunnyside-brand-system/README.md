@@ -6,6 +6,11 @@ and static quality gates.
 
 Built from shipped cases (listed in `references/case-evidence.md`), starting with Sunnyside, Vitrine, Huginn, Riso Co., Hachure, Cove, Strand, Clearing, Porphyry, Jakarta, Bluewater, Vesper, Halation, and Tavola. The method travels; the marks do not.
 
+## v7.1.0: Declarative Spec Backfill, Doc-Consistency Gate & Audit Fixes
+
+- **All 28 Cases Spec-Backed (`brand/<slug>.brand.json`)**: Backfilled `.brand.json` specs for all 26 legacy/retrofitted cases (`forge.mjs` `spec.overrides` preserves exact shipped SVGs/tokens/CSS/DESIGN.md with explicit deviation notes) and verified 28/28 temp-directory round-trips with 0-byte diffs on tokens, CSS, SVGs, cast, and `DESIGN.md`.
+- **Doc-Consistency Gate (`scripts/gates.mjs --check-docs`)**: Fails when `SKILL.md`, `references/`, `templates/`, or `examples/` cite non-existent files or stale deleted scripts / `1500 × 1125` claims; wired into `.github/workflows/skill-check.yml`.
+
 ## v7.0.0: Atomic Forge, Mechanical Gates, WebP Boards & 27-Case Retrofit
 
 - **Single Entry Point (`scripts/forge.mjs`)**: Atomic temp-dir staging generates 10/10 SVGs, 6-mark cast, procedural fields, `tokens.json`, `<slug>-tokens.css`, machine-checked `DESIGN.md` (with computed contrast FAILs and CVD $\Delta E_{\text{OK}}$ table), 3000×2250 WebP board, and host registration (`cases.ts`, `collections.ts`, `case-fonts.ts`, route page) in one run.
@@ -331,22 +336,20 @@ repo. Adopted what held up, rejected what would have cost more than it saved.
 ## What is in the box
 
 ```
-SKILL.md                      the whole method in one read
-references/research.md        studying a category, DESIGN.md, free-asset licences
+SKILL.md                      the whole method in one read (v7.1.0)
+CHANGELOG.md                  v6.0.0 -> v7.1.0 changelog
 references/case-evidence.md   every case, their numbers, the recurring decisions
-references/surfaces.md       18 canonical nine-slot contracts (#1-#18)
-references/styles.md         28-contract library, aliases, recipes, behaviours, overrides
+references/surfaces.md        18 canonical nine-slot contracts (#1-#18)
+references/styles.md          28-contract library, aliases, recipes, behaviours, overrides
 references/gates.md           the gate checks and the QA checklist
-references/immersive.md       the seven recipes with code
-references/tokens-and-docs.md token layers and the llms twin
-references/figma-export.md    tokens to Figma, the emitters, the traps
+references/figma-export.md    tokens to Figma, canonical replay, traps
 references/logo-system.md     grid, family, favicon
 references/form-theming.md    the form kit every case ships
 references/craft-bar.md       the drawn-track bar and the marks composition
-scripts/                      init, detach, gates, brand-ref, assets, design-md, forge, cast,
-                              score, audit, qa, board, icons, figma, sync-skill.sh
-templates/                    design system page, single page, case page, guidelines, audit
-examples/                     Sunnyside and Vitrine, plus brand-forge configs
+scripts/                      forge.mjs, gates.mjs, brandkit-board.mjs, detach-check.mjs,
+                              brand-ref.mjs, assets.mjs, qa.mjs, figma-*, lib/*, test/*
+templates/                    design system page, single page, case page, guidelines, figma-replay-*
+examples/                     Sunnyside and Vitrine, plus v7 .brand.json configs
 ```
 
 ## Install

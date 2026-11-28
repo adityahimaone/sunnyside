@@ -27,7 +27,7 @@ method.
   only when it is the subject (sun, lens, face), never a badge or Venn. Ships a
   drawn wordmark and an optional 4–6 mark cast.
 - **Cast:** punctuation, not a second logo set. One cut line, one flat fill, one
-  job per mark. Use `scripts/cast-forge.mjs` for a starting set.
+  job per mark. Use `scripts/forge.mjs` (`scripts/lib/mark-engine.mjs`) for a starting set.
 - **Composition:** logo card, wordmark scale, cast drawer, one rule. A row of
   equal logo tiles is not a mark system.
 
@@ -159,7 +159,7 @@ palette is the system, not a mood.
 
 ## 9. Generating the family (vector, text-free, 22 concepts)
 
-`scripts/brand-forge.mjs` implements the build above as code so every run starts
+`scripts/forge.mjs` (`scripts/lib/mark-engine.mjs`) implements the build above as code so every run starts
 with a complete, tested 12-SVG family (`mark`, `mark-compact`, `mark-compact-reverse`, `glyph`, `mark-reverse`, `mark-mono`, `icon`, `wordmark`, `wordmark-reverse`, `lockup`, `lockup-reverse`, `lockup-stacked`, `lockup-stacked-reverse`) instead of a blank file. You can pass `--tokens features/<slug>/tokens.json` directly without writing a separate `brand.json`.
 
 ### Constructed Track (fill-only, zero circle, zero stroke, 2–4 primitives)
@@ -200,7 +200,7 @@ compare at 16px → keep one → write why the rest lost → hand-refine points 
 the grid → re-run. Vary **theme DNA** before geometry; material is what makes the
 mark yours.
 
-Guarantees the generator makes (and `audit.mjs` re-checks): one viewBox for the
+Guarantees the generator makes (and `scripts/gates.mjs` re-checks): one viewBox for the
 whole family, no `<text>`, compact has fewer shapes, reverse and mono are drawn
 not flattened, every contrast pair measured.
 

@@ -4,7 +4,7 @@ A design system that only exists as HTML is a website. The export to Figma is
 what makes it a system other people can use: variables someone can bind, styles
 someone can apply, components someone can instance.
 
-This file is the contract for `scripts/figma-forge.mjs`. One token source, two
+This file is the contract for `scripts/figma-handoff.mjs` (`scripts/figma-manifest.mjs` + `scripts/figma-replay.mjs`). One token source, two
 emitters, and a list of what neither of them can carry.
 
 ## Why a generator
@@ -13,18 +13,12 @@ A hand-written Figma plugin is a second implementation of the palette. It drifts
 the first time the brand moves, and nobody notices until a designer uses a
 swatch that was retired two months ago.
 
-`figma-forge.mjs` reads the same `tokens.json` the page reads and writes the
-plugin. When the tokens change you re-run one command; the plugin is not edited,
+`figma-handoff.mjs` reads the same `tokens.json` the page reads and writes the
+canonical replay plugin. When the tokens change you re-run one command; the plugin is not edited,
 it is replaced.
 
 ```bash
-node scripts/figma-forge.mjs \
-  --tokens features/<slug>/tokens.json \
-  --css    public/brand/<slug>/<slug>-tokens.css \
-  --brand  public/brand/<slug> \
-  --html   app/design-system/<slug>/page.html \
-  --slug   <slug> --name "<Name>" --essence "<one line>" \
-  --out    design/figma/<slug> --target both
+node scripts/figma-handoff.mjs --slug <slug> --root .
 ```
 
 `--check` prints what it resolved and writes nothing. Run it first: it is the
@@ -75,11 +69,11 @@ the system: the tokens as variables, the roles as styles, the states as variants
 
 Run these before saying the export is done. Each one has failed here.
 
-**1 · The plugin builds.** `scripts/figma-smoke.mjs` runs the generated plugin
+**1 · The plugin builds.** `scripts/figma-replay-smoke.mjs` runs the generated plugin
 against a stub of the Figma API and reports what it created.
 
 ```bash
-node scripts/figma-smoke.mjs design/figma/<slug>/code.js
+node scripts/figma-replay-smoke.mjs design/figma/<slug>-replay/code.js
 ```
 
 It fails on: a variable written before its collection, a text style whose font
@@ -163,8 +157,7 @@ Result on the second run: 33 variables (15 colour across two modes, 18 numbers),
 ## The board, and why it is drawn in ops
 
 `--target openpencil` no longer imports an HTML page. It builds a board from
-`scripts/board.mjs`, which emits **drawing instructions** — rect, line, circle,
-text, vector — and `templates/openpencil-board.js` turns them into real nodes.
+`scripts/brandkit-board.mjs`, which renders the 3000 × 2250 6-panel WebP board.
 
 That is not a preference. It is what survived four failed approaches:
 
@@ -244,9 +237,8 @@ The two emitters above rebuild the *system* from tokens. Neither one imports the
 for it plus the plugin that reconnects the result.
 
 ```
-tokens.json ─┬─ figma-html.mjs   → <slug>-figma.html ─→ html.to.design / Stitch ─┐
-             ├─ figma-forge.mjs  → build plugin (variables, styles, variants) ──┼→ Figma
-             └─ figma-bind.mjs   → bind plugin  (measured RGB → variables) ─────┘
+tokens.json ─┬─ figma-html.mjs    → <slug>-figma.html  ─→ html.to.design / Stitch ─┐
+             └─ figma-handoff.mjs → canonical manifest + replay plugin ─────────────┼→ Figma
 ```
 
 `scripts/figma-html.mjs` writes one self-contained white-background HTML file
@@ -266,7 +258,7 @@ node scripts/figma-html.mjs --slug <slug> --root .
 folders. Both `primitives[]` and `color{}` token shapes are supported; a case
 with no `contrast` array simply gets an empty ledger.
 
-`templates/figma-doc.html` is the shipped reference output for Setout (Case 24).
+`public/brand/setout/setout-figma.html` is the shipped reference output for Setout (Case 24).
 The generator builds its HTML inline, so that file is documentation, not an
 input — do not wire it into the build.
 
@@ -284,8 +276,7 @@ What no importer does is bind your OKLCH tokens to Figma variables. That is the
 one honest gap, and it is ~one screen of API:
 
 ```bash
-node scripts/figma-bind.mjs --slug <slug> --root . --out design/figma/<slug>-bind
-node scripts/figma-bind-smoke.mjs design/figma/<slug>-bind/code.js
+node scripts/figma-parity.mjs --manifest design/figma/<slug>.manifest.json --plugin design/figma/<slug>-replay/code.js
 ```
 
 The generated plugin walks the selection (or the whole page), matches each SOLID

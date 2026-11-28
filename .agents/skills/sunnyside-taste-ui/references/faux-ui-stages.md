@@ -75,15 +75,15 @@ export function WindowStage({ namespace = '--ss-' }) {
 ```
 
 ```css
-/* window-stage.module.css */
+/* window-stage.module.css — 100% zero-drift brand tokens (no raw hex fallbacks) */
 .stageWindow {
   position: relative;
-  border-radius: var(--radius-lg, 16px);
-  background: var(--surface-plate, #ffffff);
-  border: 1px solid color-mix(in oklab, var(--text-primary, #111) 12%, transparent);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-lg);
+  background: var(--surface-plate);
+  border: 1px solid color-mix(in oklab, var(--text-primary) 12%, transparent);
+  box-shadow: 0 24px 48px -12px color-mix(in oklab, var(--text-primary) 12%, transparent);
   overflow: hidden;
-  font-family: var(--font-reading, sans-serif);
+  font-family: var(--font-reading);
 }
 
 .stageTitlebar {
@@ -91,8 +91,8 @@ export function WindowStage({ namespace = '--ss-' }) {
   align-items: center;
   gap: 14px;
   padding: 12px 16px;
-  background: color-mix(in oklab, var(--surface-plate, #fff) 92%, var(--text-primary, #000));
-  border-bottom: 1px solid color-mix(in oklab, var(--text-primary, #111) 8%, transparent);
+  background: color-mix(in oklab, var(--surface-plate) 92%, var(--text-primary));
+  border-bottom: 1px solid color-mix(in oklab, var(--text-primary) 8%, transparent);
 }
 
 .stageTrafficLights {
@@ -104,16 +104,16 @@ export function WindowStage({ namespace = '--ss-' }) {
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--text-primary, #111) 24%, transparent);
+  background: color-mix(in oklab, var(--text-primary) 24%, transparent);
 }
 
 .stageAddressBar {
   font-size: 11px;
-  color: var(--text-secondary, #666);
+  color: var(--text-secondary);
   padding: 3px 10px;
-  background: var(--surface-plate, #fff);
+  background: var(--surface-plate);
   border-radius: 6px;
-  border: 1px solid color-mix(in oklab, var(--text-primary, #111) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--text-primary) 8%, transparent);
 }
 
 .stageBody {
@@ -124,7 +124,7 @@ export function WindowStage({ namespace = '--ss-' }) {
 
 .stageSidebar {
   padding: 16px 12px;
-  border-right: 1px solid color-mix(in oklab, var(--text-primary, #111) 8%, transparent);
+  border-right: 1px solid color-mix(in oklab, var(--text-primary) 8%, transparent);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -135,14 +135,14 @@ export function WindowStage({ namespace = '--ss-' }) {
   font-weight: 600;
   padding: 6px 8px;
   border-radius: 6px;
-  background: color-mix(in oklab, var(--accent, #d84b2a) 12%, transparent);
-  color: var(--accent, #d84b2a);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  color: var(--accent);
 }
 
 .sidebarItem {
   font-size: 12px;
   padding: 6px 8px;
-  color: var(--text-secondary, #666);
+  color: var(--text-secondary);
 }
 
 .stageMain {

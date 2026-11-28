@@ -252,7 +252,7 @@ function buildBoardSvg({ slug, tk, pal, fonts, castItems, heroDataUri, lockupSvg
 </svg>`
 }
 
-export async function renderBrandkitBoard({ slug, root = '.', tokensPath = '', brandDir = '', outPath = '', emitPng = false, useBrowser = false }) {
+export async function renderBrandkitBoard({ slug, root = '.', tokensPath = '', brandDir = '', outPath = '', emitPng = false, useBrowser = false, writeHtml = true }) {
   const resolvedRoot = resolve(root)
   const tokFile = tokensPath ? resolve(resolvedRoot, tokensPath) : findTokens(resolvedRoot, slug)
   if (!tokFile || !existsSync(tokFile)) throw new Error(`tokens.json not found for ${slug}`)
@@ -300,7 +300,7 @@ export async function renderBrandkitBoard({ slug, root = '.', tokensPath = '', b
 
   const html = buildBoardHtml({ slug, tk, pal, fonts, castItems, heroFile, lockupRel, markRel, compactRel, passesCount, failsCount, minCvd })
   const htmlOut = join(bDir, 'brandkit.html')
-  writeFileSync(htmlOut, html, 'utf8')
+  if (writeHtml || useBrowser) writeFileSync(htmlOut, html, 'utf8')
 
   const sharp = await loadSharp(resolvedRoot)
   if (useBrowser) {

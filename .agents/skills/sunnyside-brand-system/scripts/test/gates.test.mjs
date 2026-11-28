@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
+import { cpSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import test from 'node:test'
+import { checkSkillDocs } from '../gates.mjs'
 import { gates, goodCase, put, run, tmp } from './helpers.mjs'
 
 test('a sound case passes every gate that can run, and exits 0', () => {
@@ -28,6 +31,17 @@ test('palette: a primitive the CSS never declares fails', () => {
   const r = tmp()
   goodCase(r, 'x', { css: ':root{--xx-ink:#111111;--xx-paper:#f5f0e6;}' })
   assert.match(gates(r, 'x').row('palette').detail, /glow is in tokens.json but not declared/)
+})
+
+test('checkSkillDocs fails when a temp SKILL.md cites a deleted script', async () => {
+  const r = tmp()
+  const repoRoot = resolve(import.meta.dirname, '../../../..')
+  cpSync(join(repoRoot, 'skills/sunnyside-brand-system'), join(r, 'skills/sunnyside-brand-system'), { recursive: true })
+  const badSkill = join(r, 'skills/sunnyside-brand-system/SKILL.md')
+  writeFileSync(badSkill, readFileSync(badSkill, 'utf8') + '\nSee `scripts/field-forge.mjs`.\n', 'utf8')
+  const res = await checkSkillDocs(r)
+  assert.equal(res.ok, false)
+  assert.match(res.detail, /field-forge\.mjs/)
 })
 
 test('palette: oklch values compare by number, and drift fails (primitive{} shape)', () => {

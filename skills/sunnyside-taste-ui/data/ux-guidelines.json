@@ -1,0 +1,17 @@
+[
+  { "id": "form-inline-blur", "domain": "forms", "priority": "HIGH", "rule": "Validate fields inline on blur/change after first interaction; never wipe user input on error." },
+  { "id": "form-error-summary", "domain": "forms", "priority": "CRITICAL", "rule": "Multi-field form failures must render a linked error summary at top and move focus to it on submit." },
+  { "id": "form-allow-paste", "domain": "forms", "priority": "HIGH", "rule": "Never block paste on email, token, or password fields; support password managers and forgiving whitespace trimming." },
+  { "id": "form-unsaved-guard", "domain": "forms", "priority": "MEDIUM", "rule": "Warn before navigating away from dirty multi-step forms or configuration workbenches." },
+  { "id": "form-explicit-labels", "domain": "forms", "priority": "CRITICAL", "rule": "Every input has a visible <label for> element; placeholders are hints, never labels." },
+  { "id": "nav-deep-linking", "domain": "nav", "priority": "HIGH", "rule": "Tabs, filters, and drawers that represent shareable views should sync to URL search params or hash." },
+  { "id": "nav-predictable-back", "domain": "nav", "priority": "HIGH", "rule": "Browser Back closes transient state or returns to previous scroll/filter state rather than resetting." },
+  { "id": "nav-focus-main", "domain": "nav", "priority": "CRITICAL", "rule": "Include a skip-to-main link first in DOM order; route changes move focus to main heading or landmark." },
+  { "id": "nav-bar-discipline", "domain": "nav", "priority": "HIGH", "rule": "Header holds brand wordmark + 3-5 plain text links + at most 1 action; never cram search bars and badges into marketing nav." },
+  { "id": "chart-type-match", "domain": "charts", "priority": "MEDIUM", "rule": "Use tabular ledgers for exact comparison, sparklines/lines for time series, and bars for categorical counts." },
+  { "id": "chart-sr-table", "domain": "charts", "priority": "CRITICAL", "rule": "Pair visual telemetry/charts with an accessible HTML <table> or aria-label insight summary and non-color state labels." },
+  { "id": "chart-kb-tooltips", "domain": "charts", "priority": "HIGH", "rule": "Interactive chart points/rows must be keyboard focusable (Enter/Space/Arrow) and never hover-only." },
+  { "id": "a11y-contrast-dual", "domain": "ux", "priority": "CRITICAL", "rule": "Check >= 4.5:1 normal text and >= 3.0:1 large text independently in both light and dark scopes." },
+  { "id": "a11y-target-size", "domain": "ux", "priority": "HIGH", "rule": "Controls outside running prose meet >= 24x24px minimum (primary mobile CTAs >= 44px height) with >= 8px gap." },
+  { "id": "perf-cls-dims", "domain": "ux", "priority": "HIGH", "rule": "Reserve explicit width/height or aspect-ratio on every <img> and faux-UI stage so CLS < 0.10." }
+]

@@ -17,7 +17,7 @@
  *              and the API is meant for human-chosen images, so search is capped at 8 results.
  *   iconify    no key.  Licence varies per icon set; it is read and recorded, never assumed.
  *
- * Not for marks. A logo is drawn (brand-forge / cast-forge); a stock image is imagery — a hero
+ * Not for marks. A logo is drawn (forge.mjs / mark-engine.mjs); a stock image is imagery — a hero
  * plate, a dither source, a texture. Never trace, recolour or ship one as the identity.
  *
  * Every `get` appends to <out>/credits.json. A file in assets/ with no entry fails `gates.mjs`.
@@ -233,7 +233,7 @@ async function main() {
     console.log(`${join(flags.out, file)}  (${(buf.length / 1024).toFixed(0)} KB)`)
     console.log(`credit: ${rec.attribution ?? '(none supplied)'}  [${rec.license}]`)
     if (rec.source === 'unsplash') console.log('note: Unsplash asks apps to hotlink urls.regular and to credit with the utm links in credits.json (attributionHtml).')
-    if (rec.source !== 'iconify') console.log('next: python3 scripts/downscale.py <file> <out> <w> <h>   # a hero rarely needs more than 1600px')
+    if (rec.source !== 'iconify') console.log('next: resize hero imagery with sharp (<= 1600px wide) before committing')
     return
   }
 

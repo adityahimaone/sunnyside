@@ -222,6 +222,7 @@ const mono = tokens.type?.[2]?.family || 'IBM Plex Mono'
   </main>
 </Layout>
 `
+    await mkdir(join(root, 'src', 'pages', 'design-system'), { recursive: true })
     await writeFile(pagePath, astroPage, 'utf8')
   }
   return true
@@ -407,13 +408,37 @@ try {
   }
 
   await emitBrandMarks({ name, slug, ink: inkPrim.value, plate: platePrim.value, accent: accentPrim.value, spec, outDir: tmpBrand, dryRun })
-  await generateFields({ name, slug, ns, primitives, outDir: tmpBrand, recipe: spec.fieldRecipe || 'all', dryRun })
+  if (!spec.overrides?.skipGeneratedFields) {
+    await generateFields({ name, slug, ns, primitives, outDir: tmpBrand, recipe: spec.fieldRecipe || 'all', dryRun })
+  }
 
-  const tokStr = JSON.stringify(tokensPayload, null, 2) + '\n'
+  if (!dryRun && spec.overrides) {
+    if (spec.overrides.svgs && typeof spec.overrides.svgs === 'object') {
+      for (const [f, content] of Object.entries(spec.overrides.svgs)) {
+        await writeFile(join(tmpBrand, f), content, 'utf8')
+      }
+    }
+    if (spec.overrides.castSvgs && typeof spec.overrides.castSvgs === 'object') {
+      const castDir = join(tmpBrand, 'cast')
+      if (existsSync(castDir)) await rm(castDir, { recursive: true, force: true })
+      await mkdir(castDir, { recursive: true })
+      for (const [f, content] of Object.entries(spec.overrides.castSvgs)) {
+        await writeFile(join(castDir, f), content, 'utf8')
+      }
+    }
+  }
+
+  const tokStr = JSON.stringify(spec.overrides?.tokensJson ?? tokensPayload, null, 2) + '\n'
+  const finalCss = spec.overrides && Object.prototype.hasOwnProperty.call(spec.overrides, 'tokensCss') ? spec.overrides.tokensCss : cssContent
+  const writePublicTok = spec.overrides && Object.prototype.hasOwnProperty.call(spec.overrides, 'publicTokensCopy') ? Boolean(spec.overrides.publicTokensCopy) : true
   if (!dryRun) {
     await writeFile(join(tmpFeat, 'tokens.json'), tokStr, 'utf8')
-    await writeFile(join(tmpFeat, `${slug}-tokens.css`), cssContent, 'utf8')
-    await writeFile(join(tmpBrand, 'tokens.json'), tokStr, 'utf8')
+    if (typeof finalCss === 'string') {
+      await writeFile(join(tmpFeat, `${slug}-tokens.css`), finalCss, 'utf8')
+    }
+    if (writePublicTok) {
+      await writeFile(join(tmpBrand, 'tokens.json'), tokStr, 'utf8')
+    }
   }
 
   // Build DESIGN.md from parsed tokens shape
@@ -427,7 +452,7 @@ try {
     radius: Object.entries(tokensPayload.radius).map(([k, v]) => ({ name: k, value: String(v) })),
     space: tokensPayload.space.map((v, i) => ({ name: String(i + 1), value: `${v}px` })),
   }
-  const designMdStr = generateDesignMd({ tk: tkObj, cvdAudit, slug, spec })
+  const designMdStr = typeof spec.overrides?.designMd === 'string' ? spec.overrides.designMd : generateDesignMd({ tk: tkObj, cvdAudit, slug, spec })
   if (!dryRun) {
     await writeFile(join(tmpBrand, 'DESIGN.md'), designMdStr, 'utf8')
     await mkdir(featuresDir, { recursive: true })
@@ -440,7 +465,7 @@ try {
 }
 
 if (has('board') && !has('no-board') && !dryRun) {
-  await renderBrandkitBoard({ slug, root, emitPng: has('png') })
+  await renderBrandkitBoard({ slug, root, emitPng: has('png'), writeHtml: !spec.overrides?.skipBrandkitHtml })
 }
 
 if (!has('no-register') && !dryRun) {

@@ -5,7 +5,7 @@ The checks below each failed a shipped case, so each one is a command, not a dis
 palette, font registered, contrast, assets, export); `qa.mjs` runs the two that need a rendered
 page (mark at 16px, reduced motion). Run `gates.mjs` as soon as the tokens exist, not after the
 page: the first two can invalidate everything that follows. Display face is hard fail H3 of the
-detach run; assets applies only when stock images are used (`references/research.md`).
+detach run; assets applies only when stock images are used (`scripts/assets.mjs` + `DESIGN.md` provenance).
 
 Siblings are every case whose tokens the loader finds, in `features/` or `public/brand/`, so a
 case can no longer escape the detach scan by keeping its tokens somewhere else. A case folder with
@@ -15,7 +15,7 @@ could not run and is never a pass; a run where every gate skipped exits 1.
 **Palette is one source.** Every primitive in `tokens.json` must be declared in the token CSS at
 the same value (hex or oklch, namespace-aware). It exists because Ledger once shipped swatches
 for `var(--zinc-050)` against a sheet that declared `--lg-zinc-050`: the page rendered nothing.
-`<repo root>/scripts/check-palette.mjs` is Ledger's stricter, hard-wired version (it also
+`check-palette.mjs` (in the Sunnyside host repo) is Ledger's stricter, hard-wired version (it also
 checks light/dark scopes and hex round-trips); the gate here is the portable subset. oklch
 lightness may be written `0.62` or `62%`, and alpha is part of the value: `/ 0.5` is not opaque.
 
@@ -116,7 +116,7 @@ Every animation needs a still frame that **is the design**, not a frozen one. Un
 
 ```bash
 node scripts/qa.mjs --url http://localhost:3000/design-system/<slug> \
-  --slug <slug> --manifest audit.json --mark public/brand/<slug> --quick
+  --slug <slug> --mark public/brand/<slug> --quick
 ```
 
 It checks 1440 and 390, light and dark, reduced motion, theme switching, overflow, typography,

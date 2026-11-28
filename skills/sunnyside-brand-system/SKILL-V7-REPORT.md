@@ -12,12 +12,12 @@
 | 10 brand SVGs per case | 11/27 at 10/10 (`ledger` 0/10, `hachure` 4/10, `clearing`/`riso` 6/10, `huginn` 7/10, `jakarta`/`porphyry` 8/10, `lockup-stacked.svg` missing in 5) | **27/27** retrofitted + **1/1** new (`cairn`) = **28/28** at 10/10 (`<text>`-free, distinct `mark-compact.svg`) |
 | 6-mark companion cast | 15/27 (`clearing` 5, `porphyry` 4, `vesper` 12) | **28/28** at exactly 6/6 (`cast-01.svg`..`cast-06.svg`) |
 | Board 3000×2250 | 15/27 (8 at 1500×1125, `halation` 1800×1350, `kanon`/`meniscus` missing) | **28/28** at 3000×2250 WebP ($\le 750\text{ KB}$, redundant PNGs removed) |
-| Canonical `tokens.json` | 12/27 (mixed `tokens.json` vs `<slug>-tokens.json`) | **28/28** canonical `tokens.json` synced between `src/features/<slug>/` and `public/brand/<slug>/` |
+| Canonical `tokens.json` | 12/27 (mixed `tokens.json` vs `<slug>-tokens.json`) | **28/28** canonical `src/features/<slug>/tokens.json` (`public/brand/<slug>/tokens.json` optional & drift-checked across the 4 cases that ship it: `arete`, `cairn`, `quieta`, `tavola`); all `<slug>-tokens.json` removed |
 | `DESIGN.md` (Contrast FAIL + CVD) | 6/27 (`halation` & `tavola` missing contrast FAILs; 0 had CVD section) | **28/28** machine-computed `DESIGN.md` with $\ge 1$ WCAG FAIL pair + OKLab CVD $\Delta E_{\text{OK}}$ table |
 | Shell & `*-figma.html` font hygiene | Global 14-family Google Font bundle in `Layout.astro`; boilerplate `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` in all `*-figma.html`; Daybook primary face `Inter` | Per-case allowlist in `src/data/case-fonts.ts`; clean `*-figma.html` exports; Daybook migrated to `IBM Plex Sans` |
 | Index & route registration | Orphans (`kanon` unlisted, `meniscus` unlisted, `ledger` 2-file stub) | **28/28** registered in `src/data/cases.ts`, `src/data/collections.ts`, and Astro showcase routes |
 | `gates.mjs --all` | **0/27 PASS** | **28/28 PASS** (exit code 0) |
-| `npm run build` (`design-system`) | Untested against v7 | **46 static pages built** in 8.16s (exit code 0) |
+| `npm run build` (`design-system`) | Untested against v7 | **49 static pages built** in `7.95 s` (`9,761 ms` total Node wall time on Apple M1, 8 GB RAM, macOS 26.5.2, Node v24.5.0; was 46 pages prior to the 3 v2.0 landing pages) |
 
 ### Verified Audit Nuances
 - **5 skill copies:** `.claude/skills/sunnyside-brand-system`, `.kiro/skills/sunnyside-brand-system`, and `data/skills/sunnyside-brand-system` were **already symlinks** to `../../.agents/skills/sunnyside-brand-system`; only `skills/` and `.agents/skills/` were physical directories.
@@ -29,10 +29,10 @@
 
 ## 2. Forge Time per Case: Before vs After
 
-| Benchmark | Before (v6.0) | After (v7.0) | What Got Faster |
+| Benchmark | Before (v6.0, reproduced `b46b417~1` on Apple M1) | After (v7.1 on Apple M1) | What Got Faster |
 |---|---|---|---|
-| `forge.mjs` (no board) | `267.3 ms` | `12 ms` (`--dry-run`) | Direct shared `lib/` imports instead of subprocess spawns |
-| `forge.mjs --board` (new case end-to-end) | `467.7 ms` (failed/no board); `6,171 ms` cold Brave / `2,912 ms` warm Brave | **`1,560 ms`** full single-pass `cairn` (`--spec --board --register --figma --gates`) | Replaced headless browser board capture with `sharp` 3000×2250 SVG→WebP (`632.1 ms`) inside one Node process |
+| `forge.mjs` (no board) | `167 ms` (`b46b417~1`; prior v7.0 report listed `267.3 ms`) | `12 ms` (`--dry-run`) | Direct shared `lib/` imports instead of subprocess spawns |
+| `forge.mjs --board` (new case end-to-end) | `192 ms` (`b46b417~1`, exited without producing a board: `board exists: false`; prior v7.0 report listed `467.7 ms`) | **`1,067 ms`** internal forge timer (`1,128 ms` total Node wall time for `cairn --board --register --figma --gates`; prior v7.0 report listed `1,560 ms`) | Replaced headless browser board capture with `sharp` 3000×2250 SVG→WebP inside one Node process |
 | 27-case `DESIGN.md` retrofit | Manual per case | **`25.1 ms`** (`forge.mjs --retrofit`) | Batch OKLab CVD + WCAG contrast computation |
 
 ---
