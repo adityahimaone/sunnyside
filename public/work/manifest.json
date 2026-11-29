@@ -1,7 +1,12 @@
 [
   {
     "slug": "switchyard",
-    "cover": "/work/switchyard-cover.gif",
+    "cover": "/work/switchyard-cover.webp",
+    "mode": "live 16:10 board capture, inset 28px on cream with 14px radius (edges no longer touch the frame)"
+  },
+  {
+    "slug": "switchyard-studio",
+    "cover": "/work/switchyard-studio-cover.gif",
     "mode": "live 16:10 animated capture (GIF), features tour: board, task detail, review gate, flow map, overview, light theme"
   },
   {

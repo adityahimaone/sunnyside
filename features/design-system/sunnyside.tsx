@@ -994,7 +994,7 @@ function Parts() {
             <div className={styles.miniRelease}>
               <div className={styles.miniReleaseMedia}>
                 <Image
-                  src="/work/switchyard-cover.gif"
+                  src="/work/switchyard-cover.webp"
                   alt="Switchyard cover"
                   fill
                   sizes="(min-width: 1024px) 36vw, 100vw"
@@ -1396,7 +1396,7 @@ function Applications() {
               </div>
               <div className={styles.appWorkGrid}>
                 {[
-                  ['/work/switchyard-cover.gif', 'Switchyard'],
+                  ['/work/switchyard-cover.webp', 'Switchyard'],
                   ['/work/primarindo-asia-cover.webp', 'Primarindo'],
                   ['/work/habit-tracker-cover.webp', 'Habit Tracker'],
                 ].map(([src, name]) => (
