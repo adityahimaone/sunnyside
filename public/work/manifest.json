@@ -1,8 +1,8 @@
 [
   {
     "slug": "switchyard",
-    "cover": "/work/switchyard-cover.webp",
-    "mode": "live 16:10 board capture, inset 28px on cream with 14px radius (edges no longer touch the frame)"
+    "cover": "/work/switchyard-cover.gif",
+    "mode": "live 16:10 animated capture (GIF), features tour: board, task detail, review gate, flow map, overview, light theme"
   },
   {
     "slug": "social-vault",
@@ -13,6 +13,11 @@
     "slug": "tailmon",
     "cover": "/work/tailmon-cover.gif",
     "mode": "live 16:10 animated capture (GIF), features tour: overview, device fleet, dark theme"
+  },
+  {
+    "slug": "idx-stock-analyzer",
+    "cover": "/work/idx-stock-analyzer-cover.gif",
+    "mode": "live 16:10 animated capture (GIF), features tour: market overview, IHSG chart, hot list, ticker terminal, orderbook, dark theme"
   },
   {
     "slug": "primarindo-asia",

@@ -309,10 +309,10 @@ im_resized.save('${outputPath}', 'WEBP', quality=88, method=6)
 // 5. Preset: Switchyard (Light Mode, sidebar open, Blocked->Done, natural framing)
 async function captureSwitchyard() {
   const cookie = getSwitchyardCookie();
-  const outputPath = path.join(OUTPUT_DIR, 'switchyard-cover.webp');
+  const outputPath = path.join(OUTPUT_DIR, 'switchyard-cover.gif');
 
   await captureUrl({
-    url: 'https://kanban.adityahimaone.space/board/default',
+    url: 'https://studio.adityahimaone.space',
     out: outputPath,
     mode: 'desktop',
     width: 1180,
@@ -383,8 +383,8 @@ function updateManifest() {
   const manifest = [
     {
       slug: 'switchyard',
-      cover: '/work/switchyard-cover.webp',
-      mode: `live 16:10 light mode with sidebar from Blocked (${getKb('switchyard-cover.webp')})`
+      cover: '/work/switchyard-cover.gif',
+      mode: `live 16:10 light mode tour (${getKb('switchyard-cover.gif')})`
     },
     {
       slug: 'primarindo-asia',
