@@ -172,6 +172,28 @@ const SEEDS: Seed[] = [
     ],
   },
   {
+    slug: 'glazeclip',
+    title: 'GlazeClip',
+    description:
+      'A native Liquid Glass clipboard manager for macOS 14+ and Windows 10/11, written in Rust (v0.4.2, MIT, no account needed). Download the Mac .dmg or Windows installer from GitHub Releases or browse the source on GitHub: 120 Hz spring-driven panel, Secret Guard in Zeroizing RAM, Argon2id + XChaCha20-Poly1305 Vault, and direct LAN/Tailscale sync.',
+    cover: '/work/glazeclip-cover.gif',
+    url: 'https://github.com/adityahimaone/glazeclip/releases/latest',
+    genre: 'Utility',
+    problem: 'Local-first tools',
+    year: 2026,
+    role: 'Design and build',
+    stack: ['Rust', 'SQLite', 'AppKit', 'Win32'],
+    highlights: [
+      'Mac .dmg & Windows installer on GitHub Releases (v0.4.2, MIT)',
+      '120 Hz Liquid Glass strip (⌘⇧V / Ctrl+Shift+V), 0% idle CPU',
+      'Six smart card types: Text, Code, Image, Link, File, Color',
+      'Secret Guard holds API keys and JWTs in Zeroizing RAM only',
+      'Encrypted Vault with Argon2id, XChaCha20-Poly1305 and Touch ID / Hello',
+      'Direct Mac ↔ Windows sync over LAN or Tailscale, no account needed',
+    ],
+    githubSlug: 'glazeclip',
+  },
+  {
     slug: 'kanon',
     title: 'Kanon',
     description:
@@ -406,6 +428,7 @@ const ORDER: readonly string[] = [
   'social-vault',
   'tailmon',
   'idx-stock-analyzer',
+  'glazeclip',
   'kanon',
   'hayoloka',
   'api-playground',
