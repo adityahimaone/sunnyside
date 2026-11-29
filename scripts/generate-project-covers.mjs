@@ -13,7 +13,7 @@
  *
  *   # 2. Portfolio presets:
  *   pnpm generate-covers              # Captures and updates all portfolio project presets
- *   pnpm generate-covers switchyard   # Captures Switchyard (Light Mode, sidebar open, Blocked->Done)
+ *   pnpm generate-covers switchyard-studio   # Captures Switchyard Studio (Light Mode, sidebar open, Blocked->Done)
  *   pnpm generate-covers habit        # Captures Habit Tracker (Mobile device mockup)
  *   pnpm generate-covers primarindo   # Captures Primarindo (16:10 Desktop)
  */
@@ -116,7 +116,7 @@ async function launchBrave(options = {}) {
 }
 
 // 2. Cookie extraction from local Brave profile
-function getSwitchyardCookie() {
+function getSwitchyardStudioCookie() {
   try {
     const pyScript = `
 import sqlite3, os
@@ -306,10 +306,10 @@ im_resized.save('${outputPath}', 'WEBP', quality=88, method=6)
   return outputPath;
 }
 
-// 5. Preset: Switchyard (Light Mode, sidebar open, Blocked->Done, natural framing)
-async function captureSwitchyard() {
-  const cookie = getSwitchyardCookie();
-  const outputPath = path.join(OUTPUT_DIR, 'switchyard-cover.gif');
+// 5. Preset: Switchyard Studio (Light Mode, sidebar open, Blocked->Done, natural framing)
+async function captureSwitchyardStudio() {
+  const cookie = getSwitchyardStudioCookie();
+  const outputPath = path.join(OUTPUT_DIR, 'switchyard-studio-cover.gif');
 
   await captureUrl({
     url: 'https://studio.adityahimaone.space',
@@ -382,9 +382,9 @@ function updateManifest() {
 
   const manifest = [
     {
-      slug: 'switchyard',
-      cover: '/work/switchyard-cover.gif',
-      mode: `live 16:10 light mode tour (${getKb('switchyard-cover.gif')})`
+      slug: 'switchyard-studio',
+      cover: '/work/switchyard-studio-cover.gif',
+      mode: `live 16:10 light mode tour (${getKb('switchyard-studio-cover.gif')})`
     },
     {
       slug: 'primarindo-asia',
@@ -454,14 +454,14 @@ async function main() {
 
   // Preset dispatching
   const preset = opts.preset || 'all';
-  if (preset === 'switchyard') {
-    await captureSwitchyard();
+  if (preset === 'switchyard-studio' || preset === 'switchyardstudio') {
+    await captureSwitchyardStudio();
   } else if (preset === 'habit' || preset === 'habit-tracker') {
     await captureHabitTracker();
   } else if (preset === 'primarindo' || preset === 'primarindo-asia') {
     await capturePrimarindo();
   } else if (preset === 'all') {
-    await captureSwitchyard();
+    await captureSwitchyardStudio();
     await captureHabitTracker();
     await capturePrimarindo();
   } else {
