@@ -40,11 +40,15 @@ export default async function Page() {
     { days: contributions, failed: contributionsFailed },
   ] = await Promise.all([getRepos(), getContributions()])
 
+  const sortedProjects = [...WORK_PROJECTS].sort(
+    (a, b) => b.year - a.year || a.id - b.id,
+  )
+
   const jsonLd = itemList({
     name: 'Shipped Work',
     description:
       'Production frontend systems, interfaces and experiments built with Next.js, React and TypeScript.',
-    items: WORK_PROJECTS.map((project) => ({
+    items: sortedProjects.map((project) => ({
       name: project.title,
       // Points at the local case study, not the off-site artefact. The ItemList
       // is a list of *this site's* pages; linking the external URL here meant

@@ -33,6 +33,10 @@ import styles from '../sunnyside-projects.module.css'
 
 const ELAPSED = new Map<number, number>()
 
+const SORTED_PROJECTS = [...WORK_PROJECTS].sort(
+  (a, b) => b.year - a.year || a.id - b.id,
+)
+
 export function ProjectsPage({
   repos = [],
   featuredProjects = [],
@@ -44,7 +48,7 @@ export function ProjectsPage({
   contributionsFailed?: boolean
   feedFailed?: boolean
 }) {
-  const [activeId, setActiveId] = useState(WORK_PROJECTS[0].id)
+  const [activeId, setActiveId] = useState(SORTED_PROJECTS[0].id)
   const [playing, setPlaying] = useState(true)
   const [problem, setProblem] = useState('All')
   const [elapsed, setElapsed] = useState(0)
@@ -53,14 +57,14 @@ export function ProjectsPage({
   const visible = useMemo(
     () =>
       problem === 'All'
-        ? WORK_PROJECTS
-        : WORK_PROJECTS.filter((p) => p.problem === problem),
+        ? SORTED_PROJECTS
+        : SORTED_PROJECTS.filter((p) => p.problem === problem),
     [problem],
   )
 
   const problems = useMemo(() => {
     const counts = new Map<string, number>()
-    for (const p of WORK_PROJECTS) {
+    for (const p of SORTED_PROJECTS) {
       counts.set(p.problem, (counts.get(p.problem) ?? 0) + 1)
     }
     return [...counts.entries()].sort(
@@ -70,14 +74,16 @@ export function ProjectsPage({
 
   const selectedId = visible.some((p) => p.id === activeId)
     ? activeId
-    : (visible[0]?.id ?? WORK_PROJECTS[0].id)
+    : (visible[0]?.id ?? SORTED_PROJECTS[0].id)
 
   const project =
-    WORK_PROJECTS.find((p) => p.id === selectedId) ?? WORK_PROJECTS[0]
-  const index = WORK_PROJECTS.indexOf(project)
+    SORTED_PROJECTS.find((p) => p.id === selectedId) ?? SORTED_PROJECTS[0]
+  const index = SORTED_PROJECTS.indexOf(project)
+  const catalogueIndex = WORK_PROJECTS.indexOf(project)
   const repo = repos.find(
     (r) =>
-      r.name === (project.githubSlug ?? featuredProjects[index]?.githubSlug),
+      r.name ===
+      (project.githubSlug ?? featuredProjects[catalogueIndex]?.githubSlug),
   )
 
   useEffect(() => {
@@ -102,8 +108,8 @@ export function ProjectsPage({
   }
 
   function go(delta: number) {
-    const next = (index + delta + WORK_PROJECTS.length) % WORK_PROJECTS.length
-    select(WORK_PROJECTS[next].id)
+    const next = (index + delta + SORTED_PROJECTS.length) % SORTED_PROJECTS.length
+    select(SORTED_PROJECTS[next].id)
   }
 
   const progressPercent = Math.min(
@@ -184,7 +190,7 @@ export function ProjectsPage({
                     sizes="(min-width: 960px) 34vw, 90vw"
                     className="object-cover"
                     preload
-                    label={`${trackLabel(index)} developing`}
+                    label={`${trackLabel(catalogueIndex)} developing`}
                   />
                 ) : (
                   <span
@@ -198,7 +204,7 @@ export function ProjectsPage({
                   >
                     <span>{project.title}</span>
                     <span className={styles.sleeveCode}>
-                      AH {trackLabel(index)}
+                      AH {trackLabel(catalogueIndex)}
                     </span>
                   </span>
                 )}
@@ -206,7 +212,7 @@ export function ProjectsPage({
               <div className={styles.sleeveFoot}>
                 <span className={styles.sleeveLabel}>Now cueing</span>
                 <span className={layout.num}>
-                  {trackLabel(index)} / {project.year}
+                  {trackLabel(catalogueIndex)} / {project.year}
                 </span>
               </div>
             </div>
@@ -223,7 +229,7 @@ export function ProjectsPage({
                   fill
                   sizes="132px"
                   className="object-cover"
-                  label={`${trackLabel(index)} cover`}
+                  label={`${trackLabel(catalogueIndex)} cover`}
                 />
               ) : (
                 <span

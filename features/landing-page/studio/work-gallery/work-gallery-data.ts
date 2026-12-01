@@ -20,7 +20,7 @@ type BaseGalleryItem = {
 export type ProjectGalleryItem = BaseGalleryItem & {
   kind: 'project'
   project: WorkProject
-  /** Switchyard leads the board; its yellow tape distinguishes it. */
+  /** Switchyard Studio leads the board; its yellow tape distinguishes it. */
   featured: boolean
 }
 
@@ -35,18 +35,18 @@ export type SystemGalleryItem = BaseGalleryItem & {
 export type GalleryItem = ProjectGalleryItem | SystemGalleryItem
 
 /**
- * The board is curated, not derived strictly from the year. Switchyard leads
- * because it is the strongest release. Each tab is capped at a maximum of 12:
+ * The board is curated, not derived strictly from the year. Switchyard Studio
+ * leads because it is the strongest release. Each tab is capped at a maximum of 12:
  * - Everything: 6 pinned releases + 6 pinned design systems (12 items)
- * - Releases: 6 pinned releases + max 6 latest projects (max 12 items)
+ * - Releases: 6 pinned releases + 1 newest project (7 items)
  * - Systems: 6 pinned design systems + max 6 latest design systems (max 12 items)
  */
 export const FEATURED_PROJECT_SLUGS = [
-  'switchyard',
-  'primarindo-asia',
-  'habit-tracker',
-  'fullstack-wannabe',
-  'seaphantom',
+  'switchyard-studio',
+  'idx-stock-analyzer',
+  'glazeclip',
+  'tailmon',
+  'social-vault',
   'kanon',
 ] as const
 
@@ -156,7 +156,7 @@ const slugify = (value: string) =>
 /**
  * Builds the project gallery items:
  * - `featured`: 6 pinned releases shown on the Everything tab
- * - `all`: 6 pinned releases + max 6 latest releases (sorted by recency, max 12 total)
+ * - `all`: 6 pinned releases + 1 newest release (sorted by recency, 7 total)
  */
 export function buildProjectGalleryItems(): {
   featured: readonly ProjectGalleryItem[]
@@ -171,11 +171,11 @@ export function buildProjectGalleryItems(): {
     if (project) pinnedProjects.push(project)
   }
 
-  // 2. Max 6 latest projects from WORK_PROJECTS outside the pinned set
+  // 2. 1 newest project from WORK_PROJECTS outside the pinned set
   const remaining = WORK_PROJECTS.filter((p) => !pinnedSlugs.has(p.slug)).sort(
     (a, b) => b.year - a.year || a.id - b.id,
   )
-  const latestProjects = remaining.slice(0, 6)
+  const latestProjects = remaining.slice(0, 1)
 
   const toGalleryItem = (
     project: WorkProject,

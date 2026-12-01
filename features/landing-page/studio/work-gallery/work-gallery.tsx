@@ -49,8 +49,8 @@ import styles from './work-gallery.module.css'
  * The selected-work chapter is a cutting mat with paper taped to it.
  *
  * The board is curated. Everything shows the six pinned releases and six featured
- * systems (twelve pieces); Releases shows the six pinned releases plus up to six
- * latest projects (max twelve); Systems reveals the six pinned systems plus up to
+ * systems (twelve pieces); Releases shows the six pinned releases plus 1 newest
+ * project (seven pieces); Systems reveals the six pinned systems plus up to
  * six latest design systems (max twelve). Pieces hang in a hand-placed wall: four
  * columns, each card dropped a little lower than the last so the board reads
  * pinned rather than gridded. Below the desktop split the same DOM becomes one
