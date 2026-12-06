@@ -1853,17 +1853,22 @@ export function mountPaperCity({
     ctx.textBaseline = 'middle'
     ctx.font = '800 72px system-ui, -apple-system, sans-serif'
     ctx.fillStyle = '#191a2e'
-    ctx.fillText('Crafting interfaces with', 84, 520)
+    ctx.fillText('Designing and building', 84, 520)
 
     // Highlighted second line with warm butter underline wash
+    const highlightLine = 'product UI & design systems'
+    const highlightWidth = Math.min(
+      ctx.measureText(highlightLine).width + 12,
+      c.width - 160,
+    )
     ctx.fillStyle = '#ffd23f'
-    ctx.fillRect(80, 622, 870, 32)
+    ctx.fillRect(80, 622, highlightWidth, 32)
     ctx.fillStyle = '#191a2e'
-    ctx.fillText('warmth, motion & clarity —', 84, 616)
+    ctx.fillText(highlightLine, 84, 616)
 
     ctx.fillStyle = '#34385e'
     ctx.font = '800 68px system-ui, -apple-system, sans-serif'
-    ctx.fillText('from design system to code.', 84, 716)
+    ctx.fillText('straight in the browser.', 84, 716)
 
     const tex = own(new THREE.CanvasTexture(c))
     tex.colorSpace = THREE.SRGBColorSpace
@@ -1965,10 +1970,10 @@ export function mountPaperCity({
       bg: '#fffaf1',
       chipBg: '#ffd23f',
       chip: 'DESIGN SYSTEMS · MOTION',
-      line1: 'CRAFT &',
-      line2: 'CLARITY.',
+      line1: 'DESIGN',
+      line2: '& CODE.',
       accent: '#2b9e7c',
-      readout: 'craft & clarity',
+      readout: 'design & code',
     },
     {
       bg: '#b7e4c7',

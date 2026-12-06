@@ -231,9 +231,8 @@ export default function Image() {
                 fontWeight: 500,
               }}
             >
-              Aditya Himawan — building product interfaces in React, Next.js,
-              and TypeScript. Tactile design systems, honest motion, and
-              thoughtful digital details.
+              Aditya Himawan builds product interfaces, design systems, and
+              interactive web apps in React, Next.js, and TypeScript.
             </p>
           </div>
 

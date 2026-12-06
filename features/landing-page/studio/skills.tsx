@@ -224,7 +224,7 @@ export function Skills() {
               reach for.
             </span>
           }
-          intro="The split below says what pays the rent, what I sweat, and what keeps either from falling over."
+          intro="The tools I use every day for product work, motion, design systems, and the backend pieces around them."
         />
       </div>
 

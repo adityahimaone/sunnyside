@@ -239,7 +239,7 @@ export function GeneratedCover({ project }: { project: WorkProject }) {
     >
       <div className={styles.genGrid} />
       <span className={styles.genCode}>
-        AH—{String(project.id + 1).padStart(3, '0')} / generated sleeve
+        AH-{String(project.id + 1).padStart(3, '0')} / cover
       </span>
       <span className={styles.genGhost}>{lab ? 'LAB' : 'P2P'}</span>
       <span className={styles.genRing} />
@@ -429,7 +429,7 @@ function PaperPiece({
         aria-hidden={pinnable ? undefined : true}
         aria-pressed={armed}
         aria-label={`Pin ${item.index}, ${item.title}${
-          armed ? ' — click another pin to tie a strand' : ' — tie a strand'
+          armed ? ': click another pin to connect' : ': connect with yarn'
         }`}
         title={
           armed
@@ -609,7 +609,7 @@ function MatStickers({
               height: stamp ? '2.4rem' : '1.9rem',
             }}
             aria-pressed={done}
-            aria-label={`${meta.label} — ${done ? 'peeled' : 'peel me'}`}
+            aria-label={`${meta.label}, ${done ? 'peeled' : 'tap to peel'}`}
             title={meta.label}
             onPointerDown={(event) => {
               down.current = { x: event.clientX, y: event.clientY }
@@ -1090,8 +1090,8 @@ export function WorkGallery({
                   </span>
                   <span className={styles.hudNote}>
                     {complete
-                      ? 'Master crafter. Every piece on the mat is stamped.'
-                      : 'Releases & systems pinned to the cork — tap a card for the notes.'}
+                      ? 'All stamped. Every piece on the board is marked.'
+                      : 'Projects and design systems pinned to the board. Click any card for details.'}
                   </span>
                 </span>
               </div>
@@ -1341,8 +1341,7 @@ export function WorkGallery({
       {complete ? (
         <p className={styles.masterNote}>
           <Sparkle className={styles.masterMark} />
-          Master crafter. The whole board is stamped — open a piece and read the
-          notes.
+          All stamped. Click any card on the board to read the project notes.
         </p>
       ) : null}
 

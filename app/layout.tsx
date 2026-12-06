@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
   title: {
-    default: 'Aditya Himawan — Design Engineer',
+    default: 'Aditya Himawan, Design Engineer',
     template: '%s | Aditya Himawan',
   },
   description:
-    'Design engineer building product interfaces in React, Next.js, and TypeScript. Crafting tactile systems, honest motion, and thoughtful digital details.',
+    'Design engineer in Jakarta building product interfaces, design systems, and interactive web apps with React, Next.js, and TypeScript.',
   alternates: {
     canonical: '/',
   },
@@ -45,18 +45,18 @@ export const metadata: Metadata = {
       }
     : {}),
   openGraph: {
-    title: 'Aditya Himawan — Design Engineer',
+    title: 'Aditya Himawan, Design Engineer',
     type: 'website',
     images: ['/opengraph-image'],
     description:
-      'Design engineer building product interfaces in React, Next.js, and TypeScript. Crafting tactile systems, honest motion, and thoughtful digital details.',
+      'Design engineer in Jakarta building product interfaces, design systems, and interactive web apps with React, Next.js, and TypeScript.',
   },
   twitter: {
     card: 'summary_large_image',
     site: '@adityahimaone',
-    title: 'Aditya Himawan — Design Engineer',
+    title: 'Aditya Himawan, Design Engineer',
     description:
-      'Design engineer building product interfaces in React, Next.js, and TypeScript. Crafting tactile systems, honest motion, and thoughtful digital details.',
+      'Design engineer in Jakarta building product interfaces, design systems, and interactive web apps with React, Next.js, and TypeScript.',
     images: ['/opengraph-image'],
   },
 }

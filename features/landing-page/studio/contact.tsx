@@ -46,19 +46,19 @@ export function Contact() {
               the <span className="text-[var(--cobalt)]">hard part.</span>
             </span>
           }
-          intro="A design that breaks under live data. A flow that drags. A front end that needs senior hands. Start with the messy bit."
+          intro="If you have a UI breaking under real data, a slow workflow, or a frontend that needs cleanup, send over what you're working on."
         />
 
         <div className={styles.contactGrid}>
           <div>
             <Reveal>
               <p className={styles.contactLead}>
-                The interesting work is never the easy screen.
+                Open to product work, design systems, and frontend rescues.
               </p>
               <p className={styles.contactBody}>
-                I take on product work, design-system builds and short rescues.
-                Tell me what is stuck and what you have already tried. I read
-                every note and reply within a day or two.
+                Send over a short summary of what you&apos;re building,
+                what&apos;s getting in the way, and your timeline. I read every
+                email and usually reply within a day or two.
               </p>
             </Reveal>
 
@@ -74,14 +74,14 @@ export function Contact() {
                   data-copied={copied}
                   onClick={copy}
                 >
-                  {copied ? 'Copied, talk soon' : 'Copy the address'}
+                  {copied ? 'Copied, talk soon' : 'Copy email'}
                 </button>
                 <span className="sr-only" role="status" aria-live="polite">
                   {copied ? 'Email address copied to the clipboard' : ''}
                 </span>
               </div>
               <p className={styles.contactNote}>
-                {CONTACT.email} · no forms, no funnels
+                {CONTACT.email} · Direct email, no contact form
               </p>
             </Reveal>
 

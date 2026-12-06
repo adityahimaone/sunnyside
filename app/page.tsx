@@ -5,7 +5,7 @@ import { JsonLd, person, webSite } from '@/lib/structured-data'
 export default async function Home() {
   const jsonLd = person({
     description:
-      'Design engineer building product interfaces in React, Next.js, and TypeScript. Crafting tactile systems, honest motion, and thoughtful digital details.',
+      'Design engineer in Jakarta building product interfaces, design systems, and interactive web apps with React, Next.js, and TypeScript.',
     knowsAbout: [
       'Design Engineering',
       'Design Systems',

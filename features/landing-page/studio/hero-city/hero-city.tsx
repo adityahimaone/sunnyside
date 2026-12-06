@@ -159,7 +159,7 @@ export function HeroCity({ surface = 'cobalt' }: Props = {}) {
     >
       <CuttingMatMarks />
       <h1 id="hero-title" className={styles.srOnly}>
-        himaone — Interfaces with a pulse
+        Aditya Himawan (himaone), Design Engineer
       </h1>
 
       <div
