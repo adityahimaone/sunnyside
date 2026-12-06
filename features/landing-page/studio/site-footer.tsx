@@ -98,7 +98,7 @@ export function SiteFooter() {
           jobs={[
             { title: 'product teams' },
             { title: 'design systems' },
-            { title: 'short rescues' },
+            { title: 'frontend rescues' },
           ]}
           officeLabel="based in"
           address={[CONTACT.location, `${CONTACT.timezone} · remote-friendly`]}
@@ -107,7 +107,7 @@ export function SiteFooter() {
           contactLabel="contact"
           email={CONTACT.email}
           copiedLabel="copied, talk soon"
-          note="No forms, no funnels. Email is the fastest way."
+          note="Email is the fastest way to reach me."
           socials={[
             { kind: 'github', href: SOCIALS[0].href },
             { kind: 'linkedin', href: SOCIALS[1].href },

@@ -94,7 +94,7 @@ export const ABOUT_FACTS = [
   {
     key: 'Practice',
     value:
-      'Six years hands-on with React and TypeScript — 4+ of them professional. Design systems, interactive motion, interface architecture. I settle the calls in the browser.',
+      'React, TypeScript, and Next.js. Mostly design systems, UI architecture, and interactive motion built straight in code.',
   },
   {
     key: 'Home',
@@ -110,18 +110,18 @@ export const ABOUT_FACTS = [
 export const PRINCIPLES = [
   {
     number: '01',
-    title: 'Make it legible.',
-    line: 'If a new teammate cannot see what a screen is doing in three seconds, the screen is not finished.',
+    title: 'Keep screens obvious.',
+    line: "If a new teammate can't tell what a screen does in a few seconds, it needs another pass.",
   },
   {
     number: '02',
-    title: 'Motion earns its keep.',
-    line: 'Every move explains a change, keeps a place, or gives an answer back. Nothing moves because it can.',
+    title: 'Motion with a job.',
+    line: "Animations should clarify state changes or give feedback when you click something. If it's only there to look busy, I cut it.",
   },
   {
     number: '03',
-    title: 'Leave it easy to change.',
-    line: 'The next person will have less context than me. Types, tokens and honest names are for them.',
+    title: 'Easy for the next person.',
+    line: "Whoever opens this file next won't have my context. Clear types, shared tokens, and plain naming save everyone time.",
   },
 ] as const
 
@@ -143,7 +143,7 @@ export const SHOWCASE_STUDIES: readonly ShowcaseStudy[] = [
     tags: ['poster', 'type', 'colour'],
     blurb:
       'A membership card for a club that only exists on this page. Built to test how loud a single warm colour can be when the type stays quiet.',
-    madeWith: 'CSS gradients, repeating conic rays, one very patient circle',
+    madeWith: 'CSS gradients, repeating conic rays, and a single circle',
     favourite:
       'The rays are one repeated gradient. Change a single custom property and the whole poster swings.',
   },
@@ -153,7 +153,7 @@ export const SHOWCASE_STUDIES: readonly ShowcaseStudy[] = [
     year: '2026',
     tags: ['stickers', 'print', 'system'],
     blurb:
-      'A sticker sheet drawn in code: nine die-cut shapes, one shared white outline, and a dashed cut line that does the explaining.',
+      'A sticker sheet drawn in code: nine die-cut shapes with a shared white outline and dashed cut lines.',
     madeWith: 'Inline SVG, a shared clipping technique, no image files',
     favourite:
       'The white border is the same 11px stroke on every shape, so a heart and a bolt feel like siblings.',
@@ -164,7 +164,7 @@ export const SHOWCASE_STUDIES: readonly ShowcaseStudy[] = [
     year: '2025',
     tags: ['type', 'specimen', 'layout'],
     blurb:
-      'A specimen for the three voices this site uses. One tray, three jobs: display, reading, and the small machine labels.',
+      'A type specimen for the three fonts on this site: display headings, body copy, and small mono labels.',
     madeWith: 'Syne, Geist and Geist Mono, set in the browser',
     favourite:
       'The mono labels are deliberately tiny. They should read like a ruler, not a headline.',
@@ -175,10 +175,10 @@ export const SHOWCASE_STUDIES: readonly ShowcaseStudy[] = [
     year: '2025',
     tags: ['motion', 'interaction', 'curves'],
     blurb:
-      'The same distance covered three ways. A note to myself about when a spring is charming and when it is just late.',
+      'A quick test comparing three curves over the same distance to see when bounce feels lively and when it feels slow.',
     madeWith: 'CSS transitions, three curves, a lot of watching dots',
     favourite:
-      'The loose line is the most fun and the worst button. That is the whole lesson.',
+      'The loose curve is the most fun to watch and the worst choice for a real button.',
   },
 ]
 
@@ -196,41 +196,41 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     id: 'build',
     eyebrow: 'Daily drivers',
     title: 'Build',
-    line: 'The stack that pays the rent. I care about the boring half: typed data at the edge, loading states that tell the truth, error paths someone bothered to design.',
+    line: 'My day-to-day stack. I spend just as much time on typed APIs, clear loading states, and usable error screens as I do on the happy path.',
     skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js'],
     tone: 'cobalt',
   },
   {
     id: 'motion',
-    eyebrow: 'The part I sweat',
+    eyebrow: 'Interaction',
     title: 'Motion',
-    line: 'Springs, scroll-linked reveals and state changes that land where the eye expects. Motion for React, GSAP and the browser’s own APIs.',
+    line: 'Springs, scroll transitions, and UI feedback built with Motion for React, GSAP, and native browser APIs.',
     skills: ['Motion', 'GSAP', 'CSS transitions', 'WAAPI'],
     tone: 'butter',
   },
   {
     id: 'systems',
-    eyebrow: 'How it stays usable',
+    eyebrow: 'Foundations',
     title: 'Systems',
-    line: 'Tokens, accessible components and performance budgets. A page that only works on my laptop is not finished.',
+    line: 'Design tokens, accessible components, and performance checks so interfaces hold up outside my own laptop.',
     skills: ['Design systems', 'Accessibility', 'Performance', 'Playwright'],
     tone: 'pink',
   },
   {
     id: 'also',
-    eyebrow: 'Subterranean bedrock',
+    eyebrow: 'Supporting tools',
     title: 'The rest',
-    line: 'Enough of everything else to be useful in a room: design files, a database, a deploy, a bug report that actually reproduces.',
+    line: 'Design files, git workflows, deployments, databases, and tests. Enough of the surrounding stack to ship features end to end.',
     skills: ['Figma', 'Git', 'Cloudflare', 'PostgreSQL', 'Vitest', 'Go'],
     tone: 'paper',
   },
 ]
 
 export const WORK_NOTES = [
-  'Product interfaces that survive real data',
-  'Design systems engineers actually keep using',
-  'Motion that explains, not decorates',
-  'Front-end rescues, shipped with tests',
+  'Product interfaces built for real data and edge cases',
+  'Design systems and component libraries teams can maintain',
+  'Interactive motion and state transitions in React',
+  'Frontend refactors and bug fixes, backed by tests',
 ] as const
 
 export function scrollToSection(id: string, reduced: boolean) {

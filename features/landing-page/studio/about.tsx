@@ -58,7 +58,7 @@ export function About() {
               </span>
             </span>
           }
-          intro="4+ years of professional product work — 6 hands-on — one habit: decide in the browser, then leave enough structure that the next person can disagree with me."
+          intro="4+ years shipping product work professionally, and six years building with React and TypeScript. I like figuring out UI details in the browser and keeping code easy to pick up."
         />
 
         <StickerPit />
@@ -67,16 +67,16 @@ export function About() {
           <div>
             <Reveal>
               <p className={styles.aboutBody}>
-                I&apos;m Aditya Himawan, a design engineer based in Jakarta. For
-                six years hands-on — 4+ professionally — I&apos;ve built product
-                interfaces for teams in manufacturing, developer tools and
-                finance, usually the part where a design has to survive{' '}
-                <strong>real data, real browsers and a real deadline.</strong>
+                I&apos;m Aditya Himawan, a design engineer based in Jakarta.
+                Over the past several years I&apos;ve built product interfaces
+                for teams in manufacturing, developer tools, and finance, mostly
+                where a design has to hold up against messy data, real browsers,
+                and tight deadlines.
               </p>
               <p className={styles.aboutBody}>
-                I prototype in the browser, own the component API and the state
-                behind it, and keep the motion honest. The handoff is a pull
-                request, not a promise.
+                I prototype directly in code, shape the component API and state
+                behind the UI, and hand off working pull requests instead of
+                static specs.
               </p>
             </Reveal>
 
@@ -121,7 +121,7 @@ export function About() {
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            Films I&apos;ve been through
+                            Movies I&apos;ve logged
                             <ArrowUpRight className="size-3" aria-hidden />
                           </a>
                         </li>
@@ -146,7 +146,7 @@ export function About() {
 
             <Reveal delay={0.12}>
               <p className="mt-7 max-w-[46ch] font-[family-name:var(--font-syne)] text-[clamp(1.05rem,1.8vw,1.35rem)] leading-[1.3] font-semibold tracking-[-0.025em]">
-                The detail is the interface.
+                Small UI details change how the whole product feels.
                 <Squiggle className="mt-1 h-2.5 w-40 text-[var(--tangerine)]" />
               </p>
             </Reveal>

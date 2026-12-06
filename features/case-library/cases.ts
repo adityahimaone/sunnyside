@@ -84,7 +84,7 @@ export const RAW_DESIGN_CASES: readonly DesignCase[] = [
     href: '/design-system/arete',
     tagline: 'Paper-cut alpine · every layer is a cut.',
     description:
-      'An alpine cartography atelier built from two papers: ivory cartridge stock and one ultramarine ink. Sculptural ridges are stacked rather than rendered — the supplied torn-paper collage (white peak, grey layer, black ridge, one cobalt seam) rebuilt as a floating ribbon over a grounded mass, parted by a single 5-unit seam. Four named surfaces, a snow-capped Kuwayama mark with a separate 16px massif, and a contrast ledger that publishes the three pairs it fails.',
+      'An alpine cartography system built from ivory cartridge paper and ultramarine ink. Stacked torn-paper ridges (white peak, grey layer, black ridge, cobalt seam) form a floating ribbon over a grounded mass, separated by a 5-unit seam. Includes four named surfaces, a snow-capped Kuwayama mark with a 16px variant, and a contrast ledger that lists the three failing pairs.',
     status: 'Shipped · 2026',
     role: 'Identity · design system · parametric mark · paper surfaces · routes workbench · docs',
     material: 'Ivory cartridge stock + ultramarine ink + one oxide blaze',
@@ -101,7 +101,7 @@ export const RAW_DESIGN_CASES: readonly DesignCase[] = [
     href: '/design-system/tavola',
     tagline: 'Around the table · Coastal lunch in afternoon light.',
     description:
-      'Sunlit coastal dining carved from ivory linen tablecloths, warm terracotta, blood orange zest and unhurried views of the Tyrrhenian sea. An interlocking communal table-and-sun parametric mark, dual-scope OKLCH daylight-to-dusk chromatic architecture, and an editorial dining specimen.',
+      'A coastal dining system built on ivory linen, warm terracotta, blood orange, and Tyrrhenian sea blue. Includes an interlocking table-and-sun parametric mark, OKLCH daylight and dusk token scopes, and an editorial dining specimen.',
     status: 'Shipped · 2026',
     role: 'Identity · design system · parametric mark · interactive workbench · docs',
     material: 'Woven ivory linen + sunlit terracotta + sea cobalt',
@@ -208,7 +208,7 @@ export const RAW_DESIGN_CASES: readonly DesignCase[] = [
     href: '/ledger',
     tagline: 'The surface is the only decoration.',
     description:
-      'A commerce dashboard built on shadcn/ui, and the design system it comes from. One frosted panel at 65% card, one hairline grid, one indigo signal used only for state, and tabular figures wherever money appears. The shell is a single 56px line, and a WebGL mesh field sits behind the glass — a whisper in light, the surface itself in dark.',
+      'A commerce dashboard built on shadcn/ui and its backing design system. Features a 65% frosted card surface, hairline grid, indigo state signal, and tabular numbers for currency. A single 56px shell line sits over a subtle WebGL mesh field.',
     status: 'Shipped · 2026',
     role: 'Design system · dashboard · shadcn · WebGL',
     material: 'Indigo harbor + glass + one signal',
@@ -282,7 +282,7 @@ export const RAW_DESIGN_CASES: readonly DesignCase[] = [
     material: 'Survey paper + lichen + ordered dither',
     cover: '/brand/hachure/hachure-brandkit.png',
     coverAlt:
-      'The Hachure brand board: a 3 × 3 identity deck on a night table — the solid ridge mark, the outlined mono wordmark, the dither plate, the seven-tone ramp, the field sheet and the form kit.',
+      'The Hachure brand board: a 3 × 3 identity deck on a night table showing the solid ridge mark, outlined mono wordmark, dither plate, seven-tone ramp, field sheet, and form kit.',
     tags: ['Hachure', 'Bayer Dither', 'Survey', 'Altimeter'],
     tone: 'hachure',
   },
@@ -294,7 +294,7 @@ export const RAW_DESIGN_CASES: readonly DesignCase[] = [
     tagline:
       'One pin holds the sheet. The tear is what the second drum prints.',
     description:
-      'A sheet pinned at the top and torn from the pin: the right flap sits 4,3 out of register because the other drum made it. Two drums, never three, zero rounded corners, a tear edge cut from one clip-path, and sixteen contrast pairs measured in the build — including the two that fail.',
+      'A sheet pinned at the top and torn from the pin, with the right flap sitting 4,3 out of register from the second drum. Two ink drums, zero rounded corners, a single clip-path tear edge, and sixteen contrast pairs measured in the build, including the two that fail.',
     status: 'Shipped · 2026',
     role: 'Identity · design system · form kit · print proof',
     material: 'Vellum + two drums + one pin',
@@ -311,7 +311,7 @@ export const RAW_DESIGN_CASES: readonly DesignCase[] = [
     href: '/huginn',
     tagline: 'A picture becomes cells. A name becomes cells.',
     description:
-      'One 14-unit cell draws Arbo’s Åsgårdsreien through an ordered dither, draws the wordmark in 22 rows, and draws the mark — five cells hold the picture and the sixth has left the grid. No font in the logo, no rounded corners, and an audit that names what it could not verify.',
+      'One 14-unit cell renders Arbo’s Åsgårdsreien through an ordered dither, builds the wordmark in 22 rows, and forms the mark: five cells hold the grid while the sixth breaks away. Zero fonts in the logo, zero rounded corners, and an audit that notes what it could not verify.',
     status: 'Shipped · 2026',
     role: 'Identity · design system · marks · dither',
     material: 'Vermilion field + ink + bone',
@@ -328,7 +328,7 @@ export const RAW_DESIGN_CASES: readonly DesignCase[] = [
     href: '/vitrine',
     tagline: 'A glass case for a low-resolution light.',
     description:
-      'Glass containers, a dithered information layer, a half-light V mark, ten native form controls and an honest audit. Case 02 asks whether depth can stay legible.',
+      'Glass containers, a dithered information layer, a half-light V mark, ten native form controls, and a transparent audit. Case 02 tests whether layered depth can stay legible.',
     status: 'Shipped · 2026',
     role: 'Identity · design system · forms · dither',
     material: 'Glass + dither + Signal',

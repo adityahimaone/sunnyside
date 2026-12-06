@@ -53,7 +53,7 @@ export function Projects({
               shipped.
             </span>
           }
-          intro={`${releases} releases and ${systems} documented systems in the catalogue. The wall is a curated dozen; filter it, then open a card for the notes.`}
+          intro={`${releases} shipped projects and ${systems} design systems in the archive. Here are twelve highlights on the board. Filter by type or click any card for details.`}
         />
 
         <WorkGallery designCases={designCases} />
@@ -64,7 +64,7 @@ export function Projects({
               {releases} releases · {systems} systems · 2022–26
             </p>
             <Link className={styles.archiveLink} href="/projects">
-              The full discography
+              Browse all projects
               <ArrowUpRight className="size-5" />
             </Link>
           </div>

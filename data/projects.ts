@@ -111,7 +111,7 @@ const SEEDS: Seed[] = [
     slug: 'social-vault',
     title: 'Social Vault',
     description:
-      'A personal vault for everything saved from X and Threads: one-click saves with canonical URLs and duplicate rejection, full-text search, manual and smart Lists, tag rename and merge, and three layers of auto-tagging — rules, a small decision model, and an agent review queue — plus a password lock for the nsfw tag.',
+      'A personal bookmark vault for saves from X and Threads. Includes duplicate detection, full-text search, manual and smart lists, tag merging, three-stage auto-tagging (rules, a small classifier, and an agent review queue), and a password lock for NSFW tags.',
     cover: '/work/social-vault-cover.gif',
     url: 'https://vault.adityahimaone.space',
     genre: 'Developer tools',
@@ -168,7 +168,7 @@ const SEEDS: Seed[] = [
       'Orderbook walls, running trade and broker flow in one pane',
       'Foreign flow and KSEI ownership checked before entry',
       'IHSG regime gate blocks buys in a falling market',
-      'Analysis and alerts only — orders stay with the human',
+      'Analysis and alerts only; orders stay manual',
     ],
   },
   {
@@ -197,7 +197,7 @@ const SEEDS: Seed[] = [
     slug: 'kanon',
     title: 'Kanon',
     description:
-      'A studio of six skills that write a brand kit and a design system: marks on one grid, tokens in three layers, and a contrast ledger that publishes its own failures.',
+      'Six skills that build a brand kit and design system: grid-based marks, three-layer tokens, and a contrast ledger that prints failing pairs instead of hiding them.',
     cover: '/work/kanon-cover.webp',
     url: 'https://design-system.adityahimaone.space/',
     genre: 'Design system',
@@ -218,7 +218,7 @@ const SEEDS: Seed[] = [
     slug: 'hayoloka',
     title: 'Hayoloka',
     description:
-      'A wedding photography studio site built around the gallery: full-bleed frames, honest sequencing, and a booking path that asks three questions instead of twelve.',
+      'A wedding photography studio site built around the gallery: full-bleed frames, clean pacing, and a booking flow that asks three questions instead of twelve.',
     cover: '/work/hayoloka-cover.webp',
     url: 'https://hayoloka.vercel.app/',
     genre: 'Photography',
@@ -293,7 +293,7 @@ const SEEDS: Seed[] = [
     stack: ['Next.js', 'TypeScript', 'CMS'],
     highlights: [
       'Manufacturing, made scannable',
-      'Product lines on one honest grid',
+      'Product lines on one clean grid',
       'Capability without the brochure tone',
       'A public face that matches the plant',
       'The facts first, the pitch after',

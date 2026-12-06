@@ -243,7 +243,7 @@ export function Showcase() {
               made after hours.
             </span>
           }
-          intro="Posters, sticker sheets and motion sketches. Some became products. Most are just proof that an hour in the browser is never wasted."
+          intro="Posters, sticker sheets, and small motion experiments built in CSS and SVG. A few turned into real product ideas; the rest were fun to figure out."
         />
 
         <Reveal delay={0.08}>

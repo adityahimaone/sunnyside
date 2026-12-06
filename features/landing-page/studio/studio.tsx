@@ -32,10 +32,10 @@ const StickerJourney = dynamic(
 const MARQUEE_WORDS = [
   'Design engineering',
   'Motion',
-  'Type',
-  'Code',
+  'Typography',
+  'TypeScript',
   'Systems',
-  'The details',
+  'Interfaces',
 ] as const
 
 function Marquee() {
