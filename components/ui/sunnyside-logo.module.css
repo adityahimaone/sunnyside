@@ -1,0 +1,95 @@
+.mark {
+  overflow: visible;
+}
+
+.raysBoost {
+  transform-origin: 31px 29.5px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rays {
+  transform-origin: 31px 29.5px;
+}
+
+.face {
+  transform-origin: 31px 29.5px;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.eyes {
+  transform-origin: 31px 27.7px;
+}
+
+.cheeks {
+  transition: opacity 0.28s ease;
+}
+
+.animated .rays {
+  animation: sunnysideSpin 28s linear infinite;
+}
+
+.animated .eyes {
+  animation: sunnysideBlink 5.2s ease-in-out infinite;
+}
+
+/* Interruptible hover boost — zero rotation jump */
+.animated:hover .raysBoost,
+:global(a):hover .animated .raysBoost,
+:global(button):hover .animated .raysBoost {
+  transform: rotate(36deg);
+}
+
+.animated:hover .face,
+:global(a):hover .animated .face,
+:global(button):hover .animated .face {
+  transform: scale(1.055);
+}
+
+.animated:hover .cheeks,
+:global(a):hover .animated .cheeks,
+:global(button):hover .animated .cheeks {
+  opacity: 0.85;
+}
+
+@keyframes sunnysideSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunnysideBlink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .rays,
+  .animated .eyes {
+    animation: none;
+  }
+
+  .raysBoost,
+  .face,
+  .cheeks {
+    transition: none;
+  }
+
+  .animated:hover .raysBoost,
+  :global(a):hover .animated .raysBoost,
+  :global(button):hover .animated .raysBoost,
+  .animated:hover .face,
+  :global(a):hover .animated .face,
+  :global(button):hover .animated .face {
+    transform: none;
+  }
+}

@@ -2,6 +2,10 @@
 
 import { useId } from 'react'
 
+import { cn } from '@/lib/utils'
+
+import styles from './sunnyside-logo.module.css'
+
 /**
  * The Sunnyside logo family, drawn once and reused by the header, the archive
  * and the specimen.
@@ -22,6 +26,11 @@ type BrandPieceProps = {
   title?: string
 }
 
+type MarkProps = BrandPieceProps & {
+  /** Enable calm rotating rays, eye blink, and hover boost (respects reduced motion). */
+  animated?: boolean
+}
+
 const a11y = (title?: string) =>
   title
     ? { role: 'img' as const, 'aria-label': title }
@@ -30,19 +39,20 @@ const a11y = (title?: string) =>
 const TILE =
   'M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z'
 
+// Extended past the rounded tile corners so rotating rays never pull inside the clip edge.
 const RAYS = [
-  [31.0, 10.1, 31.0, -2.5],
-  [40.7, 12.7, 47.0, 1.79],
-  [47.8, 19.8, 58.71, 13.5],
-  [50.4, 29.5, 63.0, 29.5],
-  [47.8, 39.2, 58.71, 45.5],
-  [40.7, 46.3, 47.0, 57.21],
-  [31.0, 48.9, 31.0, 61.5],
-  [21.3, 46.3, 15.0, 57.21],
-  [14.2, 39.2, 3.29, 45.5],
-  [11.6, 29.5, -1.0, 29.5],
-  [14.2, 19.8, 3.29, 13.5],
-  [21.3, 12.7, 15.0, 1.79],
+  [31.0, 10.1, 31.0, -4.0],
+  [40.7, 12.7, 48.0, 0.1],
+  [47.8, 19.8, 60.4, 12.5],
+  [50.4, 29.5, 65.0, 29.5],
+  [47.8, 39.2, 60.4, 46.5],
+  [40.7, 46.3, 48.0, 58.9],
+  [31.0, 48.9, 31.0, 63.5],
+  [21.3, 46.3, 14.0, 58.9],
+  [14.2, 39.2, 1.6, 46.5],
+  [11.6, 29.5, -3.0, 29.5],
+  [14.2, 19.8, 1.6, 12.5],
+  [21.3, 12.7, 14.0, 0.1],
 ] as const
 
 const WORD_MAIN =
@@ -50,11 +60,19 @@ const WORD_MAIN =
 
 const WORD_DOT = 'M76.76 -15.2L76.88 -15.3'
 
-export function SunnysideMark({ className, title }: BrandPieceProps) {
+export function SunnysideMark({
+  className,
+  title,
+  animated = true,
+}: MarkProps) {
   const clipId = `ss-mark-tile-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
-    <svg viewBox="0 0 64 64" className={className} {...a11y(title)}>
+    <svg
+      viewBox="0 0 64 64"
+      className={cn(styles.mark, animated && styles.animated, className)}
+      {...a11y(title)}
+    >
       <defs>
         <clipPath id={clipId}>
           <path d={TILE} />
@@ -62,51 +80,45 @@ export function SunnysideMark({ className, title }: BrandPieceProps) {
       </defs>
       <path d={TILE} transform="translate(2.5 2.5)" fill="#191a2e" />
       <path d={TILE} fill="#3d53d6" stroke="#191a2e" strokeWidth={2.6} />
-      <g
-        clipPath={`url(#${clipId})`}
-        stroke="#191a2e"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-      >
-        {RAYS.map(([x1, y1, x2, y2]) => (
-          <line key={`${x1}-${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} />
-        ))}
+      <g clipPath={`url(#${clipId})`}>
+        <g className={styles.raysBoost}>
+          <g
+            className={styles.rays}
+            stroke="#191a2e"
+            strokeWidth={2.6}
+            strokeLinecap="round"
+          >
+            {RAYS.map(([x1, y1, x2, y2]) => (
+              <line key={`${x1}-${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} />
+            ))}
+          </g>
+        </g>
       </g>
-      <circle
-        cx="31"
-        cy="29.5"
-        r="16.5"
-        fill="#ffd23f"
-        stroke="#191a2e"
-        strokeWidth={2.6}
-      />
-      <g fill="#191a2e">
-        <rect x="24.2" y="24.5" width="2.6" height="6.4" rx="1.3" />
-        <rect x="35.2" y="24.5" width="2.6" height="6.4" rx="1.3" />
+      <g className={styles.face}>
+        <circle
+          cx="31"
+          cy="29.5"
+          r="16.5"
+          fill="#ffd23f"
+          stroke="#191a2e"
+          strokeWidth={2.6}
+        />
+        <g fill="#191a2e" className={styles.eyes}>
+          <rect x="24.2" y="24.5" width="2.6" height="6.4" rx="1.3" />
+          <rect x="35.2" y="24.5" width="2.6" height="6.4" rx="1.3" />
+        </g>
+        <path
+          d="M23.5 32.5Q31 39.3 38.5 32.5"
+          fill="none"
+          stroke="#191a2e"
+          strokeWidth={2.7}
+          strokeLinecap="round"
+        />
+        <g className={styles.cheeks} fill="#ff6a2b" opacity="0.55">
+          <ellipse cx="20.2" cy="31.7" rx="3.2" ry="2.1" />
+          <ellipse cx="41.8" cy="31.7" rx="3.2" ry="2.1" />
+        </g>
       </g>
-      <path
-        d="M23.5 32.5Q31 39.3 38.5 32.5"
-        fill="none"
-        stroke="#191a2e"
-        strokeWidth={2.7}
-        strokeLinecap="round"
-      />
-      <ellipse
-        cx="20.2"
-        cy="31.7"
-        rx="3.2"
-        ry="2.1"
-        fill="#ff6a2b"
-        opacity=".55"
-      />
-      <ellipse
-        cx="41.8"
-        cy="31.7"
-        rx="3.2"
-        ry="2.1"
-        fill="#ff6a2b"
-        opacity=".55"
-      />
     </svg>
   )
 }
