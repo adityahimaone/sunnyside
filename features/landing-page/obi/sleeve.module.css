@@ -75,9 +75,6 @@
   outline: 3px solid #ff6a2b;
   outline-offset: -4px;
 }
-.sleeve:first-child .tab {
-  display: none;
-}
 
 .beat {
   position: absolute;
@@ -98,6 +95,12 @@
   min-height: 100svh;
 }
 
+/* Room for the chapter dots at the side of the page. */
+@media (min-width: 1100px) {
+  .beat {
+    padding-right: 132px;
+  }
+}
 @media (max-width: 760px) {
   .sleeve {
     --band: 0px;
@@ -152,4 +155,15 @@
     inset: auto;
     opacity: 1;
   }
+}
+
+.dock {
+  position: absolute;
+  z-index: 4;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.sleeve[data-flow='true'] .dock {
+  position: absolute;
 }

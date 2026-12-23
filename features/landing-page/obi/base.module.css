@@ -11,6 +11,17 @@
   background: #191a2e;
   font-family: var(--font-geist), system-ui, sans-serif;
 }
+/* On the page, the first sleeve slides over the held end of the hero. */
+.after {
+  z-index: 2;
+  margin-top: -100svh;
+  background: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .after {
+    margin-top: -24px;
+  }
+}
 .button {
   display: inline-flex;
   align-items: center;

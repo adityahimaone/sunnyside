@@ -2,7 +2,7 @@
 
 > **One idea:** the page is a record from a Japanese shop. Every sleeve opens with one giant word. The word shrinks into the paper band, your title stretches in, and one object plays. The middle track is a vending machine that sells your projects as CDs.
 
-Second version, 24 December 2026, with Aditya. **Step 1, the theme and type kit, is built** and waiting for a yes: run the site locally and open `/obi-test`. Nothing on the real page has changed yet. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order. The hero stays as it is.
+Second version, 24 December 2026, with Aditya. **Steps 1 and 2 are built:** the theme and type kit (`/obi-test`, local only) and the real page in type and plain blocks, now 23 screens long against the 16.6 planned below. The machines, bento, window and record art are still plain blocks. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order. The hero stays as it is.
 
 ![Theme board](./design/obi/theme-board.webp)
 

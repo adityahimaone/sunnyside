@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
 
 /**
- * The landing page is one night's story: the hero city, then a scene for each
- * chapter, with the sun passing through all of them. See `plan.md`.
+ * The hero, then one record: six sleeves that stack, under one sun. See
+ * `plan.md`. The machines and the bento are plain blocks until their steps.
  */
 
 /** Scroll to a share of a section's own scroll. Twice: lazy parts move it. */
@@ -34,7 +34,10 @@ async function open(page: Page) {
 test('the scenes are in story order', async ({ page }) => {
   await open(page)
   const ids = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('main section[id]'), (s) => s.id),
+    Array.from(
+      document.querySelectorAll('main > section[id], [data-sleeve]'),
+      (s) => s.id,
+    ),
   )
   expect(ids).toEqual([
     'home',
@@ -43,6 +46,7 @@ test('the scenes are in story order', async ({ page }) => {
     'work',
     'skills',
     'contact',
+    'outro',
   ])
 })
 
@@ -69,7 +73,7 @@ test('there is only ever one sun', async ({ page }) => {
   for (const [id, share] of [
     ['about', 0.3],
     ['showcase', 0.5],
-    ['work', 0.4],
+    ['work', 0.6],
     ['skills', 0.5],
     ['contact', 0],
   ] as const) {
@@ -82,80 +86,86 @@ test('there is only ever one sun', async ({ page }) => {
   }
 })
 
-test('buy a release, take it, read it, and write about it', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await open(page)
-  await visit(page, 'work', 0.4)
-
-  const kanon = page.getByRole('button', { name: /^B3, Kanon/ })
-  await kanon.click()
-  await page.getByRole('button', { name: 'Take Kanon from the slot' }).click()
-
-  const popup = page.getByRole('dialog', { name: 'Kanon' })
-  await expect(popup).toBeVisible()
-  await expect(
-    popup.getByRole('link', { name: 'Read the notes →' }),
-  ).toHaveAttribute('href', '/projects/kanon')
-  await page.keyboard.press('Escape')
-  await expect(popup).toBeHidden()
-  await expect(kanon).toBeFocused()
-
-  await expect(page.getByRole('button', { name: /receipt/ })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Email me' })).toHaveAttribute(
-    'href',
-    /Kanon/,
-  )
+test('the page behind the sleeves never shows', async ({ page }) => {
+  for (const [width, height] of [
+    [1280, 720],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await open(page)
+    await visit(page, 'outro')
+    const bare = await page.evaluate(async () => {
+      const first = document.querySelector('[data-sleeve]')!
+      const from = first.getBoundingClientRect().top + scrollY - innerHeight
+      const end = document.documentElement.scrollHeight - innerHeight
+      const found: string[] = []
+      for (let i = 0; i <= 140; i++) {
+        scrollTo({ top: from + ((end - from) * i) / 140, behavior: 'instant' })
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r)))
+        for (const x of [1, innerWidth / 2, innerWidth - 2])
+          for (let y = 1; y < innerHeight; y += innerHeight / 20) {
+            const hit = document.elementsFromPoint(x, y)
+            if (!hit.some((el) => el.closest('[data-sleeve], #home')))
+              found.push(`${Math.round(scrollY)}: ${x},${Math.round(y)}`)
+          }
+      }
+      return found
+    })
+    expect(bare).toEqual([])
+  }
 })
 
-test('the machine works from the keyboard', async ({ page }) => {
+test('a chapter link lands with the title in place', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await open(page)
-  await visit(page, 'work', 0.4)
-
-  await page.getByRole('button', { name: /^A1,/ }).focus()
-  await page.keyboard.press('ArrowRight')
-  await page.keyboard.press('ArrowDown')
-  const b2 = page.getByRole('button', { name: /^B2,/ })
-  await expect(b2).toBeFocused()
-  // Enter buys; Enter again on the same shelf shows it at once.
-  await page.keyboard.press('Enter')
-  await page.keyboard.press('Enter')
-  await expect(page.getByRole('dialog')).toBeVisible()
+  await visit(page, 'about')
+  await page
+    .getByRole('navigation', { name: 'Page chapters' })
+    .getByRole('button', { name: /Work/ })
+    .click()
+  const line = page.locator('#work-title [data-live]').filter({ visible: true })
+  await expect
+    .poll(async () =>
+      Number(
+        await line
+          .last()
+          .evaluate((el) => (el as HTMLElement).style.fontWeight),
+      ),
+    )
+    .toBeGreaterThan(700)
+  await expect(page.locator('#work [data-on="true"]').first()).toBeVisible()
 })
 
-test('a capsule opens a design system, and the card lists them all', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
+test('every release, system and tool is on the page', async ({ page }) => {
   await open(page)
-  await visit(page, 'work', 0.76)
-
-  await page.getByRole('button', { name: /upper handle/ }).click()
-  const popup = page.getByRole('dialog')
-  await expect(popup.getByRole('link', { name: /Open the case/ })).toBeVisible()
-  await popup.getByRole('button', { name: 'Close' }).click()
-
-  const card = page.getByRole('button', { name: /See the whole collection/ })
-  await expect(card).toContainText(/1 \/ \d+/)
-  await card.click()
-  const total = Number((await card.textContent())!.match(/\/ (\d+)/)![1])
-  await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(total)
+  const work = page.locator('#work')
+  await expect(work.locator('a[href^="/projects/"]')).toHaveCount(16)
+  expect(
+    await work.locator('section a').count(),
+    'design systems',
+  ).toBeGreaterThanOrEqual(16)
+  await expect(page.locator('#skills li')).toHaveCount(19)
+  for (const name of [
+    'I make the interface and the thing behind it.',
+    'Work that shipped.',
+    'Bring me the hard part.',
+  ])
+    await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(
+      1,
+    )
 })
 
-test('reduced motion takes the joins out and keeps the shop', async ({
-  page,
-}) => {
+test('reduced motion holds nothing and shows everything', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
-  for (const join of await page.locator('[data-join]').all())
-    await expect(join).toBeHidden()
   await visit(page, 'work')
-  await page.getByRole('button', { name: /^A2,/ }).click()
-  await expect(
-    page.getByRole('button', { name: /Take .* from the slot/ }),
-  ).toBeVisible()
+  const hidden = await page.evaluate(
+    () =>
+      [...document.querySelectorAll('[data-sleeve] [data-on]')].filter(
+        (el) => getComputedStyle(el).opacity !== '1',
+      ).length,
+  )
+  expect(hidden).toBe(0)
 })
 
 for (const width of [320, 390, 820, 1440]) {

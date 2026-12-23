@@ -65,27 +65,29 @@ const readState = async (page: Page): Promise<SwingState | null> =>
 
 /** Scroll so the swing window sits at `fraction` of its 260vh range. */
 const scrollSwingTo = (page: Page, fraction: number) =>
-  page.evaluate(
-    (f) => {
-      const stage = document.querySelector('[data-anim="radio-stage"]')
-      if (!stage) return
-      const top = stage.getBoundingClientRect().top + window.scrollY
-      window.scrollTo(0, top + 260 * window.innerHeight * f)
-    },
-    fraction,
-  )
+  page.evaluate((f) => {
+    const stage = document.querySelector('[data-anim="radio-stage"]')
+    if (!stage) return
+    const top = stage.getBoundingClientRect().top + window.scrollY
+    window.scrollTo(0, top + 260 * window.innerHeight * f)
+  }, fraction)
 
 /** Wait out the timeline's scrub (0.8) plus a frame of lenis smoothing. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 900))
 
 test.describe('radio swing (Experience → Work)', () => {
-  test.skip(FLIP_ON === false, 'radio swing is compiled out (NEXT_PUBLIC_RADIO_FLIP=0)')
+  test.skip(
+    FLIP_ON === false,
+    'radio swing is compiled out (NEXT_PUBLIC_RADIO_FLIP=0)',
+  )
 
   test.beforeEach(async ({ page }) => {
     await page.goto('/')
   })
 
-  test('the stage renders the radio in front of the player', async ({ page }) => {
+  test('the stage renders the radio in front of the player', async ({
+    page,
+  }) => {
     const stage = page.locator('[data-anim="radio-stage"]')
     await expect(stage).toBeVisible()
 
@@ -101,10 +103,14 @@ test.describe('radio swing (Experience → Work)', () => {
     await expect(
       page.locator('[data-anim="radio-front"] >> text=AH / FIELD RADIO'),
     ).toBeVisible()
-    await expect(page.locator('[data-anim="radio-back"] [data-work-shell]')).toBeVisible()
+    await expect(
+      page.locator('[data-anim="radio-back"] [data-work-shell]'),
+    ).toBeVisible()
   })
 
-  test('starts on the radio with the player waiting behind', async ({ page }) => {
+  test('starts on the radio with the player waiting behind', async ({
+    page,
+  }) => {
     const state = await readState(page)
     expect(state).not.toBeNull()
     expect(state!.rotationY).toBe(0)
@@ -213,10 +219,10 @@ test.describe('radio swing (Experience → Work)', () => {
       const top = stage.getBoundingClientRect().top + window.scrollY
       // Sweep the whole window in steps, forward and back.
       for (let i = 0; i <= 10; i++) {
-        window.scrollTo(0, top + ((260 * window.innerHeight * i) / 10))
+        window.scrollTo(0, top + (260 * window.innerHeight * i) / 10)
       }
       for (let i = 10; i >= 0; i--) {
-        window.scrollTo(0, top + ((260 * window.innerHeight * i) / 10))
+        window.scrollTo(0, top + (260 * window.innerHeight * i) / 10)
       }
     })
     await new Promise((resolve) => setTimeout(resolve, 1500))

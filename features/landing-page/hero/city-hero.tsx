@@ -79,7 +79,8 @@ export function CityHero({ systems }: { systems: number }) {
       frame = 0
       if (still) return
       const box = el.getBoundingClientRect()
-      const p = -box.top / Math.max(1, box.height - window.innerHeight)
+      // The last screen of it is being covered, so the ride ends before that.
+      const p = -box.top / Math.max(1, box.height - window.innerHeight * 2)
       const ride = Math.max(0, Math.min(1, (p - 0.03) / RIDE))
       city.current?.setRide(ride)
       const beat = ride > 0.985 ? 'wall' : 'city'

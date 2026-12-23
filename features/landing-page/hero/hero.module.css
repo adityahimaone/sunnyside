@@ -27,8 +27,9 @@
 
 .hero {
   position: relative;
-  height: 260vh;
-  height: 260svh;
+  /* The last screen is held still while the first sleeve slides over it. */
+  height: 360vh;
+  height: 360svh;
 }
 
 .pin {

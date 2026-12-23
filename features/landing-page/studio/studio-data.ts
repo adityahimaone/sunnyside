@@ -233,9 +233,19 @@ export const WORK_NOTES = [
   'Frontend refactors and bug fixes, backed by tests',
 ] as const
 
+/**
+ * Scroll to a chapter. A sleeve says how far past its opener to land, in
+ * screens, so a link arrives with the title already in place.
+ */
 export function scrollToSection(id: string, reduced: boolean) {
-  document.getElementById(id)?.scrollIntoView({
+  const target = document.getElementById(id)
+  if (!target) return
+  const land = reduced ? 0 : Number(target.dataset.land ?? 0)
+  window.scrollTo({
+    top:
+      target.getBoundingClientRect().top +
+      window.scrollY +
+      land * window.innerHeight,
     behavior: reduced ? 'auto' : 'smooth',
-    block: 'start',
   })
 }

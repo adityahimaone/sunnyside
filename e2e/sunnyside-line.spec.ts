@@ -14,7 +14,7 @@ test('the departures board opens at the platform and rides to a stop', async ({
   await expect(board).toBeHidden()
   await page.evaluate(() => {
     const hero = document.getElementById('home')!
-    window.scrollTo(0, hero.offsetHeight - window.innerHeight)
+    window.scrollTo(0, hero.offsetHeight - 2 * window.innerHeight)
   })
   await expect(board).toBeVisible()
   // The board slides into place. Clicking before it rests makes Playwright

@@ -50,6 +50,7 @@ export function Sleeve({
   run = 0,
   flow = false,
   last = false,
+  label = `${id}-title`,
   children,
 }: {
   id: string
@@ -57,6 +58,8 @@ export function Sleeve({
   run?: number
   flow?: boolean
   last?: boolean
+  /** The id of its heading. */
+  label?: string
   children: ReactNode
 }) {
   const section = useRef<HTMLElement>(null)
@@ -140,9 +143,11 @@ export function Sleeve({
         id={id}
         className={styles.sleeve}
         data-sleeve
+        data-sun-stage
+        data-land={flow ? 0.3 : OPENING + 0.35}
         data-flow={flow}
         data-last={last}
-        aria-labelledby={`${id}-title`}
+        aria-labelledby={label}
         style={
           {
             '--run': run,

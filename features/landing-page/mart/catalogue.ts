@@ -36,9 +36,9 @@ export const TONES = [
   '#a9c8ff',
 ] as const
 export const toneOf = (index: number) => TONES[index % TONES.length]
-/** Ink on the pale packs, cream on the deep ones. */
+/** Ink on the pale packs, cream on cobalt. */
 export const inkOn = (tone: string) =>
-  tone === '#3d53d6' || tone === '#ff6a2b' ? '#fffaf1' : '#191a2e'
+  tone === '#3d53d6' ? '#fffaf1' : '#191a2e'
 
 export type Purchase = {
   phase: 'idle' | 'dropping' | 'ready'

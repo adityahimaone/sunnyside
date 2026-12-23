@@ -7,7 +7,13 @@ import { play } from '../night/sound'
 import { prefersStill } from '../night/use-progress'
 
 /** The page is a loop: clouds close on the morning and open on the city. */
-export function NextDay({ className }: { className: string }) {
+export function NextDay({
+  className,
+  label = 'Next day',
+}: {
+  className: string
+  label?: string
+}) {
   const [sky, setSky] = useState<CloudState | null>(null)
   const timers = useRef<number[]>([])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
@@ -36,7 +42,7 @@ export function NextDay({ className }: { className: string }) {
   return (
     <>
       <button type="button" className={className} onClick={rise}>
-        Next day <span aria-hidden>↑</span>
+        {label} <span aria-hidden>↑</span>
       </button>
       {sky ? (
         <span
