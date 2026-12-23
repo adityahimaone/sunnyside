@@ -1,0 +1,36 @@
+.lab {
+  height: 100svh;
+  background: #3d53d6;
+  color: #fffaf1;
+}
+.bar,
+.bar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bar {
+  position: absolute;
+  left: 76px;
+  right: 20px;
+  bottom: 20px;
+  justify-content: space-between;
+}
+@media (max-width: 760px) {
+  .bar {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    justify-content: center;
+    gap: 7px;
+  }
+  .bar > div {
+    justify-content: center;
+    gap: 7px;
+  }
+  .bar button {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+}

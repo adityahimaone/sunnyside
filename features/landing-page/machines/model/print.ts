@@ -6,8 +6,8 @@ export type Disc = { slug: string; title: string; genre: string; year: number }
 
 const INK = '#191a2e'
 const CREAM = '#fffaf1'
-type Ink = CanvasRenderingContext2D
-type Box = readonly [x: number, y: number, w: number, h: number]
+export type Ink = CanvasRenderingContext2D
+export type Box = readonly [x: number, y: number, w: number, h: number]
 
 export const canvas = (w: number, h: number) => {
   const el = document.createElement('canvas')
@@ -37,7 +37,7 @@ export async function faces() {
 type Faces = Awaited<ReturnType<typeof faces>>
 
 /** The four sun patterns, on canvas. */
-function pattern(c: Ink, name: PatternName, [x, y, w, h]: Box, s = 1) {
+export function pattern(c: Ink, name: PatternName, [x, y, w, h]: Box, s = 1) {
   c.save()
   c.beginPath()
   c.rect(x, y, w, h)
@@ -75,7 +75,7 @@ function pattern(c: Ink, name: PatternName, [x, y, w, h]: Box, s = 1) {
   c.restore()
 }
 
-const shrink = (
+export const shrink = (
   c: Ink,
   text: string,
   font: (px: number) => string,
@@ -319,7 +319,7 @@ export function printMachine(c: Ink, discs: readonly Disc[], f: Faces) {
   })
 }
 
-function face(
+export function face(
   c: Ink,
   x: number,
   y: number,
