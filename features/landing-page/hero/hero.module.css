@@ -1,0 +1,643 @@
+/* The hero: Paper Town in the window, a name strip on the sill, and the clouds
+   it all rises out of. Palette comes from the studio root. */
+
+@font-face {
+  font-family: 'Dela Line';
+  src: url('/fonts/dela-gothic-one-line.woff2') format('woff2');
+  font-display: swap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.kana {
+  font-family: 'Dela Line', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ── The window ─────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  height: 260vh;
+  height: 260svh;
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background: linear-gradient(#3d53d6, #a9c8ff);
+}
+
+.view,
+.view canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.view {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero[data-mode='live'] .view {
+  opacity: 1;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Shown without WebGL, without script, or with data saver on. */
+.still {
+  position: absolute;
+  inset: 0;
+  background: url('/hero/paper-town.webp') center / cover no-repeat;
+}
+
+@media (max-aspect-ratio: 85/100) {
+  .still {
+    background-image: url('/hero/paper-town-tall.webp');
+  }
+}
+
+/* ── Name strip ─────────────────────────────────────────────────────────── */
+
+.strip {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(0.8rem, 2.4vh, 1.4rem);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: max-content;
+  max-width: calc(100% - 1.6rem);
+  min-height: 4rem;
+  padding: 0.5rem 0.6rem 0.5rem 1.4rem;
+  translate: -50% 0;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper-hi);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  transition:
+    transform 0.45s var(--ease-out),
+    opacity 0.25s ease,
+    visibility 0s;
+}
+
+.hero[data-beat='wall'] .strip {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    transform 0.3s ease-in,
+    opacity 0.25s ease,
+    visibility 0s 0.3s;
+}
+
+.strip > div {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.name {
+  font-family: var(--font-syne), var(--font-space-grotesk), sans-serif;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.role {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.work {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--paper-hi);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.work:hover {
+  background: var(--cobalt);
+}
+
+.work svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+/* ── Pause ──────────────────────────────────────────────────────────────── */
+
+.pause {
+  position: absolute;
+  z-index: 3;
+  right: clamp(0.8rem, 2vw, 1.4rem);
+  bottom: clamp(0.8rem, 2.4vh, 1.4rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper-hi);
+  color: var(--ink);
+}
+
+.pause:hover {
+  background: var(--butter);
+}
+
+.pause svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ── Time of day ────────────────────────────────────────────────────────── */
+
+.hours {
+  position: absolute;
+  z-index: 3;
+  right: calc(clamp(0.8rem, 2vw, 1.4rem) + 3.4rem);
+  bottom: clamp(0.8rem, 2.4vh, 1.4rem);
+  display: flex;
+  gap: 2px;
+  height: 2.75rem;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper-hi);
+}
+
+.hours button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  padding: 0 0.7rem;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.hours button:hover {
+  background: var(--paper-lo);
+}
+
+.hours button[aria-pressed='true'] {
+  background: var(--butter);
+}
+
+.hours svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Beside the name strip there is only room for the signs. */
+@media (max-width: 1240px) {
+  .hours button {
+    padding: 0;
+  }
+
+  .hours span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Between a phone and a small laptop the strip takes the whole row. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hours {
+    bottom: calc(clamp(0.8rem, 2.4vh, 1.4rem) + 5rem);
+    right: clamp(0.8rem, 2vw, 1.4rem);
+  }
+}
+
+/* ── Clouds ─────────────────────────────────────────────────────────────── */
+
+.clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#3d53d6, #a9c8ff);
+}
+
+.cloud {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+  will-change: transform;
+}
+
+.drift {
+  animation: drift 4.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--depth) * -1.3s);
+}
+
+@keyframes drift {
+  to {
+    transform: translate(calc(var(--side) * 1.1vw), -0.7vh);
+  }
+}
+
+/* The lift: far clouds leave slowly, near ones quickly, all of them up. The
+   lowest go last, so the town is uncovered from the ground. */
+.clouds[data-state='lifting'] .cloud {
+  transform: translate3d(calc(var(--side) * 5vw), -175vh, 0) scale(1.18);
+  transition: transform calc(var(--lift) * (1.24 - var(--depth) * 0.12))
+    cubic-bezier(0.62, 0.02, 0.3, 1) calc(var(--lift) * var(--late) * 0.2);
+}
+
+.clouds[data-state='lifting'] .haze {
+  opacity: 0;
+  transition: opacity calc(var(--lift) * 0.5) ease calc(var(--lift) * 0.16);
+}
+
+/* No script, no trap: the still is on show and the sky is clear. */
+@media (scripting: none) {
+  .clouds {
+    display: none;
+  }
+
+  .pin {
+    background: url('/hero/paper-town.webp') center / cover no-repeat;
+  }
+}
+
+/* ── The board on the station wall ──────────────────────────────────────── */
+
+.wall {
+  position: absolute;
+  z-index: 3;
+  top: var(--board-y, 52%);
+  left: var(--board-x, 50%);
+  width: clamp(
+    min(21rem, 100% - 1.2rem),
+    var(--board-w, 46rem),
+    min(62rem, 100% - 1.2rem)
+  );
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.board {
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #14163a;
+  color: var(--paper-hi);
+  box-shadow: 0 10px 0 rgb(25 26 46 / 0.35);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transform-origin: 50% 0;
+  transition:
+    transform 0.45s ease-in,
+    opacity 0.25s ease,
+    visibility 0s 0.45s;
+}
+
+.hero[data-beat='wall'] .board {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.7s var(--ease-out),
+    opacity 0.25s ease,
+    visibility 0s;
+}
+
+.boardHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.15rem;
+  background: var(--butter);
+  color: var(--ink);
+  font-family: var(--font-syne), sans-serif;
+  font-size: clamp(0.92rem, 1.7vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.boardHead > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.55rem;
+}
+
+.boardRows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boardRow {
+  display: grid;
+  grid-template-columns: 3.4rem auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.62rem 1.15rem;
+  border-top: 1px solid rgb(255 250 241 / 0.13);
+  transition: background-color 0.15s ease;
+}
+
+.boardRow:hover,
+.boardRow:focus-visible {
+  background: var(--cobalt);
+}
+
+.root :focus-visible.boardRow,
+.boardRow:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: -4px;
+}
+
+.boardCode,
+.boardStatus {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--butter);
+}
+
+.flaps {
+  display: flex;
+  gap: 2px;
+  perspective: 300px;
+}
+
+.flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(1.05rem, 1.6vw, 1.5rem);
+  height: clamp(1.6rem, 2.3vw, 2.15rem);
+  border-radius: 4px;
+  background: #23264f;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(0.92rem, 1.3vw, 1.22rem);
+  font-weight: 600;
+}
+
+/* The hinge. */
+.flap::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 0.5px) 0 auto;
+  height: 1px;
+  background: #14163a;
+}
+
+.hero[data-beat='wall'] .flap > span {
+  animation: flap 0.16s ease-in calc(0.12s + var(--i) * 24ms) 3 both;
+}
+
+@keyframes flap {
+  0% {
+    opacity: 0;
+    transform: rotateX(-88deg);
+  }
+}
+
+.boardNote {
+  font-size: 0.95rem;
+  color: rgb(255 250 241 / 0.82);
+}
+
+.boardStatus {
+  padding: 0.22rem 0.5rem;
+  border-radius: 5px;
+  background: rgb(255 210 63 / 0.13);
+  white-space: nowrap;
+}
+
+.boardStatus[data-status='Express'] {
+  background: var(--tangerine);
+  color: var(--ink);
+}
+
+.boardFoot {
+  padding: 0.75rem 1.15rem;
+  border-top: 1px solid rgb(255 250 241 / 0.13);
+  font-size: 0.86rem;
+  color: rgb(255 250 241 / 0.78);
+}
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .strip {
+    right: 0.8rem;
+    left: 0.8rem;
+    justify-content: space-between;
+    gap: 0.8rem;
+    width: auto;
+    max-width: none;
+    padding-left: 1rem;
+    translate: none;
+  }
+
+  .strip > div {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .name {
+    font-size: clamp(0.86rem, 4.3vw, 1.25rem);
+  }
+
+  .role {
+    font-size: 0.84rem;
+  }
+
+  /* The board is wider than the wall's own, so it takes the middle. */
+  .wall {
+    left: 50%;
+  }
+
+  .work {
+    padding-inline: 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .work svg {
+    display: none;
+  }
+
+  .pause {
+    top: 4.2rem;
+    right: 0.8rem;
+    bottom: auto;
+  }
+
+  .hours {
+    top: 4.2rem;
+    right: 4rem;
+    bottom: auto;
+  }
+
+  .boardHead {
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    font-size: clamp(0.72rem, 3.3vw, 0.95rem);
+  }
+
+  .boardRow {
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    gap: 0.25rem 0.6rem;
+    min-height: 2.9rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .boardNote {
+    display: none;
+  }
+
+  .boardCode {
+    font-size: 0.76rem;
+  }
+
+  .boardStatus {
+    font-size: 0.74rem;
+  }
+
+  .flaps {
+    gap: 1px;
+  }
+
+  .flap {
+    width: clamp(0.8rem, 4vw, 1.2rem);
+    height: 1.6rem;
+    border-radius: 3px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .boardNote {
+    display: none;
+  }
+
+  .boardRow {
+    grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .role {
+    display: none;
+  }
+}
+
+/* Short landscape phones: every departure has to stay on screen. */
+@media (max-height: 520px) {
+  .boardRow {
+    min-height: 0;
+    padding-block: 0.2rem;
+  }
+
+  .boardFoot {
+    display: none;
+  }
+}
+
+/* ── Still ──────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+
+  .clouds,
+  .pause {
+    display: none;
+  }
+
+  .pin {
+    position: relative;
+    height: auto;
+    background: none;
+  }
+
+  .scene {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .wall {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(58rem, 100% - 1.6rem);
+    margin: 2rem auto 5.5rem;
+    translate: none;
+  }
+
+  .hero .board {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero .flap > span {
+    animation: none;
+  }
+
+  .hero .strip {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -69,13 +69,73 @@ Use the palette by role, not as a checklist. Tangerine, butter, pink, mint, and 
 - **Motion:** use short, clear UI feedback and slower entrances only when they help orientation. Avoid perpetual decorative motion; reduced-motion layouts must remain complete.
 - **Accessibility:** preserve visible keyboard focus, semantic headings and controls, readable contrast, and meaning that does not depend on colour or animation alone.
 
-## Side A — the studio
+## Paper Town — the landing page
 
-The homepage is one continuous studio wall composed of six chapters: Intro, About, Show & tell, Work, Skills, and Contact. Its hero poster, sun, smiley, bursts, flowers, and marker lettering are drawn in the interface from CSS and SVG rather than assembled as one background image. The visual rhythm comes from chapter navigation, layered paper, restrained cobalt and butter fields, and playful marks.
+The homepage opens on Hinata, a fictional Japanese city built as a paper scale
+model in Sunnyside's own colours. It lives in the hero only: scrolling flies the
+camera from the whole city in late-morning sun to the station wall at dusk, where
+the departures board links to every chapter. The chapters below keep their own
+design.
+
+**Colour**
+
+The city uses the exact colours of `/sunnyside`, in the same proportions: mostly
+cream, one loud cobalt field, small pure accents. The two greens and the slate
+come from the first paper city (`studio/hero-city/paper-city-scene.ts`). The
+light is near white and set so paint shows close to its real value; the blue sky
+you see does not tint the buildings.
+
+| Role               | Where                                  | Colour                                          |
+| ------------------ | -------------------------------------- | ----------------------------------------------- |
+| Paper              | Most walls and roofs, HIMAONE, station | `#fffaf1`, `#f3ecdf`, `#e9dfcf`                 |
+| Cobalt field       | Sea (the cutting mat), mountain, sky   | `#3d53d6`, `#2c3cae`, opening to `#a9c8ff`      |
+| Small, loud things | Rooftop plant, tower, bridges, signs   | `#ff6a2b`, `#ffd23f`, `#ffb6e1`                 |
+| Green              | Lawns, trees, a few buildings          | `#58c474`, `#48bd99`, `#2b9e7c`, `#b7e4c7`      |
+| Road               | Streets                                | `#b4c3f2`, a pale cobalt                        |
+| Ink                | Lettering, sign faces, thin parts      | `#191a2e`, `#34385e`. Never on a roof or a road |
+
+The hour is the reader's to choose: Day, Sunset or Night, from the control beside
+the pause button. Until they pick one, the scroll takes the day to sunset. Night
+is cobalt (`#1d2258` to `#4c5fe0`) with a cream moon, never black.
+
+Keep it calm: about one roof in four has a colour, about one rooftop hut in
+eleven is tangerine, windows share two close blues and merge into one tone at a
+distance, poles are slate rather than ink, and only HIMAONE is mirrored in the
+water. The page's paper grain is lifted while the city fills the window.
+
+Fuji is the one landform with a real silhouette: a flat crater summit, concave
+flanks, snow running down the gullies, woods at the foot. It is painted from the
+geometry, with no noise texture. Red-crowned cranes cross in front of it and
+gulls wheel over the water.
+
+Nothing floats and nothing overlaps. `e2e/city-model.spec.ts` checks the ground
+plan of every building, bridge, rail, column and tree, and that cars and people
+never meet. Anything new that stands in the city calls `k.plot(...)`.
+
+- `features/landing-page/city/model/paper-town.ts` is the palette. Every model
+  colour passes through `toTown`, so an off-palette colour cannot reach the scene.
+- Surfaces are flat colour: no stains, grain or dirt. Real scale comes from light,
+  shadow and shallow focus.
+
+**Opening.** Clouds are the preloader. They lift as the camera cranes down and the
+town pops up like a paper book, with HIMAONE last. It plays in full (about 3 s)
+once a session, then in under a second. Any input shortens it. Reduced motion
+skips it, along with the pinned ride.
+
+**Rules**
+
+- Real text stays HTML: the name strip holds the `h1`, and the board is links.
+- No invented stats, clients or reviews on signs. Nothing on the shrine or torii.
+- Japanese is secondary, marked `lang="ja"`, and set in the subset at
+  `public/fonts/dela-gothic-one-line.woff2`.
+- The city draws nothing when paused, off screen or in a hidden tab. Without
+  WebGL, or with data saver, `public/hero/paper-town*.webp` stands in.
+- Every static part goes through `ModelKit` and merges into one mesh. Do not add a
+  `THREE.Mesh` per object. A frame is about 19 draw calls.
 
 Chapter 03 (Work) is a **papercraft moodboard**, and the board is one object rather than a bar above a mat: a dark bezel frames a cork surface, the toolbar is printed on that cork, and twelve taped pieces — the six latest releases and the six latest documented systems — sit on it at their own angle, stamped with a rose "Approved / craft" mark, and linked to the archive (`/projects`, `/design-system`) from washi-tape labels. An `Everything / Releases / Systems` switch re-lays the mat with a layout animation, and seven small die-cut shapes — the same stickers the About release liner is peeled from — sit on the cork's edge band: draggable, decorative, never over a piece's copy. Hovering or keyboard-focusing a piece lifts a print of the same cover (`.peek`, ~44% of the mat wide, capped at 30rem) in front of the piece: it is aligned over that card's own artwork, hanging ~18px past its lower edge, kept below the toolbar and inside the mat, pointer-transparent, and never opened by a tap. Filtering re-lays the board with `layout="position"`; each piece carries its own vertical offset (`--cell-drop`), so a filter change glides cards instead of re-dealing their heights. The gamification is paper, not chrome — stamping a piece or peeling a scrap fills a mono counter, `Lucky dip` rings a random piece, `Paper party` throws paper confetti and re-tilts the board. Reduced motion drops the tilt, the confetti, and the re-toss while keeping the counters and the dip usable. `features/landing-page/studio/work-gallery/` owns that board; the chapter around it stays in `projects.tsx`.
 
-Treat this as the current landing-page direction. The former rack, DAW, device-wall, and LCD concepts are historical and are not the visual source for new landing-page work.
+Treat this as the current landing-page direction. The former isolated hero diorama, rack, DAW, device-wall, and LCD concepts are historical and are not the visual source for new landing-page work.
 
 ## Archive wing
 
@@ -89,7 +149,6 @@ system, not a second visual language; the docs notes live in
 `docs/design-engineering.md`.
 
 Glass, audio, and hardware motifs may exist in other feature-specific experiments, but they are not the default Sunnyside surface language and should not be applied to archive content or the studio without a clear, information-bearing reason.
-
 
 ## Vitrine — Case 02
 
@@ -144,48 +203,50 @@ palette index chosen by an 8×8 Bayer threshold; there are no gradients, no
 
 ### Hachure implementation map
 
-| Concern | Source |
-| --- | --- |
-| Case library | `app/design-system/page.tsx`, `features/case-library/` (case 05) |
-| Route and token scope | `app/design-system/hachure/page.tsx` (`data-hachure-root` + `data-theme`) |
-| Tokens | `features/hachure/tokens.json` → `hachure-tokens.css` + public CSS/JSON |
+| Concern                       | Source                                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------------------- |
+| Case library                  | `app/design-system/page.tsx`, `features/case-library/` (case 05)                              |
+| Route and token scope         | `app/design-system/hachure/page.tsx` (`data-hachure-root` + `data-theme`)                     |
+| Tokens                        | `features/hachure/tokens.json` → `hachure-tokens.css` + public CSS/JSON                       |
 | Dither engine for the studies | `features/hachure/dither-field.ts` (imports the footer's own noise, Bayer and dither helpers) |
-| Component | `components/ui/ridgeline-dither-footer.tsx`, fed an explicit palette |
-| Form kit | `features/hachure/components/form-demo.tsx` |
-| Brand kit | `design/brand/hachure/` (brief, directions, board, assets) |
-| Logo and icons | `public/brand/hachure/` |
-| Markdown twin | `app/design-system/hachure/llms.txt/route.ts` |
-| Audit | `docs/hachure-design-system-audit.md` |
+| Component                     | `components/ui/ridgeline-dither-footer.tsx`, fed an explicit palette                          |
+| Form kit                      | `features/hachure/components/form-demo.tsx`                                                   |
+| Brand kit                     | `design/brand/hachure/` (brief, directions, board, assets)                                    |
+| Logo and icons                | `public/brand/hachure/`                                                                       |
+| Markdown twin                 | `app/design-system/hachure/llms.txt/route.ts`                                                 |
+| Audit                         | `docs/hachure-design-system-audit.md`                                                         |
 
 ### Vitrine implementation map
 
-| Concern | Source |
-| --- | --- |
-| Case library | `app/design-system/page.tsx`, `features/case-library/` |
-| Route and token scope | `app/design-system/vitrine/page.tsx` (imports the token CSS; `.vt-scope` on the page root) |
-| Tokens | `features/vitrine/tokens.json` → `vitrine-tokens.css` + public JSON |
-| Form controls | `features/vitrine/components/form-demo.tsx` |
-| Signature dither | `features/vitrine/components/dither-lens.tsx` |
-| Brand kit | `design/brand/vitrine/` |
-| Logo and icons | `public/brand/vitrine/` |
-| Design-engineering case | `features/design-engineering/` (`#case-vitrine`) |
-| Audit | `docs/vitrine-design-system-audit.md` |
+| Concern                 | Source                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------ |
+| Case library            | `app/design-system/page.tsx`, `features/case-library/`                                     |
+| Route and token scope   | `app/design-system/vitrine/page.tsx` (imports the token CSS; `.vt-scope` on the page root) |
+| Tokens                  | `features/vitrine/tokens.json` → `vitrine-tokens.css` + public JSON                        |
+| Form controls           | `features/vitrine/components/form-demo.tsx`                                                |
+| Signature dither        | `features/vitrine/components/dither-lens.tsx`                                              |
+| Brand kit               | `design/brand/vitrine/`                                                                    |
+| Logo and icons          | `public/brand/vitrine/`                                                                    |
+| Design-engineering case | `features/design-engineering/` (`#case-vitrine`)                                           |
+| Audit                   | `docs/vitrine-design-system-audit.md`                                                      |
 
 ## Implementation map
 
-| Concern                                                | Current source                                                    |
-| ------------------------------------------------------ | ----------------------------------------------------------------- |
-| Logo mark, wordmark, lockups, favicon                  | `components/ui/sunnyside-logo.tsx`, `public/brand/`, `design/brand/README.md` |
+| Concern                                                | Current source                                                                                                   |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| City scene, camera timetable, daylight, signs          | `features/landing-page/city/`                                                                                    |
+| Stops, scroll maths, express travel, stamps            | `features/landing-page/journey/`                                                                                 |
+| Logo mark, wordmark, lockups, favicon                  | `components/ui/sunnyside-logo.tsx`, `public/brand/`, `design/brand/README.md`                                    |
 | Design-engineering docs, Markdown twins and notes      | `features/design-engineering/`, `app/(booth)/design-engineering/llms.txt/route.ts`, `docs/design-engineering.md` |
-| Brand-system skill                                     | `skills/sunnyside-brand-system/`                                  |
-| Landing chapters and composition                       | `features/landing-page/studio/studio.tsx`                         |
-| Work chapter moodboard (pieces, stamps, stickers)       | `features/landing-page/studio/work-gallery/`                      |
-| Landing palette, chapters, and principles              | `features/landing-page/studio/studio-data.ts`                     |
-| Landing layout and scoped tokens                       | `features/landing-page/studio/studio.module.css`                  |
-| Sunnyside palette, contrast, type, motion, and exports | `features/design-system/sunnyside-data.ts`                        |
-| Interactive design-system specimen                     | `features/design-system/sunnyside.tsx` and `sunnyside.module.css` |
-| Archive tokens and shell                               | `features/archive/archive-tokens.css` and `archive.module.css`    |
-| Cross-feature primitives                               | `components/ui/`                                                  |
+| Brand-system skill                                     | `skills/sunnyside-brand-system/`                                                                                 |
+| Landing chapters and composition                       | `features/landing-page/studio/studio.tsx`                                                                        |
+| Work chapter moodboard (pieces, stamps, stickers)      | `features/landing-page/studio/work-gallery/`                                                                     |
+| Landing palette, chapters, and principles              | `features/landing-page/studio/studio-data.ts`                                                                    |
+| Landing layout and scoped tokens                       | `features/landing-page/studio/studio.module.css`                                                                 |
+| Sunnyside palette, contrast, type, motion, and exports | `features/design-system/sunnyside-data.ts`                                                                       |
+| Interactive design-system specimen                     | `features/design-system/sunnyside.tsx` and `sunnyside.module.css`                                                |
+| Archive tokens and shell                               | `features/archive/archive-tokens.css` and `archive.module.css`                                                   |
+| Cross-feature primitives                               | `components/ui/`                                                                                                 |
 
 The brand-kit board is authored as HTML/CSS and rendered with Playwright, then
 downscaled with Lanczos; the mark is SVG and the favicon/app icons are assembled

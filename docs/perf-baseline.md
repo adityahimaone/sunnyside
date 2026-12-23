@@ -82,3 +82,15 @@ Measured on Next.js `16.3.7` production build (`npm run build` + `next start` + 
 | Full-scroll `/` image transfer (12 pieces)     | `>8,200 KB` (raw PNG boards)                   | `728.3 KB` (960×720 WebP covers)                 | `-91.1%` (`~7.5 MB` saved)    |
 | CLS (initial load & full `12,404px` scroll)    | `0`                                            | `0.000`                                          | Preserved                     |
 | Console / runtime / HTTP `>=400` errors        | `404 HEAD /resume.pdf`                         | `0`                                              | Clean                         |
+
+## Sunnyside Line — December 2026
+
+Scene cost, counted from the renderer (`window.__city` in development):
+
+| Metric                    | Previous hero (live, desktop) | Sunnyside Line, desktop |
+| ------------------------- | ----------------------------- | ----------------------- |
+| Draw calls per frame      | ~1,590 average, 1,914 peak    | 40 to 45                |
+| Rendering behind a sheet  | n/a (hero only)               | stopped                 |
+
+Lighthouse, INP and real-phone frame rates still need to be recorded with the
+recipe above on a machine with a GPU.

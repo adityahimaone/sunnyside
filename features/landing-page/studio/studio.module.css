@@ -63,7 +63,9 @@
   inset: 0;
   z-index: 80;
   pointer-events: none;
-  opacity: 0.65;
+  /* The hero lifts it off its moving city; everywhere else it stays. */
+  opacity: var(--grain, 0.65);
+  transition: opacity 0.4s ease;
   background-image: url('/paper-grain.webp');
   background-size: 96px 96px;
   background-repeat: repeat;
