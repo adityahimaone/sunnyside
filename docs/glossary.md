@@ -9,6 +9,22 @@ Living domain glossary maintained alongside Architecture Decision Records (`docs
 - **Paper Tooth (`.grain`)**: The subtle tactile noise texture over the Studio Wall (`studio.module.css`). Must feel printed without forcing expensive per-frame SVG `<feTurbulence>` rasterization or full-viewport backdrop readbacks over WebGL and scroll animations.
 - **Top Notch Island (`SiteHeader`)**: Fixed chapter navigation bar that shifts from obsidian black on the hero to frosted glass over paper chapters, expanding into a destination card drawer (`#chapter-menu`).
 
+## Hinata City Terms
+
+Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md)); not built yet. These replace **Backdrop Wordmark** and **Paper City Stage** below, which describe the earlier hero.
+
+- **Hinata (日向)**: The fictional city in the hero. Its street plan borrows Osaka's structure; its names, logos and landmarks are invented. _Avoid_: Osaka, Tokyo, "the map".
+- **Scale Model**: The 3D finish: a photographed model-railway town, with rounded edges, soft shade and real surface response. It applies to 3D only. _Avoid_: papercraft (that is the HTML language), photo-real.
+- **Loop Line**: The elevated commuter railway that rings the city centre and stops at Hinata Station. _Avoid_: figure-8, the line.
+- **Shinkansen**: The straight high-speed line on its own viaduct through the rice fields. It never joins the Loop Line.
+- **Station Wall**: The outside wall of Hinata Station where the Departures Board is mounted. The hero's second and last view.
+- **Departures Board**: The list of page chapters, mounted on the Station Wall. Its rows are real links.
+- **Giant Name**: The HIMAONE letters, about 30 m tall, on the river island in the middle of Hinata. One row on wide screens, HIMA over ONE on phones. _Avoid_: rooftop name, letter buildings.
+- **Key Sign**: One of three large signs that say what Aditya does: Interfaces, Design systems, Motion. English leads.
+- **Street Sign**: Any smaller sign (blade, curtain, lantern, tenant board). Mostly Japanese; flavour only, never needed to use the site.
+- **Name Strip**: The slim HTML strip at the hero's bottom edge, drawn as a platform name sign. Carries name, role, city and the work link. _Avoid_: hero card.
+- **Look Test**: One finished street corner, approved before the rest of the city is built.
+
 ## Interactive Stage & Chapter Terms
 
 - **Backdrop Wordmark**: The single-stroke SVG marker script (`"himaone"`) rendered behind the hero stage (`HeroCity`). Draws in during the `writing` phase (`0–1.0s`), parts horizontally during `dropping`/`compact`, and settles behind the 3D miniature.

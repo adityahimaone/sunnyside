@@ -1,15 +1,16 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 
 import type { DesignCase } from '@/features/case-library'
+import { DESIGN_CASES } from '@/features/case-library/cases'
+
+import { CityHero } from '../hero/city-hero'
 import { About } from './about'
 import { ChapterRail } from './chapter-rail'
 import { Contact } from './contact'
 import { Sparkle } from './doodles'
-import type { HeroSurface } from './hero/cutting-mat-marks'
-import { HeroCity } from './hero-city'
 import { SiteFooter } from './site-footer'
 import { SiteHeader } from './site-header'
 import { useLandingMotion } from './use-landing-motion'
@@ -70,7 +71,6 @@ export default function Studio({
   designCases?: readonly DesignCase[]
 } = {}) {
   const { active, scrolled, footerVisible } = usePagePosition()
-  const [heroSurface, setHeroSurface] = useState<HeroSurface>('cobalt')
   const rootRef = useRef<HTMLDivElement>(null)
   useLandingMotion(rootRef)
 
@@ -87,12 +87,11 @@ export default function Studio({
         active={active}
         scrolled={scrolled}
         footerVisible={footerVisible}
-        heroSurface={heroSurface}
       />
       {footerVisible ? null : <ChapterRail active={active} />}
 
       <main>
-        <HeroCity surface={heroSurface} onSurfaceChange={setHeroSurface} />
+        <CityHero systems={designCases?.length ?? DESIGN_CASES.length} />
         <Marquee />
         <About />
         <Showcase />
