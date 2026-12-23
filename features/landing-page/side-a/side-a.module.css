@@ -397,6 +397,9 @@ ul.read {
   .names {
     grid-template-columns: minmax(0, 1fr);
   }
+  .window b {
+    font-size: min(6.6vw, 46px);
+  }
   .names h3 {
     font-size: min(9.9vw, 56px);
   }
