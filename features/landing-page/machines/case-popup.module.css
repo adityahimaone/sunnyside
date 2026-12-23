@@ -1,0 +1,275 @@
+/* One closed case is --s wide; open, it is twice that. */
+.popup {
+  --s: min(560px, calc((100vw - 48px) / 2), calc((100svh - 130px) * 1.05));
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #191a2e;
+  overflow: hidden auto;
+}
+.popup::backdrop {
+  background: rgb(16 18 46 / 78%);
+  animation: dim 0.35s both;
+}
+.case {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 34px);
+  width: var(--s);
+  aspect-ratio: 142 / 135;
+  translate: 0 -50%;
+  perspective: 2600px;
+  transition:
+    translate 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Closed, it sits right on top of the 3D one. */
+.popup[data-stage='held'] .case,
+.popup[data-stage='bare'] .case {
+  left: var(--fx, 50%);
+  top: var(--fy, 50%);
+  translate: -50% -50%;
+}
+.popup[data-stage='held'] .case {
+  scale: var(--k, 1);
+  transition: none;
+}
+.tray,
+.lid,
+.cover,
+.booklet {
+  position: absolute;
+  inset: 0;
+}
+.tray {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.15fr) auto;
+  gap: 10px;
+  padding: 20px 24px;
+  border: 3px solid #191a2e;
+  border-radius: 0 10px 10px 0;
+  background: #34385e;
+  color: #fffaf1;
+}
+.disc {
+  justify-self: center;
+  height: 100%;
+  max-width: 100%;
+  animation: spin 14s linear infinite;
+}
+.tracks p {
+  margin: 0 0 6px;
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+  color: #ffd23f;
+}
+.tracks ol {
+  margin: 0;
+  padding-left: 22px;
+  list-style: decimal;
+  font-size: clamp(12.5px, 1.05vw, 15px);
+  line-height: 1.5;
+}
+.lid {
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transition: transform 0.72s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.popup[data-stage='open'] .lid {
+  transform: rotateY(-180deg);
+}
+.cover,
+.booklet {
+  overflow: hidden;
+  border: 3px solid #191a2e;
+  backface-visibility: hidden;
+  background: #fffaf1;
+}
+.cover {
+  display: flex;
+  border-radius: 6px 10px 10px 6px;
+}
+.wrap {
+  display: flex;
+  flex: none;
+  width: 20.4%;
+  background: #dfe4fb;
+}
+.wrap > * {
+  width: 100%;
+}
+.front {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 3px solid #191a2e;
+}
+.front b {
+  display: block;
+  margin: 20px 20px 6px;
+  font:
+    800 clamp(24px, 3vw, 42px) / 1 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.04em;
+}
+.front small {
+  margin: auto 20px 20px;
+  font:
+    500 13px var(--font-geist-mono),
+    monospace;
+}
+.booklet {
+  transform: rotateY(180deg);
+  overflow-y: auto;
+  border-radius: 10px 0 0 10px;
+  font-size: clamp(13.5px, 1.1vw, 15.5px);
+  line-height: 1.5;
+}
+.booklet > :not(.art) {
+  margin: 0 22px 10px;
+}
+.booklet .art {
+  aspect-ratio: 16 / 7.2;
+}
+.booklet h2 {
+  margin-bottom: 8px;
+  font:
+    800 clamp(24px, 2.7vw, 38px) / 1 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.04em;
+}
+.booklet .kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font:
+    500 12px var(--font-geist-mono),
+    monospace;
+}
+.kicker i {
+  padding: 3px 9px;
+  border: 1.5px solid #191a2e;
+  border-radius: 99px;
+  font-style: normal;
+}
+.booklet dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #191a2e;
+}
+.booklet dt {
+  font:
+    500 11px/1.9 var(--font-geist-mono),
+    monospace;
+  color: #5f5b6e;
+}
+.booklet dd {
+  margin: 0;
+}
+.links {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-inline: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s 0.4s;
+}
+.popup[data-stage='open'] .links {
+  opacity: 1;
+  pointer-events: auto;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A phone reads it as one tall page: the booklet, then the disc. */
+@media (max-width: 760px) {
+  .popup {
+    --s: min(430px, calc(100vw - 28px));
+  }
+  .popup[data-stage='open'] .case {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 20px auto 0;
+    aspect-ratio: auto;
+    translate: none;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .popup[data-stage='open'] .lid {
+    position: relative;
+    transform: none;
+  }
+  .popup[data-stage='open'] .cover {
+    display: none;
+  }
+  .popup[data-stage='open'] .booklet {
+    position: relative;
+    transform: none;
+    border-radius: 10px 10px 0 0;
+    animation: lift 0.4s;
+  }
+  .popup[data-stage='open'] .tray {
+    position: relative;
+    inset: auto;
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    grid-template-rows: 112px auto;
+  }
+  .links {
+    position: relative;
+    bottom: auto;
+    gap: 10px;
+    padding: 14px 12px 24px;
+  }
+}
+@keyframes lift {
+  from {
+    translate: 0 30px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .popup::backdrop,
+  .popup[data-stage='open'] .booklet {
+    animation: none;
+  }
+  .case,
+  .lid {
+    transition: none;
+  }
+}

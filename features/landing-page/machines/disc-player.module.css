@@ -1,0 +1,139 @@
+.player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Not hidden: focus on a CD outside the view would scroll it. */
+  overflow: clip;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.player[data-mode='live'] .canvas {
+  opacity: 1;
+}
+.canvas > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The name of what you are looking at, partly hidden by the machine. */
+.behind {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(255 250 241 / 60%);
+  font:
+    800 min(15vw, 25svh) / 0.94 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+  animation: change 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.keys button,
+.flap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.keys span {
+  position: absolute;
+  opacity: 0;
+}
+.keys button:focus-visible {
+  outline: 3px solid #ff6a2b;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.flap {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+.flap:disabled {
+  pointer-events: none;
+}
+.flap span {
+  position: absolute;
+  top: calc(100% + 30px);
+  opacity: 0;
+  padding: 9px 20px;
+  white-space: nowrap;
+  border: 1.5px solid #191a2e;
+  border-radius: 99px;
+  background: #ffd23f;
+  color: #191a2e;
+  box-shadow: 3px 3px 0 #191a2e;
+  font:
+    700 16px var(--font-geist),
+    system-ui;
+}
+.flap:enabled span {
+  opacity: 1;
+  animation: nudge 0.9s ease-in-out infinite alternate;
+}
+.flap:focus-visible {
+  outline: 3px solid #ff6a2b;
+  outline-offset: 4px;
+}
+/* No 3D: a plain shelf of the same buttons. */
+.player[data-mode='flat'] .keys {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 900px;
+  margin: 12svh auto;
+  padding: 16px;
+}
+.player[data-mode='flat'] .keys button {
+  position: relative;
+  width: 100%;
+  min-height: 92px;
+  border: 2px solid #191a2e;
+  border-radius: 6px;
+  background: #fffaf1;
+  color: #191a2e;
+}
+.player[data-mode='flat'] .keys span {
+  position: static;
+  opacity: 1;
+  font-weight: 800;
+}
+.player[data-mode='flat'] .behind,
+.player[data-mode='flat'] .flap {
+  display: none;
+}
+@keyframes nudge {
+  to {
+    translate: 0 -7px;
+  }
+}
+@keyframes change {
+  from {
+    opacity: 0;
+    translate: 0 4%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .behind,
+  .flap:enabled span {
+    animation: none;
+  }
+}
