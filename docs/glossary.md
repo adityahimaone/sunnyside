@@ -22,15 +22,9 @@ Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md))
 - **Giant Name**: The HIMAONE letters, about 30 m tall, on the river island in the middle of Hinata. One row on wide screens, HIMA over ONE on phones. _Avoid_: rooftop name, letter buildings.
 - **Key Sign**: One of three large signs that say what Aditya does: Interfaces, Design systems, Motion. English leads.
 - **Street Sign**: Any smaller sign (blade, curtain, lantern, tenant board). Mostly Japanese; flavour only, never needed to use the site.
-- **Name Strip**: The slim HTML strip at the hero's bottom edge, drawn as a platform name sign. Carries name, role, city and the work link. _Avoid_: hero card.
+- **Name Obi**: The lying obi at the hero's bottom edge, sleeve A-00. Carries name, role, city and the work link. _Avoid_: name strip, hero card.
+- **Keys**: The cobalt panel beside the Name Obi that sets Day, Sunset or Night and pauses the city. _Avoid_: toolbar.
 - **Look Test**: One finished street corner, approved before the rest of the city is built.
-
-Agreed on 2026-12-24 for the hero's next version ([plan, section 16](../plan.md#16-the-hero-joins-the-record--街)); not built yet:
-
-- **District**: A part of Hinata painted in one colour, with cream between it and the next. _Avoid_: zone, neighbourhood.
-- **Landmark**: One of six buildings, one for each sleeve A-01 to A-06, wearing that sleeve's ground and obi. Ordinary buildings never wear an obi. A Landmark is not a link. Three of them carry the Key Signs.
-- **Machine Panel**: The hero's one set of controls, shaped like the front of HIMA DISC: name, work link, Hour Dial and Pause Coin. Replaces **Name Strip**. _Avoid_: toolbar, control bar.
-- **Hour Dial**: The gachapon handle on the Machine Panel that sets Day, Sunset or Night.
 
 ## Interactive Stage & Chapter Terms
 

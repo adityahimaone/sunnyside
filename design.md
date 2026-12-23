@@ -80,23 +80,26 @@ the departures board links to every chapter. Everything below the hero follows
 **Colour**
 
 The city uses the exact colours of `/sunnyside`, in the same proportions: mostly
-cream, one loud cobalt field, small pure accents. The two greens and the slate
-come from the first paper city (`studio/hero-city/paper-city-scene.ts`). The
+cream, one loud cobalt field, small pure accents. On buildings and vehicles these
+are the enamels of HIMA DISC and HIMA CAPSULE, in their satin finish. The
 light is near white and set so paint shows close to its real value; the blue sky
 you see does not tint the buildings.
 
-| Role               | Where                                  | Colour                                          |
-| ------------------ | -------------------------------------- | ----------------------------------------------- |
-| Paper              | Most walls and roofs, HIMAONE, station | `#fffaf1`, `#f3ecdf`, `#e9dfcf`                 |
-| Cobalt field       | Sea (the cutting mat), mountain, sky   | `#3d53d6`, `#2c3cae`, opening to `#a9c8ff`      |
-| Small, loud things | Rooftop plant, tower, bridges, signs   | `#ff6a2b`, `#ffd23f`, `#ffb6e1`                 |
-| Green              | Lawns, trees, a few buildings          | `#58c474`, `#48bd99`, `#2b9e7c`, `#b7e4c7`      |
-| Road               | Streets                                | `#b4c3f2`, a pale cobalt                        |
-| Ink                | Lettering, sign faces, thin parts      | `#191a2e`, `#34385e`. Never on a roof or a road |
+| Role               | Where                                    | Colour                                          |
+| ------------------ | ---------------------------------------- | ----------------------------------------------- |
+| Paper              | Most walls and roofs, HIMAONE, station   | `#fffaf1`, `#f3ecdf`, `#e9dfcf`                 |
+| Cobalt field       | Sea (the cutting mat), mountain, sky     | `#3d53d6`, `#2c3cae`, opening to `#a9c8ff`      |
+| Small, loud things | Rooftop plant, tower, bridges, signs     | `#ff6a2b`, `#ffd23f`, `#ffb6e1`                 |
+| Green              | Lawns and trees; mint on a few buildings | `#58c474`, `#48bd99`, `#2b9e7c`, `#b7e4c7`      |
+| Road               | Streets                                  | `#b4c3f2`, a pale cobalt                        |
+| Ink                | Lettering, sign faces, thin parts        | `#191a2e`, `#34385e`. Never on a roof or a road |
 
 The hour is the reader's to choose: Day, Sunset or Night, from the control beside
 the pause button. Until they pick one, the scroll takes the day to sunset. Night
 is cobalt (`#1d2258` to `#4c5fe0`) with a cream moon, never black.
+
+Buildings behind HIMAONE are always pale sky (`#a9c8ff`, `#c9dcff`), never cream, so
+the cream letters stand out.
 
 Keep it calm: about one roof in four has a colour, about one rooftop hut in
 eleven is tangerine, windows share two close blues and merge into one tone at a
@@ -124,7 +127,7 @@ skips it, along with the pinned ride.
 
 **Rules**
 
-- Real text stays HTML: the name strip holds the `h1`, and the board is links.
+- Real text stays HTML: the name obi holds the `h1`, and the board is links.
 - No invented stats, clients or reviews on signs. Nothing on the shrine or torii.
 - Japanese is secondary, marked `lang="ja"`, and set in the subset at
   `public/fonts/dela-gothic-one-line.woff2`.
@@ -133,26 +136,17 @@ skips it, along with the pinned ride.
 - Every static part goes through `ModelKit` and merges into one mesh. Do not add a
   `THREE.Mesh` per object. A frame is about 19 draw calls.
 
-### Next: the city from the machine factory
+### The page around the city
 
-> **Status:** direction approved 24 December 2026, **not built**. Everything above
-> describes the hero as it is today. The full plan is
-> [`plan.md`, section 16](./plan.md#16-the-hero-joins-the-record--街); when it ships,
-> this part replaces the Colour table and the "Keep it calm" paragraph above.
+The city is the cover art and the page is the sleeve, so **every obi is HTML and
+none is in the model**.
 
-The city and its controls take the shape, paint and bands of HIMA DISC and HIMA
-CAPSULE, so the hero is sleeve A-00 of the same record.
-
-| Rule               | Value                                                                                                       |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| **Shape**          | Rounded blocks with corners of 1.2 to 2.5 m, one body, one cap, few large windows                           |
-| **Paint**          | One colour per district: cobalt, sky, cream, mint, tangerine. Butter and pink only on landmarks             |
-| **Behind HIMAONE** | Always sky, never cream, so the cream letters stand out                                                     |
-| **Obi**            | Six landmarks wear the ground, band, word and pattern of A-01 to A-06, read from `obi/theme.ts`             |
-| **Stripes**        | Trains, bus and ferry each have one. HIMAONE has one butter band along its foot                             |
-| **Never**          | A band on an ordinary building, on Fuji, on the shrine or on a torii; two bands on one thing                |
-| **Panel**          | Cobalt body, butter header with sun and wave, gachapon dial for the hour, round coin for pause              |
-| **Controls**       | The dial is a picture over three real buttons with written names. The landmarks are not links; the board is |
+| Part             | Look                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Name obi         | A lying butter obi: `A-00 街`, the `h1`, role, work link, wave pattern. It is pulled off sideways at the station |
+| Keys             | Cobalt panel, cream keys with a written label, the chosen one pressed in and butter; pause is a round coin       |
+| Departures board | Cobalt frame, butter header, and per row the obi of its sleeve from `obi/theme.ts`                               |
+| Clouds           | The middle one wears `A-00 街`                                                                                   |
 
 ## Side A Obi — the landing page below the hero
 

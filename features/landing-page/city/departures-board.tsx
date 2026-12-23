@@ -8,8 +8,30 @@ import { WORK_PROJECTS } from '@/data/projects'
 import { STOPS } from '../journey/stops'
 import { goTo } from '../hero/go-to'
 import styles from '../hero/hero.module.css'
+import { Pattern } from '../obi/parts'
+import { SLEEVES } from '../obi/theme'
 
 const CELLS = 11
+
+/** The obi of the sleeve this row rides to. The row's own name says the rest. */
+function BoardTag({ id }: { id: string }) {
+  const sleeve = SLEEVES[id as keyof typeof SLEEVES]
+  return (
+    <span
+      className={styles.tag}
+      style={{ background: sleeve.obi, color: sleeve.obiInk }}
+      aria-hidden="true"
+    >
+      <span className={styles.tagCode}>{sleeve.code}</span>
+      <span className={styles.tagWord} lang="ja">
+        {sleeve.word.join('')}
+      </span>
+      <span className={styles.tagFoot}>
+        <Pattern name={sleeve.pattern} />
+      </span>
+    </span>
+  )
+}
 
 /**
  * The hero's last scene and the page's real navigation. Each row is a plain
@@ -50,9 +72,7 @@ export function DeparturesBoard({ systems }: { systems: number }) {
                 goTo(stop.id, reduced)
               }}
             >
-              <span className={styles.boardCode} aria-hidden>
-                H {stop.code}
-              </span>
+              <BoardTag id={stop.id} />
               <span className={styles.srOnly}>{stop.name}. </span>
               <span className={styles.flaps} aria-hidden>
                 {stop.name

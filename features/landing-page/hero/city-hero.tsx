@@ -8,9 +8,11 @@ import { WORK_PROJECTS } from '@/data/projects'
 
 import { DeparturesBoard } from '../city/departures-board'
 import type { City } from '../city/model/city-view'
+import { Pattern } from '../obi/parts'
 import { Clouds, type CloudState } from './clouds'
 import { goTo } from './go-to'
 import styles from './hero.module.css'
+import { SLEEVE_ZERO } from './sleeve-zero'
 
 const SESSION_KEY = 'sunnyside-city-opened'
 /** Seconds the clouds take to lift: the film once a session, then a short cut. */
@@ -253,52 +255,70 @@ export function CityHero({ systems }: { systems: number }) {
           <div ref={host} className={styles.view} aria-hidden="true" />
           {clouds === 'gone' ? null : <Clouds state={clouds} lift={lift} />}
 
-          <div className={styles.strip}>
-            <div>
-              <h1 id="hero-title" className={styles.name}>
-                Aditya Himawan
-              </h1>
-              <p className={styles.role}>Design engineer, Jakarta</p>
+          <div className={styles.sill}>
+            <div className={styles.obi}>
+              <span className={styles.obiCode} aria-hidden="true">
+                <span>{SLEEVE_ZERO.code}</span>
+                <span lang="ja">{SLEEVE_ZERO.word}</span>
+              </span>
+              <div className={styles.title}>
+                <h1 id="hero-title" className={styles.name}>
+                  Aditya Himawan
+                </h1>
+                <p className={styles.role}>Design engineer, Jakarta</p>
+              </div>
+              <a
+                href="#work"
+                className={styles.work}
+                onClick={(event) => {
+                  event.preventDefault()
+                  goTo('work', reduced)
+                }}
+              >
+                See the work <ArrowUpRight aria-hidden />
+              </a>
+              <span className={styles.obiFoot}>
+                <Pattern name="wave" />
+              </span>
             </div>
-            <a
-              href="#work"
-              className={styles.work}
-              onClick={(event) => {
-                event.preventDefault()
-                goTo('work', reduced)
-              }}
-            >
-              See the work <ArrowUpRight aria-hidden />
-            </a>
-          </div>
 
-          {mode === 'live' ? (
-            <div className={styles.hours} role="group" aria-label="Time of day">
-              {HOURS.map(({ name, Icon }, i) => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={(hour ?? 0) === i}
-                  onClick={() => pickHour(i)}
+            {/* In place from the first frame, switched on with the city. */}
+            {mode === 'poster' ? null : (
+              <div className={styles.keys}>
+                <div
+                  className={styles.hours}
+                  role="group"
+                  aria-label="Time of day"
                 >
-                  <Icon aria-hidden />
-                  <span>{name}</span>
+                  {HOURS.map(({ name, Icon }, i) => (
+                    <button
+                      key={name}
+                      type="button"
+                      disabled={mode !== 'live'}
+                      aria-pressed={(hour ?? 0) === i}
+                      onClick={() => pickHour(i)}
+                    >
+                      <i>
+                        <Icon aria-hidden />
+                      </i>
+                      <span>{name}</span>
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className={styles.pause}
+                  disabled={mode !== 'live'}
+                  aria-pressed={paused}
+                  aria-label="Pause city"
+                  onClick={togglePause}
+                >
+                  <i>{paused ? <Play aria-hidden /> : <Pause aria-hidden />}</i>
+                  <span aria-hidden="true">{paused ? 'Play' : 'Pause'}</span>
                 </button>
-              ))}
-            </div>
-          ) : null}
-
-          {mode === 'live' ? (
-            <button
-              type="button"
-              className={styles.pause}
-              aria-pressed={paused}
-              aria-label="Pause city"
-              onClick={togglePause}
-            >
-              {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
-            </button>
-          ) : null}
+              </div>
+            )}
+          </div>
         </div>
         <div className={styles.wall}>
           <DeparturesBoard systems={systems} />

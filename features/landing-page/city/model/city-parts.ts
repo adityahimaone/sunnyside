@@ -35,12 +35,24 @@ const HUT = concrete(TOWN.paper)
 const VENT = paint(TOWN.road, 0.6)
 
 const PAPERS = [TOWN.paper, TOWN.paperLo, TOWN.paperHi, TOWN.paperLo] as const
-const DEEP = [TOWN.cobalt, TOWN.teal, TOWN.sky, TOWN.mint] as const
-const LOUD = [TOWN.mustard, TOWN.brick, TOWN.teal] as const
+/* The enamels of HIMA DISC and HIMA CAPSULE, and no others. */
+const DEEP = [TOWN.cobalt, TOWN.cobalt, TOWN.sky, TOWN.mint] as const
+const LOUD = [TOWN.butter, TOWN.tangerine, TOWN.pink] as const
+const SKIES = [TOWN.sky, TOWN.skyHi, TOWN.skyHi] as const
+
+/** Behind the Giant Name, where cream walls would swallow cream letters. */
+const behindName = (x: number, z: number) =>
+  z < -50 && z > -182 && x > -72 && x < 126
 
 /** Seven in ten are paper, two are deep, one is loud. */
-const wallColor = (kind: number, pick: number) => {
-  const set = kind > 0.93 ? LOUD : kind > 0.74 ? DEEP : PAPERS
+const wallColor = (x: number, z: number, kind: number, pick: number) => {
+  const set = behindName(x, z)
+    ? SKIES
+    : kind > 0.92
+      ? LOUD
+      : kind > 0.72
+        ? DEEP
+        : PAPERS
   return set[Math.floor(pick * set.length)]
 }
 
@@ -70,7 +82,9 @@ export function building(
   const floor = FACADES[style].floor
   const base = o.shop ? SHOP : 0.4
   const tall = base + Math.max(1, Math.round((h - base) / floor)) * floor
-  const wall = o.wall ?? wallColor(r(2), r(3))
+  const wall =
+    o.wall ??
+    wallColor(x, z, h > 34 ? Math.min(0.9, r(2) * 0.6 + 0.45) : r(2), r(3))
   k.block(w, tall, d, wall, style, x, 0, z, {
     seed: r(4),
     shop: o.shop,
@@ -450,7 +464,7 @@ export function giantRow(
       `giant-face-${ch}-${h}`,
       outline,
       h * 0.03,
-      panel(TOWN.paper, 0.62),
+      panel(TOWN.paperHi, 0.62),
       at,
       y,
       z + deep / 2 + h * 0.008,
