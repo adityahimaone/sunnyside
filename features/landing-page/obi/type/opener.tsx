@@ -74,6 +74,8 @@ export function Opener({
       const x = mix(from[i].x, to[i].x, k)
       const y = mix(from[i].y, to[i].y, k ** (i ? 1.5 : 0.8))
       mark.style.transform = `translate(${x - 500}px, ${y - 500}px) scale(${size / 1000})`
+      // Landed, it is drawn again at its small size, or its edges stay rough.
+      mark.style.willChange = k > 0 && k < 1 ? 'transform' : 'auto'
       mark.style.color = blend(theme.loud, theme.obiInk, between(k, 0.72, 0.96))
     })
     el.dataset.ready = 'true'
