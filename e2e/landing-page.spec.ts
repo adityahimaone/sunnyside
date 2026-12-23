@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 
 /**
  * The hero, then one record: six sleeves that stack, under one sun. See
- * `plan.md`. The machines and the bento are plain blocks until their steps.
+ * `plan.md`. What each object does is in `work.spec.ts` and `side-a.spec.ts`.
  */
 
 /** Scroll to a share of a section's own scroll. Twice: lazy parts move it. */
@@ -28,7 +28,10 @@ async function visit(page: Page, id: string, share = 0) {
 
 async function open(page: Page) {
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await page.waitForLoadState('networkidle').catch(() => {})
+  // The openers are drawn once the page has taken over.
+  await page.waitForSelector('#outro [data-ready="true"]', {
+    state: 'attached',
+  })
 }
 
 test('the scenes are in story order', async ({ page }) => {

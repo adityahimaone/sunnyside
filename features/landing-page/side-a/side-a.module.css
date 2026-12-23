@@ -12,11 +12,6 @@
   font-size: 15.5px;
   line-height: 1.6;
 }
-ul.read {
-  margin: 12px 0;
-  padding-left: 18px;
-  list-style: disc;
-}
 .facts {
   display: grid;
   gap: 8px;
@@ -51,23 +46,87 @@ ul.read {
 }
 
 .full {
-  padding-inline: 0;
+  padding: 60px 0 0;
 }
 .window {
   position: relative;
-  width: 100%;
-  height: min(62svh, 560px);
+  display: grid;
+  place-items: center;
+  width: calc(100% - 28px);
+  height: min(76svh, 720px);
+  margin: 0 auto;
+}
+.pane {
+  position: relative;
   overflow: hidden;
-  border-block: 3px solid #191a2e;
-  background: linear-gradient(#4c5fe0 0 34%, #f39ac0 34% 72%, #3d53d6 72%);
+  width: 100%;
+  height: 100%;
+  border: 3px solid #191a2e;
+  border-radius: 46px;
+  outline: 9px solid #fff;
+  box-shadow: 14px 18px 0 9px rgb(25 26 46 / 16%);
+}
+/* As big as the open window from the start: the pane only uncovers it. */
+.outside {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100vw - var(--band) - 28px);
+  height: min(76svh, 720px);
+  translate: -50% -50%;
+  background: linear-gradient(
+    #4c5fe0 0 24%,
+    #8d7be0 24% 41%,
+    #ffb6e1 41% 58%,
+    #ffb07a 58%
+  );
+}
+.far,
+.near {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  height: 100%;
+}
+.near {
+  bottom: 0;
+  height: 92%;
+}
+.far svg,
+.near svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+/* The platform, with its yellow line to stand behind. */
+.edge {
+  position: absolute;
+  inset: auto 0 0;
+  height: 15%;
+  border-top: 3px solid #191a2e;
+  background: linear-gradient(#ffd23f 0 34%, #191a2e 34% 38%, #cfc6b5 38%);
+}
+.shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 12%,
+    rgb(255 255 255 / 15%) 12% 21%,
+    transparent 21% 24%,
+    rgb(255 255 255 / 10%) 24% 27%,
+    transparent 27%
+  );
+  pointer-events: none;
 }
 .window ol {
   position: absolute;
-  top: 50%;
-  margin: -112px 0 0;
+  bottom: 9%;
+  left: 0;
+  margin: 0;
   padding: 0;
   display: flex;
-  gap: min(46vw, 620px);
+  gap: min(52vw, 760px);
   width: max-content;
   list-style: none;
 }
@@ -82,7 +141,19 @@ ul.read {
   text-align: center;
   font-size: 15px;
   line-height: 1.55;
-  overflow: hidden;
+  position: relative;
+  margin-bottom: 54px;
+}
+.window li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: 12%;
+  right: 12%;
+  height: 54px;
+  border: solid #191a2e;
+  border-width: 0 9px;
 }
 .window b {
   font:
@@ -95,6 +166,7 @@ ul.read {
   justify-content: space-between;
   margin-top: 16px;
   padding: 10px 16px;
+  border-radius: 0 0 4px 4px;
   background: #3d53d6;
   color: #fffaf1;
   font:
@@ -103,60 +175,6 @@ ul.read {
 }
 .window em {
   font-style: normal;
-}
-
-.names {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(20px, 4vw, 60px);
-  align-items: center;
-}
-.names ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.names li {
-  color: transparent;
-}
-.names h3 {
-  margin: 0;
-  font:
-    800 clamp(30px, 4.7vw, 84px) / 1.13 var(--font-syne),
-    system-ui;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  -webkit-text-stroke: 1.5px rgb(255 250 241 / 70%);
-}
-.names li[data-now='true'] h3 {
-  color: #ff6a2b;
-  -webkit-text-stroke: 0;
-}
-.names p {
-  height: 0;
-  margin: 0;
-  overflow: hidden;
-  color: #fffaf1;
-  font:
-    500 13px var(--font-geist-mono),
-    monospace;
-}
-.names li[data-now='true'] p {
-  height: 26px;
-}
-.light {
-  position: relative;
-  aspect-ratio: 1;
-  width: 100%;
-  max-height: 66svh;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #fffaf1;
-  color: #191a2e;
-}
-.light > * {
-  width: 100%;
-  height: 100%;
 }
 
 /* The sentence stands beside the machines, and lets clicks through to them. */
@@ -169,116 +187,16 @@ ul.read {
   font-size: clamp(24px, 3.55vw, 56px);
 }
 
-.letter {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  margin-left: var(--band);
-  padding: 60svh clamp(18px, 5vw, 84px) 12svh;
-}
-.card {
-  position: relative;
-  max-width: 640px;
-  margin-left: auto;
-}
-.stamp {
-  float: right;
-  width: 92px;
-  height: 92px;
-  margin: -4px -4px 8px 16px;
-}
-.lead {
-  margin: 0 0 12px;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 18px 0 8px;
-}
-.actions [data-loud] {
-  background: #3d53d6;
-  color: #fffaf1;
-}
-.actions svg {
-  width: 17px;
-  margin-left: 6px;
-}
-
-.back {
-  justify-content: space-between;
-  padding-top: 40px;
-  padding-bottom: 26px;
-}
-.back h2 {
-  margin: 0;
-  font:
-    800 clamp(40px, 6.4vw, 96px) / 1 var(--font-syne),
-    system-ui;
-  letter-spacing: -0.045em;
-}
-.tracks {
-  max-width: 620px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tracks a {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-height: 44px;
-  padding-top: 10px;
-  font-size: clamp(17px, 1.9vw, 25px);
-  font-weight: 700;
-}
-.tracks i {
-  flex: 1;
-  border-bottom: 2px dotted currentColor;
-  opacity: 0.6;
-}
-.tracks time {
-  font:
-    500 14px var(--font-geist-mono),
-    monospace;
-}
-.tracks a:hover span,
-.tracks a:focus-visible span {
-  color: #ffd23f;
-}
-.mark {
-  width: 100%;
-  height: clamp(90px, 27svh, 300px);
-  color: #fffaf1;
-}
-.credits {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 14px;
-}
-.credits p {
-  margin: 0;
-}
-
 @media (max-width: 760px) {
-  .names {
-    grid-template-columns: minmax(0, 1fr);
+  .window,
+  .outside {
+    height: 62svh;
+  }
+  .pane {
+    outline-width: 6px;
   }
   .window b {
     font-size: min(6.6vw, 46px);
-  }
-  .names h3 {
-    font-size: min(9.9vw, 56px);
-  }
-  .light {
-    max-height: 36svh;
-    width: min(100%, 36svh);
   }
   .beside {
     justify-content: flex-start;
@@ -290,32 +208,32 @@ ul.read {
   .facts {
     display: none;
   }
-  .stamp {
-    width: 70px;
-    height: 70px;
-  }
-  .back {
-    padding-top: 136px;
-  }
-  .mark {
-    height: 20svh;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
+  .window,
+  .pane {
+    height: auto;
+  }
+  .pane {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .outside {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    padding: 40px 12px;
+    translate: none;
+  }
   .window ol {
-    position: static;
+    position: relative;
+    bottom: auto;
     flex-wrap: wrap;
     justify-content: center;
     gap: 16px;
     width: 100%;
-    margin: 0;
     translate: none !important;
-  }
-  .window {
-    height: auto;
-    padding: 40px 12px;
-  }
-  .names li {
-    color: #fffaf1;
   }
 }

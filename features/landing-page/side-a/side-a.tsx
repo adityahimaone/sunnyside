@@ -1,9 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
 
 import { WORK_PROJECTS } from '@/data/projects'
 import type { DesignCase } from '@/features/case-library/cases'
@@ -11,30 +8,23 @@ import type { DesignCase } from '@/features/case-library/cases'
 import { Bento } from '../bento/bento'
 import { Arcade, Konbini } from '../machines/arcade'
 import { WORK_RUN } from '../machines/model/views'
-import { listNames, mailtoWithHaul, sentence, useHaul } from '../night/haul'
 import { Glide } from '../obi/glide'
 import { Obi, Sheet } from '../obi/parts'
-import { Beat, Passage, Sleeve } from '../obi/sleeve'
+import { Beat, Sleeve } from '../obi/sleeve'
 import { SunPath } from '../obi/sun-path'
 import { SLEEVES } from '../obi/theme'
 import { ActOut } from '../obi/type/act'
 import { Opener } from '../obi/type/opener'
 import { Sentence } from '../obi/type/sentence'
 import { SheetOver } from '../obi/type/sheet-over'
-import { useSoundWord } from '../obi/type/sound-word'
 import { Stretch } from '../obi/type/stretch'
-import { NextDay } from '../post/next-day'
 import { Atom, Sun as SunMark } from '../studio/doodles'
 import { ScriptWord } from '../studio/script-word'
-import {
-  ABOUT_FACTS,
-  CHAPTERS,
-  CONTACT,
-  PRINCIPLES,
-  SOCIALS,
-  WORK_NOTES,
-} from '../studio/studio-data'
+import { ABOUT_FACTS, PRINCIPLES } from '../studio/studio-data'
+import { BackCover } from './back-cover'
+import { Contact } from './contact'
 import { Names } from './names'
+import { Out } from './out'
 import { Platforms } from './platforms'
 import base from '../obi/base.module.css'
 import styles from './side-a.module.css'
@@ -48,8 +38,6 @@ const TITLES = {
   workTall: ['Work', 'that', 'shipped.'],
   skills: ['What I', 'reach for.'],
   skillsTall: ['What I', 'reach', 'for.'],
-  contact: ['Bring me the', 'hard part.'],
-  contactTall: ['Bring', 'me the', 'hard', 'part.'],
 }
 
 const NUMBERS = [
@@ -94,17 +82,6 @@ export const inWords = (n: number) =>
       ? `${TENS[Math.floor(n / 10)]}${n % 10 ? `-${NUMBERS[n % 10].toLowerCase()}` : ''}`
       : String(n)
 
-const Out = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a
-    href={href}
-    {...(href.startsWith('http')
-      ? { target: '_blank', rel: 'noopener noreferrer' }
-      : {})}
-  >
-    {children}
-  </a>
-)
-
 function About() {
   const theme = SLEEVES.about
   const [home, practice, off] = [ABOUT_FACTS[2], ABOUT_FACTS[1], ABOUT_FACTS[3]]
@@ -116,7 +93,8 @@ function About() {
           { at: 0, x: 0.86, y: 0.16, size: 86, form: 'face' },
           { at: 1.1, x: 0.9, y: 0.84, size: 74, form: 'face' },
           { at: 2.25, x: 0.9, y: 0.84, size: 74, form: 'face' },
-          { at: 2.8, x: 0.8, y: 0.3, size: 92, form: 'face' },
+          { at: 2.75, x: 0.8, y: 0.3, size: 104, form: 'face' },
+          { at: 3.1, x: 0.8, y: 0.3, size: 104, form: 'face' },
           { at: 3.3, x: 0.9, y: 0.86, size: 74, form: 'face' },
           {
             at: 4.3,
@@ -358,133 +336,6 @@ function Skills() {
       </Beat>
       <Beat from={0.6} to={3.1} stay>
         <Bento />
-      </Beat>
-    </Sleeve>
-  )
-}
-
-function Contact() {
-  const theme = SLEEVES.contact
-  const haul = useHaul()
-  const [copied, setCopied] = useState(false)
-  const [word, say] = useSoundWord()
-  useEffect(() => {
-    if (!copied) return
-    const timer = window.setTimeout(() => setCopied(false), 2400)
-    return () => window.clearTimeout(timer)
-  }, [copied])
-  const href = mailtoWithHaul(CONTACT.href, haul)
-  const seen = listNames(haul.items.slice(-4).map((item) => item.title))
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT.email)
-      setCopied(true)
-      say('stamp')
-    } catch {
-      window.location.href = href
-    }
-  }
-  return (
-    <Sleeve id="contact" theme={theme} flow>
-      <Opener theme={theme} early />
-      <div className={styles.letter}>
-        <Passage>
-          <Stretch
-            id="contact-title"
-            lines={TITLES.contact}
-            tall={TITLES.contactTall}
-            most={200}
-          />
-        </Passage>
-        <div className={styles.card}>
-          <Sheet tilt={-1.6}>
-            <span
-              className={styles.stamp}
-              data-sun="stamp"
-              data-mood={copied ? 'wince' : ''}
-              aria-hidden="true"
-            />
-            <p className={styles.lead}>
-              {seen
-                ? `I was looking at ${sentence(seen)}`
-                : 'Open to product work, design systems, and frontend rescues.'}
-            </p>
-            <p className={styles.read}>
-              Send over a short summary of what you&apos;re building,
-              what&apos;s getting in the way, and your timeline. I read every
-              email and usually reply within a day or two.
-            </p>
-            <ul className={styles.read}>
-              {WORK_NOTES.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-            </ul>
-            <p className={styles.actions}>
-              <a className={base.button} data-loud href={href}>
-                Email me <ArrowUpRight aria-hidden="true" />
-              </a>
-              <button type="button" className={base.button} onClick={copy}>
-                {copied ? 'Copied, talk soon' : 'Copy email'}
-              </button>
-              <span className="sr-only" role="status" aria-live="polite">
-                {copied ? 'Email address copied to the clipboard' : ''}
-              </span>
-            </p>
-            <p className={styles.links}>
-              {SOCIALS.map((social) => (
-                <Out key={social.label} href={social.href}>
-                  {social.label}
-                </Out>
-              ))}
-              <Link href="/resume">Résumé (PDF)</Link>
-            </p>
-          </Sheet>
-          {word}
-        </div>
-      </div>
-    </Sleeve>
-  )
-}
-
-function BackCover() {
-  const theme = SLEEVES.back
-  return (
-    <Sleeve id="outro" theme={theme} run={0.95} last>
-      <Opener theme={theme} />
-      <SunPath
-        stops={[
-          { at: 0, x: 0.8, y: 1.15, size: 120, form: 'rise' },
-          {
-            at: 0.9,
-            x: 0.78,
-            y: 0.3,
-            tall: [0.78, 0.6],
-            size: 210,
-            form: 'rise',
-          },
-        ]}
-      />
-      <Beat from={0} to={0.3} stay className={styles.back}>
-        <h2 id="outro-title">Side A</h2>
-        <ol className={styles.tracks}>
-          {CHAPTERS.filter((c) => c.id !== 'home').map((chapter) => (
-            <li key={chapter.id}>
-              <a href={`#${chapter.id}`}>
-                <span>{chapter.label}</span>
-                <i aria-hidden="true" />
-                <time>{chapter.time}</time>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <ScriptWord text="himaone" className={styles.mark} label="himaone" />
-        <footer className={styles.credits}>
-          <p>
-            {CONTACT.location} · {CONTACT.timezone} ·{' '}
-            <a href={CONTACT.href}>{CONTACT.email}</a>
-          </p>
-          <NextDay className={base.button} label="Play side A again" />
-        </footer>
       </Beat>
     </Sleeve>
   )

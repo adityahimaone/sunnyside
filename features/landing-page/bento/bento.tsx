@@ -96,7 +96,7 @@ export function Bento() {
     if (!el || event.pointerType !== 'mouse') return
     const frame = event.currentTarget.getBoundingClientRect()
     el.style.translate = `${event.clientX - frame.left}px ${event.clientY - frame.top}px`
-    el.dataset.on = 'true'
+    el.dataset.near = 'true'
     el.dataset.hold = String(!!(event.target as Element).closest('button'))
   }
   const course = COURSES[Math.max(0, now)]
@@ -107,7 +107,7 @@ export function Bento() {
       data-now={now}
       onPointerMove={follow}
       onPointerLeave={() => {
-        if (sticks.current) sticks.current.dataset.on = 'false'
+        if (sticks.current) sticks.current.dataset.near = 'false'
         setPointed(null)
       }}
     >
@@ -199,8 +199,7 @@ export function Bento() {
       <span
         ref={sticks}
         className={styles.sticks}
-        data-on="false"
-        data-rest={now === LAST}
+        data-near="false"
         aria-hidden="true"
       >
         <svg viewBox="0 0 520 60">

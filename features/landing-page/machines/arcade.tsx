@@ -144,7 +144,7 @@ export function Arcade({ cases }: { cases: readonly DesignCase[] }) {
       const { mountArcade } = await import('./model/arcade')
       if (gone) return
       setMode('loading')
-      machines.current = mountArcade(
+      const made = await mountArcade(
         el,
         {
           discs: projects.map(({ slug, title, genre, year }) => ({
@@ -165,8 +165,10 @@ export function Arcade({ cases }: { cases: readonly DesignCase[] }) {
           dropped: (unit, tone) => heard.current?.dropped(unit, tone),
         },
       )
-      if (!machines.current) setMode('flat')
-      else machines.current.at(screens.current)
+      if (gone) return made?.dispose()
+      if (!made) return setMode('flat')
+      machines.current = made
+      made.at(screens.current)
     }
     const near = new IntersectionObserver(
       ([entry]) => {
@@ -198,7 +200,8 @@ export function Arcade({ cases }: { cases: readonly DesignCase[] }) {
     if (next !== zone) setZone(next)
     if (host.current) {
       const k = clamp((frame.screens - DAWN[0]) / (DAWN[1] - DAWN[0]))
-      host.current.style.opacity = String(k)
+      // Never quite gone: a layer the browser drops costs a jolt to bring back.
+      host.current.style.opacity = String(Math.max(0.03, k))
       host.current.style.translate = `0 ${((1 - k) ** 2 * 14).toFixed(2)}vh`
     }
     machines.current?.at(frame.screens)

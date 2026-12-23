@@ -1,6 +1,6 @@
 /* ── Sun Club ───────────────────────────────────────────────────────────── */
 
-.sunRoot {
+.sunRoot.sunRoot {
   background: var(--sun-bg, var(--cobalt));
   color: var(--sun-fg, var(--paper));
   transition:
@@ -18,7 +18,7 @@
   cursor: grabbing;
 }
 
-.sunRays {
+.sunRays.sunRays {
   background: repeating-conic-gradient(
     from 8deg,
     var(--sun-rays, var(--butter)) 0 7deg,
@@ -35,7 +35,7 @@
   transition: transform 0.08s linear;
 }
 
-.sunDisc {
+.sunDisc.sunDisc {
   background: var(--sun-disc, var(--tangerine));
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -87,7 +87,7 @@
 
 /* ── Peel Here ──────────────────────────────────────────────────────────── */
 
-.peelRoot {
+.peelRoot.peelRoot {
   --peel-accent: rgb(25 26 46 / 0.35);
 }
 
@@ -197,7 +197,7 @@
 
 /* ── Type Tray ──────────────────────────────────────────────────────────── */
 
-.typeRoot {
+.typeRoot.typeRoot {
   background: var(--type-bg, var(--butter));
   color: var(--type-fg, var(--ink));
   transition:
@@ -286,7 +286,7 @@
 
 /* ── Spring Study ───────────────────────────────────────────────────────── */
 
-.springRoot {
+.springRoot.springRoot {
   background: var(--spring-bg, var(--mint));
   color: var(--spring-fg, var(--ink));
   transition:

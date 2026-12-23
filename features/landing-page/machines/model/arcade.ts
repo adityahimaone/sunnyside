@@ -24,8 +24,14 @@ export type Arcade = {
   dispose: () => void
 }
 
-/** Both machines on one stage, and the walk past them. */
-export function mountArcade(
+/** Lets the page draw a frame, so scrolling goes on while this is built. */
+const breathe = () => new Promise((done) => setTimeout(done, 40))
+
+/**
+ * Both machines on one stage, and the walk past them. Built in pieces with a
+ * pause after each, because the reader is scrolling towards it meanwhile.
+ */
+export async function mountArcade(
   host: HTMLElement,
   goods: {
     discs: readonly Disc[]
@@ -40,7 +46,7 @@ export function mountArcade(
     quarter: (unit: number, n: number) => void
     dropped: (unit: number, tone: string) => void
   },
-): Arcade | null {
+): Promise<Arcade | null> {
   const tall = () => host.clientWidth < host.clientHeight * 0.8
   let screens = 0
   let asked = -1
@@ -51,15 +57,25 @@ export function mountArcade(
     moved: () => on.moved({ ...disc.places(), ...capsule.places() }),
   })
   if (!stage) return null
+  await breathe()
   const disc = buildDiscMachine(stage, DISC_AT, goods.discs)
+  await breathe()
   const capsule = buildCapsuleMachine(stage, CAPSULE_AT, goods, on)
-  void faces().then((f) => {
+  const print = async () => {
+    const f = await faces()
     if (stage.gone) return
     disc.print(f)
+    await breathe()
+    if (stage.gone) return
     capsule.print(f)
+    await breathe()
+    if (stage.gone) return
+    await stage.compile()
+    if (stage.gone) return
     stage.view(view())
     stage.start()
-  })
+  }
+  void print()
   return {
     disc,
     capsule,

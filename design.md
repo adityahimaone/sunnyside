@@ -135,7 +135,7 @@ skips it, along with the pinned ride.
 
 ## Side A Obi — the landing page below the hero
 
-> **Status:** approved direction, 24 December 2026. Not built yet; the build is in [`plan.md`](./plan.md). Until a section is rebuilt, its live code is the older Night Off version ([notes](./docs/night-off-plan.md)).
+> **Status:** approved direction, 24 December 2026, and built on the landing page. The order and what is left are in [`plan.md`](./plan.md).
 
 ![The Side A Obi theme board](./design/obi/theme-board.webp)
 

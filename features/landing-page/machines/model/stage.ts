@@ -220,6 +220,8 @@ export function createStage(
       started = true
       size.observe(host)
     },
+    /** Shaders, made by the driver in the background where it can. */
+    compile: () => renderer.compileAsync(scene, camera),
     prepare: (texture: THREE.Texture) => renderer.initTexture(texture),
     view(next: View) {
       target = next

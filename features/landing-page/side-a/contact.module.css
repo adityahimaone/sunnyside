@@ -1,0 +1,177 @@
+.letter {
+  position: relative;
+  margin-left: var(--band);
+  padding: 54svh clamp(18px, 5vw, 84px) 11svh;
+}
+/* The words wait where they land, and the card slides over them. */
+.words {
+  position: sticky;
+  top: 13svh;
+}
+
+/* A Japanese postcard: upright, 100 × 148 mm, red boxes for the postcode. */
+.card {
+  position: relative;
+  width: min(480px, 100%);
+  min-height: calc(min(480px, 100vw) * 1.48);
+  margin: 34svh clamp(0px, 9vw, 150px) 0 auto;
+  padding: 22px 26px 24px;
+  border: 2px solid #191a2e;
+  border-radius: 4px;
+  background: #fffaf1;
+  box-shadow: 16px 20px 0 rgb(25 26 46 / 18%);
+  rotate: 2.2deg;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 126px 24px 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(232 64 78 / 26%) 0 1px,
+    transparent 1px 12.5%
+  );
+  border-right: 1px solid rgb(232 64 78 / 26%);
+}
+.top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.stamp {
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+.sun {
+  position: absolute;
+  inset: 0;
+}
+.postmark {
+  position: absolute;
+  z-index: 46;
+  left: 26px;
+  top: 16px;
+  width: 190px;
+  fill: none;
+  stroke: #191a2e;
+  stroke-width: 4;
+  rotate: -9deg;
+  animation: thump 0.24s cubic-bezier(0.3, 1.5, 0.4, 1);
+}
+.code {
+  display: flex;
+  gap: 5px;
+  padding-top: 2px;
+}
+.code i {
+  width: 27px;
+  height: 38px;
+  border: 2px solid #e8404e;
+}
+.code i:nth-child(4) {
+  margin-left: 9px;
+}
+.code i:nth-child(n + 4) {
+  border-width: 1.5px;
+}
+.body {
+  position: relative;
+  padding: 26px 8px 0;
+}
+.body p,
+.body ul {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.body ul {
+  padding-left: 18px;
+  list-style: disc;
+}
+.body .lead {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+.body .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 22px 0 14px;
+}
+.actions [data-loud] {
+  background: #3d53d6;
+  color: #fffaf1;
+}
+.actions svg {
+  width: 17px;
+  margin-left: 6px;
+}
+.body .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.links a:focus-visible {
+  outline: 3px solid #ff6a2b;
+  outline-offset: 2px;
+}
+@keyframes thump {
+  from {
+    scale: 2;
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .letter {
+    padding-right: 132px;
+  }
+  .card {
+    margin-right: clamp(0px, 6vw, 100px);
+  }
+}
+@media (max-width: 760px) {
+  .letter {
+    padding-top: 40svh;
+  }
+  .words {
+    top: 18svh;
+  }
+  .card {
+    margin-top: 40svh;
+    padding: 18px 16px;
+  }
+  .code i {
+    width: 22px;
+    height: 31px;
+  }
+  .body .lead {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    padding-top: 160px;
+  }
+  .words {
+    position: static;
+  }
+  .card {
+    margin-top: 40px;
+  }
+  .postmark {
+    animation: none;
+  }
+}

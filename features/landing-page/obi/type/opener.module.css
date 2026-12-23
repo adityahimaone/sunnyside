@@ -6,6 +6,15 @@
   pointer-events: none;
   visibility: hidden;
 }
+/* In a sleeve that scrolls, the band stays beside what goes past. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-flow='true'] .opener {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin-bottom: -100svh;
+  }
+}
 .opener[data-ready='true'] {
   visibility: visible;
 }

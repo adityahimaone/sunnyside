@@ -27,11 +27,12 @@
   width: 100%;
   height: 100%;
 }
-/* The shop's lights come on the way a tube does: once, off, and then for good. */
-.arcade[data-zone='dark'] .canvas {
-  filter: brightness(0.16) saturate(0.7);
+/* The shop's lights come on the way a tube does: once, off, and then for good.
+   Only opacity: a filter over the 3D stops the page for a quarter second. */
+.arcade[data-zone='dark'] .canvas > canvas {
+  opacity: 0.22;
 }
-.arcade:not([data-zone='dark']) .canvas {
+.arcade:not([data-zone='dark']) .canvas > canvas {
   animation: tube 0.5s steps(1);
 }
 
@@ -324,19 +325,19 @@
 }
 @keyframes tube {
   0% {
-    filter: brightness(1.15);
+    opacity: 1;
   }
   18% {
-    filter: brightness(0.2);
+    opacity: 0.25;
   }
   44% {
-    filter: brightness(1.1);
+    opacity: 1;
   }
   58% {
-    filter: brightness(0.45);
+    opacity: 0.5;
   }
   72% {
-    filter: none;
+    opacity: 1;
   }
 }
 
