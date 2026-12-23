@@ -9,7 +9,7 @@ import { codeOf, inkOn } from '../mart/catalogue'
 import { Obi } from '../obi/parts'
 import base from '../obi/base.module.css'
 import { labelOf, stillOf } from './genres'
-import type { Rect } from './model/disc-machine'
+import type { Rect } from './model/stage'
 import styles from './case-popup.module.css'
 
 /**

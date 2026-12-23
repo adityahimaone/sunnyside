@@ -10,7 +10,7 @@ import styles from './sun.module.css'
  * that moves between the docks each scene leaves for it.
  *
  * A scene marks itself `data-sun-stage`; inside it, the element with
- * `data-sun="face|coin|lantern|ball|stamp|rise|hidden"` says where the sun is,
+ * `data-sun="face|coin|lantern|ball|stamp|rise|egg|hidden"` says where the sun is,
  * how big, and what it is being. A join that is mid-way outranks a section.
  */
 export function Sun() {
@@ -22,6 +22,7 @@ export function Sun() {
     const still = prefersStill()
     let frame = 0
     let owner: HTMLElement | null = null
+    let held: HTMLElement | null = null
     let from = { x: 0, y: 0, s: 0 }
     let at = { x: 0, y: 0, s: 0 }
     let flight = 1
@@ -58,7 +59,18 @@ export function Sun() {
         flight = owner && next && !still ? 0 : 1
         owner = next
       }
-      const dock = owner?.querySelector<HTMLElement>('[data-sun]')
+      // A scene can hand the sun from its usual place to another one.
+      const dock =
+        owner?.querySelector<HTMLElement>('[data-sun-lead]') ??
+        owner?.querySelector<HTMLElement>('[data-sun]') ??
+        null
+      if (dock !== held) {
+        if (held && dock && owner?.contains(held) && !still) {
+          from = at
+          flight = 0
+        }
+        held = dock
+      }
       const form = dock?.dataset.sun ?? 'hidden'
       let moved = false
       if (dock && form !== 'hidden') {
@@ -144,6 +156,10 @@ export function Sun() {
           <path d="M-50 -50 H50 V50 H-50 Z" />
           <path className={styles.teeth} d="M-50 -50 H50 V50 H-50 Z" />
         </g>
+        <path
+          className={styles.egg}
+          d="M-8 -55C12 -62 24 -48 38 -44C56 -38 60 -18 54 -2C50 12 58 24 44 38C32 52 14 46 0 52C-18 60 -36 50 -44 36C-58 26 -60 8 -54 -8C-52 -26 -44 -34 -34 -42C-26 -50 -18 -52 -8 -55Z"
+        />
         <circle className={styles.disc} r="36" />
         <circle className={styles.rim} r="29" />
         <g className={styles.ribs}>

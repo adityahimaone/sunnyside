@@ -8,11 +8,12 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { WORK_PROJECTS } from '@/data/projects'
 import type { DesignCase } from '@/features/case-library/cases'
 
-import { seriesOf, SERIES } from '../machines/series'
-import { codeOf, inkOn, toneOf } from '../mart/catalogue'
+import { Bento } from '../bento/bento'
+import { Arcade, Konbini } from '../machines/arcade'
+import { WORK_RUN } from '../machines/model/views'
 import { listNames, mailtoWithHaul, sentence, useHaul } from '../night/haul'
 import { Glide } from '../obi/glide'
-import { Flag, Obi, Sheet } from '../obi/parts'
+import { Obi, Sheet } from '../obi/parts'
 import { Beat, Passage, Sleeve } from '../obi/sleeve'
 import { SunPath } from '../obi/sun-path'
 import { SLEEVES } from '../obi/theme'
@@ -30,7 +31,6 @@ import {
   CHAPTERS,
   CONTACT,
   PRINCIPLES,
-  SKILL_GROUPS,
   SOCIALS,
   WORK_NOTES,
 } from '../studio/studio-data'
@@ -276,35 +276,44 @@ const Capsule = ({ color = '#ffb6e1' }: { color?: string }) => (
 function Work({ cases }: { cases: readonly DesignCase[] }) {
   const theme = SLEEVES.work
   return (
-    <Sleeve id="work" theme={theme} run={3.7}>
+    <Sleeve id="work" theme={theme} run={WORK_RUN}>
+      <Konbini />
       <Opener theme={theme} />
       {/* The quiet before the peak: only the sun, falling like a coin. */}
       <SunPath
         stops={[
-          { at: 0.45, x: 0.5, y: -0.12, size: 96, form: 'coin' },
-          { at: 0.95, x: 0.88, y: 0.84, size: 84, form: 'coin' },
-          { at: 1.6, x: 0.88, y: 0.84, size: 84, form: 'coin' },
+          { at: 0.4, x: 0.5, y: -0.12, size: 96, form: 'coin' },
           {
-            at: 2,
+            at: 0.95,
             x: 0.93,
             y: 0.13,
-            tall: [0.9, 0.94],
-            size: 64,
+            tall: [0.92, 0.112],
+            size: 72,
+            form: 'coin',
+          },
+          {
+            at: 2.3,
+            x: 0.93,
+            y: 0.13,
+            tall: [0.92, 0.112],
+            size: 60,
             form: 'coin',
           },
         ]}
       />
-      <Beat from={0.1} to={0.75}>
+      {/* On the wall: the machines come to stand in front of it. */}
+      <Beat from={0.02} to={0.85}>
         <Stretch
           id="work-title"
           lines={TITLES.work}
           tall={TITLES.workTall}
           accent={{ from: 1, color: '#ffd23f' }}
           tallAccent={{ from: 2, color: '#ffd23f' }}
-          most={210}
+          most={230}
         />
       </Beat>
-      <Beat from={0.75} to={1.4}>
+      <Arcade cases={cases} />
+      <Beat from={0.88} to={1.55} className={styles.beside}>
         <Sentence
           pieces={[
             `${inWords(WORK_PROJECTS.length)} releases`,
@@ -315,65 +324,14 @@ function Work({ cases }: { cases: readonly DesignCase[] }) {
           ]}
         />
       </Beat>
-      <Beat from={1.4} to={2.25}>
-        <p className={styles.stand}>
-          HIMA DISC, the vending machine. A plain block for now.
-        </p>
-        <ul className={styles.discs}>
-          {WORK_PROJECTS.map((project, i) => (
-            <li key={project.slug}>
-              <Link href={`/projects/${project.slug}`}>
-                <i
-                  style={{ background: toneOf(i), color: inkOn(toneOf(i)) }}
-                  aria-hidden="true"
-                >
-                  {codeOf(i)}
-                </i>
-                <span>{project.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Beat>
-      <Beat from={2.25} to={3} stay>
-        <p className={styles.stand}>
-          HIMA CAPSULE, four gachapon. Plain blocks for now.
-        </p>
-        <div className={styles.capsules}>
-          {SERIES.map((series) => {
-            const inside = cases.filter((item) => seriesOf(item) === series.id)
-            return (
-              <section key={series.id} style={{ background: series.color }}>
-                <h3>
-                  {series.name} <small>{inside.length}</small>
-                </h3>
-                <ul>
-                  {inside.map((item) => (
-                    <li key={item.slug}>
-                      <Out href={item.href}>{item.name}</Out>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-          })}
-        </div>
-        <p className={styles.all}>
-          <Link className={base.button} href="/projects">
-            Browse all projects
-          </Link>
-        </p>
-      </Beat>
     </Sleeve>
   )
 }
 
-const FOOD = ['#fffaf1', '#ffb6e1', '#b7e4c7', '#a9c8ff']
-
 function Skills() {
   const theme = SLEEVES.skills
   return (
-    <Sleeve id="skills" theme={theme} run={2.2}>
+    <Sleeve id="skills" theme={theme} run={3.7}>
       <Opener theme={theme} />
       <SunPath
         stops={[
@@ -381,10 +339,10 @@ function Skills() {
           { at: 1.1, x: 0.88, y: 0.84, size: 84, form: 'face' },
           {
             at: 1.5,
-            x: 0.9,
-            y: 0.84,
-            tall: [0.88, 0.95],
-            size: 88,
+            x: 0.86,
+            y: 0.2,
+            tall: [0.86, 0.2],
+            size: 96,
             form: 'face',
           },
         ]}
@@ -398,22 +356,8 @@ function Skills() {
           most={200}
         />
       </Beat>
-      <Beat from={0.6} to={1.5} stay>
-        <div className={styles.bento}>
-          {SKILL_GROUPS.map((group, i) => (
-            <section key={group.id}>
-              <h3>{group.title}</h3>
-              <p>{group.line}</p>
-              <ul aria-label={`${group.title} tools`}>
-                {group.skills.map((skill) => (
-                  <li key={skill}>
-                    <Flag color={FOOD[i]}>{skill}</Flag>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      <Beat from={0.6} to={3.1} stay>
+        <Bento />
       </Beat>
     </Sleeve>
   )

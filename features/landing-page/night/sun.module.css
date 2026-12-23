@@ -59,6 +59,7 @@
 .rays,
 .lantern,
 .stamp,
+.egg,
 .rim,
 .ribs {
   opacity: 0;
@@ -99,6 +100,24 @@
 }
 .sun[data-form='lantern'] svg {
   filter: drop-shadow(0 0 40px rgb(255 160 70 / 90%));
+}
+
+/* Sunny side up. */
+.egg {
+  fill: #fffaf1;
+  stroke: #191a2e;
+  stroke-width: 3;
+  scale: 0.4;
+  transition:
+    opacity 0.12s,
+    scale 0.3s cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+.sun[data-form='egg'] .egg {
+  opacity: 1;
+  scale: 1;
+}
+.sun[data-form='egg'] svg {
+  filter: drop-shadow(3px 4px 0 rgb(25 26 46 / 24%));
 }
 
 .stamp path {

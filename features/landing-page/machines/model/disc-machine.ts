@@ -1,7 +1,5 @@
 import * as THREE from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 import { clamp, mix } from '../../obi/maths'
 import {
@@ -9,7 +7,6 @@ import {
   canvas,
   CELL,
   type Disc,
-  faces,
   type Faces,
   PARTS,
   PRINT,
@@ -17,6 +14,15 @@ import {
   printDisplay,
   printMachine,
 } from './print'
+import {
+  box as anyBox,
+  cut,
+  drum,
+  melt,
+  rounded,
+  type Rect,
+  type Stage,
+} from './stage'
 
 /**
  * HIMA DISC, in metres: 1.185 wide, 1.83 high, 0.741 deep, standing on y = 0
@@ -35,8 +41,6 @@ const REST_Z = -0.155
 const CHUTE_Z = -0.052
 const LEAN = -0.09
 
-export type Shot = 'whole' | 'shelves' | 'outlet'
-export type Rect = { x: number; y: number; w: number; h: number }
 export type DiscMachine = {
   /** Lean this one out and light its button. -1 for none. */
   hover: (index: number) => void
@@ -52,24 +56,9 @@ export type DiscMachine = {
   /** The hand is empty again. */
   clear: () => void
   display: (text: string) => void
-  look: (shot: Shot) => void
-  setLive: (live: boolean) => void
-  dispose: () => void
-}
-
-const SHOTS: Record<
-  Shot,
-  {
-    at: [number, number, number]
-    w: number
-    h: number
-    yaw: number
-    pitch: number
-  }
-> = {
-  whole: { at: [0, 0.94, -0.25], w: 1.62, h: 2.12, yaw: 0.3, pitch: 0.05 },
-  shelves: { at: [0, 1.205, -0.1], w: 1.16, h: 1.04, yaw: 0, pitch: 0 },
-  outlet: { at: [0, 0.42, -0.1], w: 1.25, h: 1.0, yaw: 0.16, pitch: 0.14 },
+  /** Where every CD and the flap are on the screen. */
+  places: () => { cds: Rect[]; flap: Rect }
+  print: (f: Faces) => void
 }
 
 const spot = (i: number) => ({
@@ -77,64 +66,23 @@ const spot = (i: number) => ({
   y: WINDOW.y1 - (Math.floor(i / ACROSS) + 1) * PITCH.y + 0.046 + CASE.h / 2,
 })
 
-export function mountDiscMachine(
-  host: HTMLElement,
+export function buildDiscMachine(
+  stage: Stage,
+  /** Where it stands. */
+  [ox, oy, oz]: readonly [number, number, number],
   discs: readonly Disc[],
-  on: {
-    ready: () => void
-    lost: () => void
-    /** Where every CD and the flap are on the screen, when the view moves. */
-    layout: (cds: readonly Rect[], flap: Rect) => void
-  },
-): DiscMachine | null {
-  let renderer: THREE.WebGLRenderer
-  try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
-  } catch {
-    return null
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-  renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFShadowMap
-  // Redrawn only while something moves, not while the camera does.
-  renderer.shadowMap.autoUpdate = false
-  renderer.toneMapping = THREE.NoToneMapping
-  host.replaceChildren(renderer.domElement)
+): DiscMachine {
+  const { camera, keep, play, wake, toScreen } = stage
+  // Everything below is measured from the machine's own feet.
+  const scene = new THREE.Group()
+  scene.position.set(ox, oy, oz)
+  stage.scene.add(scene)
 
-  const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 30)
-  const rubbish: { dispose: () => void }[] = []
-  const keep = <T extends { dispose: () => void }>(thing: T) => {
-    rubbish.push(thing)
-    return thing
-  }
-
-  /* ── Light: a quiet studio, and the shelves' own lamps ── */
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  const room = keep(pmrem.fromScene(new RoomEnvironment(), 0.05))
-  pmrem.dispose()
-  scene.environment = room.texture
-  scene.environmentIntensity = 0.34
-  const key = new THREE.DirectionalLight('#fff6e6', 1.6)
-  key.position.set(-1.9, 3.4, 3.2)
-  key.target.position.set(0, 0.8, -0.3)
-  key.castShadow = true
-  key.shadow.mapSize.setScalar(1024)
-  key.shadow.radius = 5
-  key.shadow.normalBias = 0.012
-  Object.assign(key.shadow.camera, {
-    left: -1.6,
-    right: 1.6,
-    top: 1.7,
-    bottom: -1.6,
-    near: 1,
-    far: 8,
-  })
   const lamp = new THREE.PointLight('#fffaf1', 0.07, 1.8, 1)
   lamp.position.set(0, 1.62, 0.02)
   const glow = new THREE.PointLight('#ffd23f', 0, 1.2, 1.6)
   glow.position.set(0, 0.3, 0.12)
-  scene.add(key, key.target, lamp, glow)
+  scene.add(lamp, glow)
 
   /* ── Paint ── */
   const paint = (
@@ -167,11 +115,7 @@ export function mountDiscMachine(
     material: THREE.Material,
     cast = true,
   ) => {
-    const plain = parts.map((g) => (g.index ? g.toNonIndexed() : g))
-    const merged = keep(mergeGeometries(plain)!)
-    parts.forEach((g) => g.dispose())
-    plain.forEach((g) => g.dispose())
-    const mesh = new THREE.Mesh(merged, material)
+    const mesh = new THREE.Mesh(keep(melt(parts)), material)
     mesh.castShadow = cast
     mesh.receiveShadow = true
     scene.add(mesh)
@@ -185,46 +129,9 @@ export function mountDiscMachine(
     y: number,
     z: number,
     r = 0.008,
-  ) =>
-    new RoundedBoxGeometry(
-      w,
-      h,
-      d,
-      r > 0.012 ? 3 : 1,
-      Math.min(r, w / 2.1, h / 2.1, d / 2.1),
-    ).translate(x, y, z)
-  const disc = (
-    r: number,
-    d: number,
-    x: number,
-    y: number,
-    z: number,
-    sides = 36,
-  ) =>
-    new THREE.CylinderGeometry(r, r, d, sides)
-      .rotateX(Math.PI / 2)
-      .translate(x, y, z)
+  ) => anyBox(w, h, d, x, y, z, r, r > 0.012)
 
   /* ── The door: one pressed panel with two openings and a soft edge ── */
-  const rounded = (
-    path: THREE.Path,
-    x0: number,
-    y0: number,
-    x1: number,
-    y1: number,
-    r: number,
-  ) => {
-    path.moveTo(x0 + r, y0)
-    path.lineTo(x1 - r, y0)
-    path.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false)
-    path.lineTo(x1, y1 - r)
-    path.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false)
-    path.lineTo(x0 + r, y1)
-    path.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false)
-    path.lineTo(x0, y0 + r)
-    path.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, false)
-    return path
-  }
   const face = rounded(
     new THREE.Shape(),
     -W / 2 + 0.01,
@@ -345,8 +252,8 @@ export function mountDiscMachine(
   )
   add(
     [
-      disc(0.034, 0.014, 0.425, 0.6, 0.022),
-      disc(0.014, 0.022, 0.47, 0.508, 0.022),
+      drum(0.034, 0.014, 0.425, 0.6, 0.022),
+      drum(0.014, 0.022, 0.47, 0.508, 0.022),
     ],
     butter,
   )
@@ -373,18 +280,8 @@ export function mountDiscMachine(
     x: number,
     y: number,
     z: number,
-    [bx, by, bw, bh]: readonly [number, number, number, number],
-  ) => {
-    const g = new THREE.PlaneGeometry(w, h).translate(x, y, z)
-    const uv = g.getAttribute('uv') as THREE.BufferAttribute
-    for (let i = 0; i < 4; i++)
-      uv.setXY(
-        i,
-        (bx + uv.getX(i) * bw) / PRINT[0],
-        1 - (by + (1 - uv.getY(i)) * bh) / PRINT[1],
-      )
-    return g
-  }
+    part: readonly [number, number, number, number],
+  ) => cut(w, h, x, y, z, part, PRINT)
   const [lx, ly, lw, lh] = PARTS.label
   const smile = decal(0.085, 0.085, 0, 0, 0, PARTS.smile)
     .rotateZ(-0.24)
@@ -434,10 +331,15 @@ export function mountDiscMachine(
   scene.add(led)
 
   /* ── Buttons ── */
-  const buttons = new THREE.InstancedMesh(
-    keep(new RoundedBoxGeometry(0.05, 0.026, 0.014, 2, 0.007)),
-    paint('#ffffff', 0.35, 0, { emissive: '#ffffff', emissiveIntensity: 0.12 }),
-    discs.length,
+  const buttons = keep(
+    new THREE.InstancedMesh(
+      keep(new RoundedBoxGeometry(0.05, 0.026, 0.014, 2, 0.007)),
+      paint('#ffffff', 0.35, 0, {
+        emissive: '#ffffff',
+        emissiveIntensity: 0.12,
+      }),
+      discs.length,
+    ),
   )
   scene.add(buttons)
 
@@ -502,8 +404,8 @@ export function mountDiscMachine(
   }
   const shell = keep(new RoundedBoxGeometry(CASE.w, CASE.h, CASE.d, 1, 0.0025))
   const plastic = paint('#e9ecfb', 0.16, 0, { envMapIntensity: 1.1 })
-  const shells = new THREE.InstancedMesh(shell, plastic, discs.length)
-  const sleeves = new THREE.InstancedMesh(fronts, sleeve, discs.length)
+  const shells = keep(new THREE.InstancedMesh(shell, plastic, discs.length))
+  const sleeves = keep(new THREE.InstancedMesh(fronts, sleeve, discs.length))
   shells.castShadow = true
   shells.receiveShadow = sleeves.receiveShadow = true
   scene.add(shells, sleeves)
@@ -511,7 +413,7 @@ export function mountDiscMachine(
   const loose = new THREE.Group()
   const looseFront = front()
   const looseCell = place(looseFront, 1)
-  const looseArt = new THREE.InstancedMesh(looseFront, sleeve, 1)
+  const looseArt = keep(new THREE.InstancedMesh(looseFront, sleeve, 1))
   looseArt.setMatrixAt(0, new THREE.Matrix4())
   const looseShell = new THREE.Mesh(shell, keep(plastic.clone()))
   looseShell.castShadow = true
@@ -605,14 +507,6 @@ export function mountDiscMachine(
   flap.renderOrder = 4
   scene.add(glass, flap)
 
-  // It stands on something: only the shadow of the floor is drawn.
-  const floor = new THREE.Mesh(
-    keep(new THREE.PlaneGeometry(6, 4).rotateX(-Math.PI / 2)),
-    keep(new THREE.ShadowMaterial({ color: '#0c1036', opacity: 0.42 })),
-  )
-  floor.receiveShadow = true
-  scene.add(floor)
-
   /* ── State ── */
   const lean = new Float32Array(discs.length)
   const pushed = new Float32Array(discs.length)
@@ -620,33 +514,7 @@ export function mountDiscMachine(
   let hovered = -1
   let type: Faces | null = null
   let text = ''
-  let base: Shot = 'whole'
-  let shot: Shot = 'whole'
-  let ready = false
-  let live = true
-  let gone = false
-  let raf = 0
-  let last = 0
-  let dragX = 0
-  let dragY = 0
-  const eye = { x: 0, y: 1, z: 0, w: 1.6, h: 2.1, yaw: 0.3, pitch: 0.05 }
-  let first = true
-  let holding = false
-  /** One more shadow after the last move. */
-  let restless = false
-
-  type Tween = {
-    from: number
-    ms: number
-    step: (t: number) => void
-    done: () => void
-  }
-  const tweens = new Set<Tween>()
-  const play = (ms: number, step: (t: number) => void, wait = 0) =>
-    new Promise<void>((done) => {
-      tweens.add({ from: performance.now() + wait, ms, step, done })
-      wake()
-    })
+  let dirty = true
 
   const m = new THREE.Matrix4()
   const q = new THREE.Quaternion()
@@ -684,74 +552,11 @@ export function mountDiscMachine(
     if (buttons.instanceColor) buttons.instanceColor.needsUpdate = true
   }
 
-  const toScreen = (x: number, y: number, z: number) => {
-    v.set(x, y, z).project(camera)
-    return [
-      ((v.x + 1) / 2) * host.clientWidth,
-      ((1 - v.y) / 2) * host.clientHeight,
-    ] as const
-  }
-  const rect = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-  ): Rect => {
-    const points = [-1, 1].flatMap((a) =>
-      [-1, 1].map((b) => toScreen(x + (a * w) / 2, y + (b * h) / 2, z)),
-    )
-    const xs = points.map((p) => p[0])
-    const ys = points.map((p) => p[1])
-    const [l, t] = [Math.min(...xs), Math.min(...ys)]
-    return { x: l, y: t, w: Math.max(...xs) - l, h: Math.max(...ys) - t }
-  }
+  const rect = (x: number, y: number, z: number, w: number, h: number) =>
+    stage.rect(x + ox, y + oy, z + oz, w, h)
 
-  /** Ease the camera towards the shot. True while it is still moving. */
-  const frame = (dt: number) => {
-    const s = SHOTS[shot]
-    const pull = first ? 1 : 1 - Math.exp(-dt * 5.2)
-    const to = {
-      x: s.at[0],
-      y: s.at[1],
-      z: s.at[2],
-      w: s.w,
-      h: s.h,
-      yaw: s.yaw + dragX * 0.13,
-      pitch: s.pitch + dragY * 0.05,
-    }
-    let far = 0
-    for (const k of Object.keys(eye) as (keyof typeof eye)[]) {
-      far += Math.abs(to[k] - eye[k])
-      eye[k] = mix(eye[k], to[k], pull)
-    }
-    const tan = Math.tan((camera.fov * Math.PI) / 360)
-    const d = Math.max(eye.h / 2 / tan, eye.w / 2 / tan / camera.aspect)
-    camera.position.set(
-      eye.x + Math.sin(eye.yaw) * Math.cos(eye.pitch) * d,
-      eye.y + Math.sin(eye.pitch) * d,
-      eye.z + Math.cos(eye.yaw) * Math.cos(eye.pitch) * d,
-    )
-    camera.lookAt(eye.x, eye.y, eye.z)
-    camera.updateMatrixWorld()
-    first = false
-    return far > 0.0008
-  }
-
-  const tick = (now: number) => {
-    raf = 0
-    if (gone || !live) return
-    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016)
-    last = now
+  stage.each((dt) => {
     let busy = false
-    for (const t of tweens) {
-      const k = clamp((now - t.from) / t.ms)
-      if (now >= t.from) t.step(k)
-      if (k >= 1) {
-        tweens.delete(t)
-        t.done()
-      } else busy = true
-    }
     for (let i = 0; i < lean.length; i++) {
       const to = i === hovered && !out[i] ? 1 : 0
       if (Math.abs(to - lean[i]) > 0.003) {
@@ -759,65 +564,12 @@ export function mountDiscMachine(
         busy = true
       } else lean[i] = to
     }
-    const moving = frame(dt)
-    if (busy || restless || !ready) renderer.shadowMap.needsUpdate = true
-    restless = busy
-    settle()
-    if (moving || !ready)
-      on.layout(
-        discs.map((_, i) => {
-          const { x, y } = spot(i)
-          return rect(x, y - 0.018, REST_Z + 0.02, CASE.w, CASE.h + 0.04)
-        }),
-        rect(
-          0,
-          (OUTLET.y0 + OUTLET.y1) / 2,
-          0,
-          OUTLET.x * 2,
-          OUTLET.y1 - OUTLET.y0,
-        ),
-      )
-    renderer.render(scene, camera)
-    if (!ready) {
-      ready = true
-      // Parts that first show during a sale: prepare them now.
-      renderer.compile(scene, camera)
-      renderer.initTexture(sun)
-      on.ready()
-    }
-    if (busy || moving) wake()
-    else last = 0
-  }
-  function wake() {
-    if (!raf && !gone && live) raf = requestAnimationFrame(tick)
-  }
-
-  const size = new ResizeObserver(() => {
-    const [w, h] = [host.clientWidth || 1, host.clientHeight || 1]
-    renderer.setSize(w, h, false)
-    camera.aspect = w / h
-    camera.updateProjectionMatrix()
-    first = true
-    eye.w += 0.01
-    wake()
+    if (busy || dirty) settle()
+    dirty = busy
+    return busy
   })
-  const onMove = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return
-    const b = host.getBoundingClientRect()
-    dragX = clamp((event.clientX - b.left) / b.width) * 2 - 1
-    dragY = clamp((event.clientY - b.top) / b.height) * 2 - 1
-    wake()
-  }
-  const onLost = (event: Event) => {
-    event.preventDefault()
-    gone = true
-    on.lost()
-  }
-  renderer.domElement.addEventListener('webglcontextlost', onLost)
-  host.parentElement?.addEventListener('pointermove', onMove)
 
-  void faces().then((f) => {
-    if (gone) return
+  const print3d = (f: Faces) => {
     type = f
     printMachine(sheet.getContext('2d')!, discs, f)
     print.needsUpdate = true
@@ -838,18 +590,20 @@ export function mountDiscMachine(
     c.arc(64, 64, 24, 0.4, Math.PI - 0.4)
     c.stroke()
     sun.needsUpdate = true
-    size.observe(host)
+    stage.prepare(sun)
     void printDiscs(covers.getContext('2d')!, discs, f, () => {
+      if (stage.gone) return
       art.needsUpdate = true
       wake()
     })
-  })
+  }
 
   let held = -1
   return {
     hover(index) {
       if (hovered === index) return
       hovered = index
+      dirty = true
       wake()
     },
     async drop(index, heard) {
@@ -869,9 +623,23 @@ export function mountDiscMachine(
         coin.scale.setScalar(t > 0.9 ? 1 - (t - 0.9) * 8 : 1)
         if (t === 1) coin.visible = false
       })
-      await play(130, (t) => (pushed[index] = Math.sin(t * Math.PI * 0.5)), 130)
+      await play(
+        130,
+        (t) => {
+          pushed[index] = Math.sin(t * Math.PI * 0.5)
+          dirty = true
+        },
+        130,
+      )
       heard('press')
-      void play(200, (t) => (pushed[index] = 1 - t), 260)
+      void play(
+        200,
+        (t) => {
+          pushed[index] = 1 - t
+          dirty = true
+        },
+        260,
+      )
       looseCell.setXY(0, u, 1 - w - CELL[1] / covers.height)
       looseCell.needsUpdate = true
       out[index] = 1
@@ -891,7 +659,17 @@ export function mountDiscMachine(
           0,
         )
       })
-      shot = 'outlet'
+      stage.ask({
+        x: ox,
+        y: oy + 0.42,
+        z: oz - 0.1,
+        w: 1.25,
+        h: 1,
+        yaw: 0.16,
+        pitch: 0.14,
+        sx: 0,
+        sy: 0,
+      })
       // Real gravity over the real drop, then one short bounce.
       const land = OUTLET.y0 + CASE.h * 0.36
       const fall = Math.sqrt((2 * (y - land)) / 9.8) * 1000
@@ -917,9 +695,7 @@ export function mountDiscMachine(
       const from = loose.position.clone()
       const turn = loose.quaternion.clone()
       // An arm's length away, square to the reader.
-      const tan = Math.tan((camera.fov * Math.PI) / 360)
-      holding = true
-      shot = base
+      stage.ask(null)
       void play(420, (t) => {
         flap.rotation.x = Math.sin(Math.min(1, t * 1.15) * Math.PI) * -1.25
         glow.intensity = 0.5 * (1 - t)
@@ -927,9 +703,10 @@ export function mountDiscMachine(
       const to = new THREE.Vector3()
       await play(620, (t) => {
         const k = t * t * (3 - 2 * t)
-        const span = Math.min(0.46, 0.62 * camera.aspect)
-        const d = CASE.h / (span * 2 * tan)
-        to.set(0, 0, -d).applyQuaternion(camera.quaternion).add(camera.position)
+        to.set(0, 0, -stage.reach(CASE.h, 0.46))
+          .applyQuaternion(camera.quaternion)
+          .add(camera.position)
+          .sub(scene.position)
         loose.position.lerpVectors(from, to, k)
         // Out through the flap first, then up.
         loose.position.z += Math.sin(k * Math.PI) * 0.22
@@ -950,21 +727,20 @@ export function mountDiscMachine(
     },
     hide() {
       loose.visible = false
-      restless = true
-      wake()
+      stage.refresh()
     },
     clear() {
       if (held < 0) return
       const index = held
       held = -1
-      holding = false
+      stage.ask(null)
       loose.visible = false
       glow.intensity = 0
       out[index] = 0
       // The next one on that shelf slides forward.
       lean[index] = -1.6
-      restless = true
-      wake()
+      dirty = true
+      stage.refresh()
     },
     display(next) {
       text = next
@@ -973,29 +749,19 @@ export function mountDiscMachine(
       shown.needsUpdate = true
       wake()
     },
-    look(next) {
-      base = next
-      if (held < 0 || holding) shot = next
-      wake()
-    },
-    setLive(next) {
-      live = next
-      last = 0
-      wake()
-    },
-    dispose() {
-      gone = true
-      cancelAnimationFrame(raf)
-      size.disconnect()
-      renderer.domElement.removeEventListener('webglcontextlost', onLost)
-      host.parentElement?.removeEventListener('pointermove', onMove)
-      shells.dispose()
-      sleeves.dispose()
-      buttons.dispose()
-      looseArt.dispose()
-      rubbish.forEach((thing) => thing.dispose())
-      renderer.dispose()
-      host.replaceChildren()
-    },
+    places: () => ({
+      cds: discs.map((_, i) => {
+        const { x, y } = spot(i)
+        return rect(x, y - 0.018, REST_Z + 0.02, CASE.w, CASE.h + 0.04)
+      }),
+      flap: rect(
+        0,
+        (OUTLET.y0 + OUTLET.y1) / 2,
+        0,
+        OUTLET.x * 2,
+        OUTLET.y1 - OUTLET.y0,
+      ),
+    }),
+    print: print3d,
   }
 }

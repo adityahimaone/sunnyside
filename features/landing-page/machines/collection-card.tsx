@@ -10,20 +10,23 @@ import { SERIES, seriesOf } from './series'
 import { Dot } from './slip-popup'
 import styles from './collection-card.module.css'
 
-/** Every design system as a link from the start, so nobody has to play. */
+/** Every design system as a link from the start, so nobody has to play. The
+ * links are in the page even while the card is shut. */
 export function CollectionCard({
   cases,
   found,
+  open,
   onClose,
 }: {
   cases: readonly DesignCase[]
   found: readonly string[]
+  open: boolean
   onClose: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const el = dialog.current
-    if (!el || el.open) return
+    if (!el || !open || el.open) return
     el.showModal()
     const root = document.documentElement
     const before = root.style.overflow
@@ -32,7 +35,7 @@ export function CollectionCard({
       root.style.overflow = before
       el.close()
     }
-  }, [])
+  }, [open])
   const had = cases.filter((item) => found.includes(item.slug)).length
   return (
     <dialog

@@ -6,7 +6,7 @@ import type { DesignCase } from '@/features/case-library/cases'
 
 import base from '../obi/base.module.css'
 import { Pattern } from '../obi/parts'
-import type { Rect } from './model/disc-machine'
+import type { Rect } from './model/stage'
 import type { SERIES } from './series'
 import styles from './slip-popup.module.css'
 

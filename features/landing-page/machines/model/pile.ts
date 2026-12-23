@@ -19,13 +19,13 @@ const seeded = (seed: number) => () => {
   return seed / 2147483647
 }
 
-export function createPile(count: number, r: number, box: Box3) {
+export function createPile(count: number, r: number, box: Box3, seed = 77) {
   const at = new Float32Array(count * 3)
   const was = new Float32Array(count * 3)
   /** Which way up each one is, as quaternions. */
   const turn = new Float32Array(count * 4)
   const gone = new Uint8Array(count)
-  const random = seeded(77)
+  const random = seeded(seed)
   const lo = [box.x0 + r, box.y0 + r, box.z0 + r]
   const hi = [box.x1 - r, box.y1 - r, box.z1 - r]
   let spare = 0
