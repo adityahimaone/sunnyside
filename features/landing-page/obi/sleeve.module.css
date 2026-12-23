@@ -1,0 +1,155 @@
+.sleeve {
+  position: relative;
+  z-index: 1;
+  /* Its own play, the screen it is seen on, and one more to be covered in. */
+  height: calc((var(--run) + 2) * 100svh);
+  background: var(--ground);
+  color: var(--text);
+  border-radius: var(--round, 24px) var(--round, 24px) 0 0;
+  /* The obi: a band down the side, or across the top on a phone. */
+  --band: 84px;
+}
+.sleeve + .sleeve {
+  margin-top: -100svh;
+}
+.sleeve[data-flow='true'] {
+  height: auto;
+  padding-bottom: 100svh;
+}
+.sleeve[data-last='true'] {
+  height: calc((var(--run) + 1) * 100svh);
+}
+.sleeve[data-flow='true'][data-last='true'] {
+  height: auto;
+  padding-bottom: 0;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  border-radius: var(--round, 24px) var(--round, 24px) 0 0;
+  background: var(--ground);
+  scale: calc(1 - var(--leave, 0) * 0.04);
+}
+.sleeve[data-flow='true'] .stage {
+  height: auto;
+  min-height: 100svh;
+}
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #191a2e;
+  opacity: calc(var(--leave, 0) * 0.12);
+  pointer-events: none;
+}
+
+/* The name card between two records in a shop crate. */
+.tab {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 1px);
+  left: calc(50% - 110px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 14px 14px 0 0;
+  background: var(--ground);
+  color: var(--text);
+  font:
+    500 12px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.tab span {
+  font: 400 18px var(--obi-ja);
+  letter-spacing: 0;
+}
+.tab:focus-visible {
+  outline: 3px solid #ff6a2b;
+  outline-offset: -4px;
+}
+.sleeve:first-child .tab {
+  display: none;
+}
+
+.beat {
+  position: absolute;
+  inset: 0 0 0 var(--band);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px clamp(20px, 5vw, 84px) 56px;
+  opacity: 0;
+}
+.beat[data-on='false'] {
+  pointer-events: none;
+}
+.sleeve[data-flow='true'] .beat {
+  position: relative;
+  inset: auto;
+  margin-left: var(--band);
+  min-height: 100svh;
+}
+
+@media (max-width: 760px) {
+  .sleeve {
+    --band: 0px;
+  }
+  .beat {
+    padding: 148px 18px 40px;
+  }
+  .tab {
+    left: calc(50% - 96px);
+  }
+}
+
+/* Nothing is held and nothing plays: the sleeves follow each other, touching. */
+@media (prefers-reduced-motion: reduce) {
+  .sleeve,
+  .sleeve[data-last='true'],
+  .sleeve[data-flow='true'] {
+    height: auto;
+    padding-bottom: 24px;
+  }
+  .sleeve + .sleeve {
+    margin-top: -24px;
+  }
+  .stage {
+    position: relative;
+    top: 0 !important;
+    height: auto;
+    min-height: 100svh;
+    scale: none;
+  }
+  .beat {
+    position: relative;
+    inset: auto;
+    margin-left: var(--band);
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  .stage::after {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .stage {
+    position: relative;
+    height: auto;
+  }
+  .sleeve {
+    height: auto;
+  }
+  .beat {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+  }
+}
