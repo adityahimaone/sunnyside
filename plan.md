@@ -1,603 +1,494 @@
-# Sunnyside Line: landing page redesign plan
+# Side A Obi: landing page rebuild
 
-> **One idea:** the whole landing page is a train ride through one small paper city, from sunrise to night. Every section is a station on the same track. Scrolling moves the train.
+> **One idea:** the page is a record from a Japanese shop. Every sleeve opens with one giant word. The word shrinks into the paper band, your title stretches in, and one object plays. The middle track is a vending machine that sells your projects as CDs.
 
-Based on `adityahimaone/sunnyside@137bc6c` (main) and the live site, checked 23 Dec 2026.
+Second version, 24 December 2026, with Aditya. **Nothing here is built yet.** The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order. The hero stays as it is.
 
-> **Superseded in part, 23 Dec 2026:** the city, ride and terminus are replaced by [`docs/hinata-city-plan.md`](docs/hinata-city-plan.md). The rest describes what is built today.
+![Theme board](./design/obi/theme-board.webp)
 
-> **Status, 23 Dec 2026:** built. Differences from this plan: hero 3.1 screens and transits 0.74 to keep the page short; the headline card sits bottom right so it never covers the name; on phones HIMAONE stays one word instead of stacking; the building screens print project titles rather than covers, to save weight; sounds, the hover-lit districts and a new OG image are not in yet.
-
-**Contents:** [1 Audit](#1-what-is-there-today) · [2 Concept](#2-the-concept) · [3 City map](#3-city-map) · [4 Hero](#4-hero-clouds-then-city) · [5 Sections](#5-sections-as-stations) · [6 Seams](#6-how-scenes-connect) · [7 Design system](#7-design-system-upgrade) · [8 Signage copy](#8-signage-and-copy-deck) · [9 Engineering](#9-engineering) · [10 Mobile, access, SEO](#10-mobile-accessibility-seo) · [11 Build order](#11-build-order) · [12 Risks](#12-risks) · [13 Decisions](#13-decisions-for-you)
+**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls)
 
 ---
 
-## 1. What is there today
+## 1. Decisions
 
-### Keep
-
-| Asset | Why it stays |
-|---|---|
-| Papercraft 3D look: flat colour, ink edges, hard shadow | It is already recognisable. This is the brand, not a phase |
-| Figure-8 elevated railway (`VERTS` → fillet → arc-length → `poseOnRail`) | Solid maths. The new track is new waypoints through the same functions |
-| Cobalt cutting mat | Becomes the ground the paper city is built on |
-| Hot items, hover lift, train boost, billboard slides | Reused as the city's interaction kit |
-| Sun mark, stickers, marker script (`lib/script-alphabet.ts`) | Carried into signs, stamps and the clouds' reveal |
-| Skills machine, cork moodboard, airmail postcard, sticker footer | Good pieces. They get an address in the city, not a rewrite |
-
-### Fix
-
-| # | Finding | Evidence | Answer |
-|---|---|---|---|
-| F1 | **The city ends at the hero.** After it come paper, cork, wood and machines with no shared place | Section backgrounds jump from blue to cream to cobalt | One world, one camera, one track (§3, §6) |
-| F2 | **Your brand is hidden by your own city.** The "himaone" wordmark sits behind the diorama, and the biggest word on screen is INTERFACES | `backdropWordmark` is `z-index: 1`, the stage is `2` | HIMAONE becomes the architecture (§4.3) |
-| F3 | **The hero has nothing to click.** 0 links or buttons, and its only `h1` is visually hidden | Counted on the live DOM | Visible DOM headline, two CTAs, departures board (§4.4) |
-| F4 | **Clicking the city shrinks it.** This will conflict with clickable buildings | `onClick` → `onToggleScale` | Remove the scale toggle |
-| F5 | **Too many draw calls to grow.** About **1,590 per frame** on average (peak 1,914) for a scene this size | Measured over 120 live frames. Almost every box is its own mesh plus its own edge lines | Merge and instance *before* adding a city (§9.3). **This is the main technical gate** |
-| F6 | The main 3D chunk is 614 KB decoded, about 163 KB transferred | Live resource timing | Keep it out of first paint; load districts separately |
-| F7 | Slow opening: roughly 4.8 s from scene start until the city is full size | 1.0 s write + drop from 1.2 s + 0.88 s scale-up | One cloud intro, 2.4 s, skippable (§4.1) |
-| F8 | Billboards use system fonts, not brand fonts | `ctx.font = '… system-ui'` | Syne and Geist Mono in every texture |
-| F9 | Dead code: the old `studio/hero/` scene, gacha hero, `LandingGate`, horizon and sunlight folders are not mounted on the page | Import search | Salvage two ideas (gacha, cover-before-paint), delete the rest last |
-| F10 | `docs/perf-baseline.md` still says "to fill", and `e2e/landing-page.spec.ts` looks for `data-deck-flip-inner`, which no longer exists | Repo | Record a real baseline and update the spec in Phase 0 |
+| Topic                  | Decision                                                                      | From                     |
+| ---------------------- | ----------------------------------------------------------------------------- | ------------------------ |
+| Theme                  | Side A Obi, polished with real Sunnyside elements                             | You                      |
+| **Opener**             | Every section opens with a giant Japanese word that becomes its obi           | You                      |
+| **Balance**            | Type leads. **One object per section**, no full illustrated scenes            | You                      |
+| **Scroll feel**        | A light glide for mouse wheels on desktop only                                | You                      |
+| Work                   | 3D only for the vending machine and gachapon. Scenery is 2D SVG               | You                      |
+| Vending items          | CDs, with the project's thumbnail showing                                     | You                      |
+| Gachapon               | Like the real one, in our style                                               | You                      |
+| Skills                 | A bento box                                                                   | You                      |
+| Transition             | Sleeves that stack, no gaps                                                   | You                      |
+| Footer                 | Fully redesigned                                                              | You                      |
+| Old components         | Removed as each replacement is approved                                       | You                      |
+| Dropped from version 1 | The full train interior, the illustrated alley, the radio beside the postcard | Follows from the balance |
 
 ---
 
-## 2. The concept
+## 2. What the research changed
 
-### 2.1 Why Japan makes sense for *you*
+Twelve sites from the [Inspora gallery](https://www.inspora.design/websites) were opened and scrolled on 24 December 2026; eight taught us something we can use. We take the principle and never the look.
 
-A Japanese city can look like borrowed decoration. These four links make it yours:
+| Site                                                                            | What it does                                                                         | What we take                                                         |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| [Driftime Impact Report](https://2025.driftime.com/)                            | Type set at 37% of the screen's width, with a plain sheet of paper sliding over them | **Sheet over word.** Our sheets, tape included, pass over giant type |
+| [Good Secrets](https://goodsecrets.co/)                                         | One sentence fills the screen, with small pictures sitting between the words         | **Sticker sentence.** We already own the stickers                    |
+| [Grids, by Obys](https://grids.obys.agency/)                                    | One black square and big letters carry a very long page                              | **One object.** Ours is the sun                                      |
+| [Belen Jones](https://www.belenjones.com/)                                      | Project names stacked in outline, one filled, one object turning in front            | Names behind the CD machine, and the Show & tell list                |
+| [Lando Norris](https://landonorris.com/), [Good Fella](https://good-fella.com/) | A block of colour wipes across and leaves the text behind                            | **Obi wipe**, for small reveals                                      |
+| [Trionn](https://trionn.com/)                                                   | A sentence fills in word by word as you scroll                                       | **Fill**, for one line per section                                   |
+| [Cassette](https://www.cassettemusic.com/)                                      | Loud colour bands, then long quiet stretches                                         | Loud and quiet take turns                                            |
 
-1. **Sunnyside has a Japanese word.** 日向 (*hinata*) means a place in the sun. The city is **Hinata**.
-2. **Your handle reads naturally in katakana.** ヒマワン (*himawan*) covers both "Himawan" and "hima-one".
-3. **You worked for a Kyoto company.** 80&Company, Apr to Sep 2024, is already on the page. It gets a real stop in the About district.
-4. **Jakarta runs on trains from Tokyo.** Many Jakarta commuter trains are second-hand Japanese units, mostly the JR East 205 series. So your train is a Tokyo train with a Jakarta life: **one line, two cities**.
+**Three finds of our own that make it ours**
 
-(Source for 4: [VOI on the KRL fleet](https://voi.id/en/amp/579079). Newer trains are replacing them, so re-check before putting numbers on the site.)
+1. **Your title font stretches.** Syne gets wider as it gets bolder, [by design](https://fonts.google.com/specimen/Syne). Measured on this site, _shipped._ is **1.82 times wider** at its boldest than at its lightest. Titles can open like a drawer without any trick.
+2. **Japanese comics write sounds as giant letters.** ガタン for a clunk, ポン for a pop. The page is silent by default, so its sounds become type.
+3. **Jo-ha-kyū.** Classical Noh is paced in [five parts, slow, then quickening, with the peak in the third](https://en.wikipedia.org/wiki/Jo-ha-ky%C5%AB), and a quick calm end. You have five sections, and the third is Work.
 
-Point 4 is the story to tell. It explains the train and keeps you Indonesian inside a Japanese set.
-
-### 2.2 The rules
-
-1. **One line.** The track never breaks between hero and footer.
-2. **One day.** Scroll is time: dawn clouds at the top, night city at the bottom.
-3. **One sun.** It crosses the sky as scroll progress, then the tower light takes over.
-4. **The city performs, then sits down.** It moves in transit and goes still while someone reads.
-5. **Real text stays real.** Anything a visitor needs is HTML. 3D signs repeat it or add flavour.
-
-### 2.3 Directions considered
-
-| Direction | For | Against | Verdict |
-|---|---|---|---|
-| A. New Japanese hero, same page below | Cheapest | Leaves F1 unsolved | No |
-| B. Full 3D page, content on 3D buildings | Most spectacular | Unreadable, poor SEO and accessibility, weak on phones | No |
-| **C. One persistent city, HTML paper sheets at each station** | Seamless *and* readable. Current sections survive | Needs disciplined camera and performance work | **Go** |
+**And two warnings we accept:** more than six pinned scenes is [too many](https://dappasol.com/guides/scroll-animation-website-design/), so we have five including the hero. And people [cannot read text that moves](https://www.netguru.com/blog/modern-web-design-trends), so only titles and single lines ever play. Paragraphs stay still.
 
 ---
 
-## 3. City map
+## 3. The rhythm of the page
 
-The ∞ track stays and becomes the plan of the whole city. It crosses itself at HIMAONE, so the train passes your name **twice**: over the top at the start, underneath at the halfway point.
+| Part                 | Time  | Sleeve           | Word              | One object                | Feel      | Screens               |
+| -------------------- | ----- | ---------------- | ----------------- | ------------------------- | --------- | --------------------- |
+|                      | 17:42 | Hero             |                   | Hinata, unchanged         | Loud      | 2.6                   |
+| **Jo**, slow         | 18:10 | A-01 About       | 人 _person_       | A train window            | ●○○○○     | 2.6                   |
+| **Ha**, builds       | 20:30 | A-02 Show & tell | 試作 _prototypes_ | One print, lit by the sun | ●●○○○     | 2.4                   |
+| **Ha**, peak         | 00:00 | **A-03 Work**    | 作品 _works_      | **The two machines**      | **●●●●●** | **3.8**               |
+| **Ha**, warm         | 02:00 | A-04 Skills      | 弁当 _bento_      | A bento box               | ●●●○○     | 2.6                   |
+| **Kyū**, quick, calm | 04:50 | A-05 Contact     | 便り _a letter_   | One postcard              | ●○○○○     | 1.4                   |
+|                      | 05:30 | Back cover       | 朝 _morning_      | The record                | ●●○○○     | 1.2                   |
+|                      |       |                  |                   |                           | **Total** | **16.6** (17.6 today) |
+
+**The rule for every screen: one word, one object, one move.** If a screen has two of any of these, one goes. The Japanese name for the space this leaves is _ma_ (間), and it is planned:
+
+- **Before Work:** the screen is flat cobalt with nothing on it but the sun, falling like a coin. Half a screen of silence, then the machines light up.
+- **After Work:** the butter sleeve is empty except for its word.
+- **Contact is the emptiest sleeve on the page**, because it is the one that asks for something.
+
+---
+
+## 4. How it moves
+
+### 4.1 The opener, our signature
+
+The same move opens every sleeve, so the page teaches it once and then plays with it.
 
 ```text
-        WEST LOOP: who I am                   EAST LOOP: what I do
-
-      ╭──── 01 SHRINE HILL ───╮           ╭──── 04 THE DEPOT ─────╮
-      │     About             │           │     Skills            │
-      │     torii, trees      ╰──╮     ╭──╯     sheds, cranes     │
-      │                          ╲   ╱                            │
-      │                    ★ H I M A O N E ★                      │
-      │                      00 HINATA STATION                    │
-      │                          ╱   ╲                            │
-      │     02 PRINT ALLEY    ╭──╯     ╰──╮     05 SIGNAL TOWER   │
-      │     Show & tell       │           │     Contact           │
-      ╰──── lanterns ─────────╯           ╰──── plaza, postbox ───╯
-                                  ↑
-                     03 THE CROSSING (Work)
-                     street level, below the letters
-
- Ride: 00 → 01 → 02 → under the letters → 03 → 04 → 05 → back to 00
- Edges: cobalt mat · bay with bridge · paper mountain · clouds
+   1 WORD              2 OBI               3 TITLE             4 PLAY
+ ┌───────────┐      ┌──┬────────┐      ┌──┬────────┐      ┌──┬────────┐
+ │           │      │▓▓│        │      │▓▓│Work    │      │▓▓│Work    │
+ │   作 品   │  →   │作│   品   │  →   │作│that    │  →   │作│shipped.│
+ │           │      │▓▓│        │      │品│ship…   │      │品│  ◐ ◐   │
+ └───────────┘      └──┴────────┘      └──┴────────┘      └──┴────────┘
+  fills the           the band drops,    Syne stretches      the object
+  screen, still       word turns         from light to bold  arrives
 ```
 
-| Stop | Section | Time | Sky, top → bottom | City behaviour |
-|---|---|---|---|---|
-| 00 Hinata Station ひなた | Hero | Sunrise | `#6f86f0` → `#ffd9b8` | Everything wakes up |
-| 01 Shrine Hill 参道 | About | Morning | `#3d53d6` → `#a9c8ff` | Quiet: leaves, birds |
-| 02 Print Alley 横丁 | Show & tell | Afternoon | `#3d53d6` → `#ffd23f` | Lanterns, posters |
-| 03 The Crossing 交差点 | Work | Sunset | `#2c3cae` → `#ff6a2b` | Screens switch on, rush hour |
-| 04 The Depot 車両基地 | Skills | Blue hour | `#232642` → `#3d53d6` | Machines, warm interiors |
-| 05 Signal Tower 終点 | Contact | Night | `#14163a` → `#2b3da8` | Windows and tower lit |
-| ↺ Terminus | Footer | Night → first train | `#14163a` | Whole city, HIMAONE in neon |
+- The word is there **while the sleeve is still sliding up**, so the transition and the opener are one movement.
+- Two-character words turn from side by side to one above the other as they land. That is how Japanese really moves between horizontal and vertical.
+- It takes about 0.6 of a screen. Coming from a link in the header, you land after it, with the title in place.
 
----
-
-## 4. Hero: clouds, then city
-
-Length: **3.5 screens**, using `position: sticky` and native scroll. No scroll-jacking.
-
-### 4.1 Beat 0: the clouds open (time-based, 2.4 s)
-
-| Time | What happens |
-|---|---|
-| 0.0 s | The server has already painted a cobalt sky full of paper clouds, with your name and headline readable. **Pure HTML and CSS, so there is no blank frame** |
-| 0.0–0.6 s | Clouds drift. The marker script writes *sunnyside* across them |
-| 0.6–1.0 s | The sun mark rises behind the clouds and opens its eyes |
-| 1.0–2.0 s | Clouds part left and right in three depth layers. Tower tip appears first, then the letters, then the streets |
-| 1.6–2.4 s | The train enters through the **O**. Birds scatter. Headline settles bottom-left |
-
-- **3D not ready?** The clouds keep drifting. After 4 s, open onto the static poster and swap in the live city when it loads.
-- **Skip:** any scroll, key or tap jumps to the open state.
-- **Once per session** in full; return visits get a 0.6 s parting.
-- This replaces the current write-then-drop opening. The falling buildings go; clouds are the only entrance.
-
-### 4.2 Beats 1 to 3: scroll-driven
-
-| Beat | Scroll | Camera | What the visitor sees |
-|---|---|---|---|
-| 1. **The city** | 0–0.8 screens | Wide, isometric, as today | Full skyline, giant HIMAONE, tower, torii, bay. Headline and CTAs |
-| 2. **The signs** | 0.8–2.0 | Glides down past the letters to rooftop level | Three signs pass, one at a time: **Interfaces · Design systems · Motion** |
-| 3. **The platform** | 2.0–3.2 | Lands on Hinata Station platform | Departures board flips to life. **This is the navigation** |
-| Exit | 3.2–3.5 | Boards the train heading west | Doors close, city slides past to 01 |
-
-### 4.3 HIMAONE as architecture
-
-Seven letters, each a building about twice the height of today's INTERFACES letters. They must read as **one word first**, and as buildings second.
-
-| Letter | Building | Moment |
-|---|---|---|
-| **H** | Twin towers with a sky-bridge | Tiny people cross the bar |
-| **I** | Slim LED tower | Vertical ticker: ヒマワン |
-| **M** | Two paper-mountain peaks with snow caps | The sun rises in its notch |
-| **A** | Pitched roof, open base | Street runs through it |
-| **O** | Round tunnel | **The train passes through it** |
-| **N** | Office block with a diagonal escalator | Escalator moves |
-| **E** | Three open floors | Each floor is a tiny studio: design, code, motion |
-
-- Faces `#fffaf1`, sides ink, like today. At night the faces dim and butter neon outlines switch on.
-- Only **H, M and O** are new shapes. I, N, E and A already exist in `makeLetterShape`.
-- **Legibility test:** a 320 px wide screenshot must read "HIMAONE" in under a second. Keep the outer silhouettes clean and put detail inside them.
-
-### 4.4 The missing scene: your navigation (recommended answer)
-
-You asked what this scene should be. Three options:
-
-| Option | Idea | Verdict |
-|---|---|---|
-| **A. Departures board** | A split-flap board on the platform lists each section as a destination | **Recommended.** Everyone knows how to use one, it introduces the line metaphor, and it is a plain list in HTML |
-| B. Clickable city map | The camera rises and districts become buttons | Good as the *menu* later; harder on phones |
-| C. Capsule machine | Turn the knob, get a random project | Fun, but not navigation. Use it in Work |
+### 4.2 Sleeves that stack
 
 ```text
- ┌───────────────────────────────────────────────────────────────┐
- │  HINATA STATION  ひなた                    DEPARTURES  出発   │
- ├──────┬───────────────┬──────────────────────────┬─────────────┤
- │ H 01 │ ABOUT         │ Who builds this          │ NOW BOARDING│
- │ H 02 │ SHOW & TELL   │ Small studies            │ ON TIME     │
- │ H 03 │ WORK          │ 16 releases, 27 systems  │ EXPRESS     │
- │ H 04 │ SKILLS        │ What I reach for         │ ON TIME     │
- │ H 05 │ CONTACT       │ Bring me the hard part   │ ALWAYS OPEN │
- └──────┴───────────────┴──────────────────────────┴─────────────┘
-    Keep scrolling to ride the local train, or pick a stop.
+   reading A-02            A-03 arrives             reading A-03
+ ┌──────────────┐       ┌──────────────┐        ┌──────────────┐
+ │              │       │ A-02 (holds, │        │              │
+ │     A-02     │       │  0.96, dims) │        │     A-03     │
+ │              │  →    │   ╭─作品─╮    │   →    │              │
+ │   ╭─作品─╮    │       │╭──┴──────┴──╮│        │   ╭─弁当─╮    │
+ └───┴──────┴───┘       ││    作 品    ││        └───┴──────┴───┘
+   tab peeks in         └┴────────────┴┘          next tab peeks
 ```
 
-- Rows are real links (`<nav><a href="#work">`). Flap letters are decoration on top.
-- Hovering a row lights that district in the background.
-- Counts come from `WORK_PROJECTS` and `DESIGN_CASES`, never typed by hand.
-- **Scrolling = local train** (every stop). **Clicking = express** (cloud wipe, straight there).
+- Each sleeve is held until the next has fully covered it. The next is laid over it by a whole screen, so the two always overlap and **a gap cannot happen**.
+- A test samples the screen through the whole page and fails if the page background ever shows.
+- It depends only on scroll position, so any speed or direction works.
 
-### 4.5 Hero text in HTML
+### 4.3 The type moves
 
-> **Aditya Himawan** · Design engineer, Jakarta
-> # I build the interface and the city behind it.
-> Product UI, design systems and motion, made in the browser.
-> `See the work` `Ride the line ↓`
+Seven moves, and nothing outside this list. At most one per screen.
 
-The About heading already says "I make the interface and the thing behind it", so the two echo each other. If that feels repetitive, use *"Interfaces with a sunny side."*
+| Move                 | What you see                                    | Used for                                |
+| -------------------- | ----------------------------------------------- | --------------------------------------- |
+| **Opener**           | Giant word becomes the obi                      | Once per sleeve                         |
+| **Stretch**          | A title widens from light to bold               | Section titles                          |
+| **Fill**             | A pale sentence turns to ink, word by word      | One sentence per section                |
+| **Sticker sentence** | Small stickers slap in between the words        | About, Work                             |
+| **Sheet over word**  | A paper sheet slides across giant type          | About, Contact                          |
+| **Act it out**       | The words do what they say                      | The three principles, Show & tell names |
+| **Sound word**       | A manga sound hits the screen for half a second | Work, Skills, stamps                    |
 
-### 4.6 What lives in the city
+### 4.4 The feel of the scroll
 
-| Group | Cast | Desktop / mobile |
-|---|---|---|
-| Rail | Butter-and-tangerine Hinata local, silver express, a small maintenance car | 2 trains + 1 / 1 |
-| Road | Boxy kei cars, taxis, kei trucks, city bus, delivery scooters | 18 / 6 |
-| **Jakarta cameos** | Orange bajaj, a food cart (*gerobak*), an ojek rider | 3 / 1 |
-| Sky | Bird flock, blimp with LED text, one plane towing a banner, koi streamers | 14 birds + 3 / 5 + 1 |
-| Water | Two boats, one ferry | 3 / 0 |
-| People | Simple peg figures at crossings and platforms, some with umbrellas | 40 / 10 |
-| Street | Vending machines, utility poles and wires, konbini, ramen stall, postbox, sakura and ginkgo trees | Merged per district |
-| Landmarks | Lattice tower, shrine and torii, five-storey pagoda, paper mountain, bay bridge | All |
-
-**Interactions, one per landmark:** train → horn and speed boost (existing) · billboard → next slide (existing) · tower → colour change · torii → petals · vending machine → drops a sticker · cat → follows the cursor. Tapping empty city does nothing.
+- **Glide:** mouse wheels on desktop get a light ease-out. Trackpads, touch, keyboard, links and reduced motion stay native. If wheels can't be told from trackpads reliably, the glide is dropped, not forced on everyone.
+- Nothing is ever blocked, snapped or taken over. The scroll bar stays honest.
+- **The sun is the one thing that never stops being on the page.** It carries you across every sleeve edge.
 
 ---
 
-## 5. Sections as stations
+## 5. About · 人
 
-Each station has the same skeleton, so the system is learnable:
+**One object: a train window.** Wide, rounded, with the evening going past in three flat layers. No carriage, no seats, no straps.
 
-**Arrive** (camera settles, station sign shows) → **Read** (paper sheet covers most of the city, city goes still) → **Depart** (sheet lifts, train leaves).
+| Beat | On screen                                                                                                                                                                                                                                                                      | Move             |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| 1    | 人 fills the paper. It is two strokes leaning on each other, and one stroke is the first thing to move                                                                                                                                                                         | Opener           |
+| 2    | **I make the interface and the thing behind it.** As wide as the screen                                                                                                                                                                                                        | Stretch          |
+| 3    | The marker word _hello!_ writes itself behind, very large. A taped sheet with your bio slides over it and stops                                                                                                                                                                | Sheet over word  |
+| 4    | _I'm Aditya_ [memoji] _a design engineer in Jakarta_ [sun] _, six years into React_ [atom]. Built only from facts already in your bio                                                                                                                                          | Sticker sentence |
+| 5    | **The window opens** out of a sticker, to the full width. Three platform signs pass, as at real Japanese stations: name in the middle, previous and next stop below. **Unzyp → 80&Company → Fast 8**, with your role and dates. The last one stops in the middle: you are here | Object           |
+| 6    | Three principles, one per screen height, each doing what it says                                                                                                                                                                                                               | Act it out       |
 
-### 01 · Shrine Hill (About)
+**The principles act themselves out**
 
-- **Arrival:** the train climbs out of the letters and passes through a row of torii. The frame-filling gate is the wipe into the section.
-- **Stage:** city view on the right, content sheet on the left.
-- **Content mapping**
+- **Keep screens obvious.** Everything else on the screen leaves until only these three words remain.
+- **Motion with a job.** _Motion_ slides in, and its push is what moves _with a job_ into place.
+- **Easy for the next person.** The line is handed from the left edge to the right, where the sun catches it.
 
-| Today | Becomes |
-|---|---|
-| Heading and bio | Main sheet, unchanged text |
-| Three principles | Three wooden plaques on a rack near the path |
-| Work history | **A mini line map**: Unzyp (Jakarta) → Fast 8 (Jakarta, current stop) with **80&Company (Kyoto)** as a branch line |
-| Memoji photo | Commuter pass: name, role, "valid from 2022" |
-| Sticker tray physics | Kept, smaller: "lost property" tray |
-| Off-screen links | Two vending machines: Letterboxd, Spotify |
-
-- **Why here:** the quietest place in the city suits the most personal section.
-- **Target length:** about 2.2 screens, down from about 2.8.
-
-### 02 · Print Alley (Show & tell)
-
-- **Arrival:** downhill into a narrow lane, lanterns lighting one after another as you scroll.
-- **Stage:** four shopfronts with noren curtains, one per study: Sun Club, Peel Here, Type Tray, Spring Study.
-- **Interaction:** the current drag/scroll rail stays. Opening a study parts the curtain, then shows the existing dialog.
-- **Copy:** "Small studies, made after hours." It already fits an evening alley. Do not change it.
-- **Target:** 1.4 screens.
-
-### 03 · The Crossing (Work): the peak
-
-- **Arrival:** the train passes **under** HIMAONE at sunset. Building screens switch on in sequence and the crowd crosses. This is the loudest moment after the hero.
-- **Stage:** six building screens show the six featured releases. Then the camera drops to the **station noticeboard**, which is your existing cork moodboard.
-- **Keep:** filters, tape, hover peek, stamping, Lucky dip.
-- **Change:** `Lucky dip` becomes a capsule machine beside the board. `gacha-pool.ts` already sorts projects into Design / Code / Product / Surprise, so reuse it.
-- **Rule:** screens use still covers and load one GIF or video at a time, only on hover or focus.
-- **Target:** 2.2 screens, down from about 2.7.
-
-### 04 · The Depot (Skills)
-
-- **Arrival:** the train goes in for maintenance. The shed roof lifts off like a doll's house.
-- **Stage:** four bays matching the four groups you already have. The current paper machines sit *inside* the bays.
-
-| Bay | Group | Machine |
-|---|---|---|
-| 1 | Build | Crane assembling a carriage from component blocks |
-| 2 | Motion | Existing sun-and-gears machine; its curve sliders drive the **real train's easing** |
-| 3 | Systems | Signal box: tokens as levers that recolour the carriage |
-| 4 | The rest | Tool wall and drawers |
-
-- **Payoff:** what you build in the Depot is the train that leaves it. The skills visibly change something.
-- **Target:** 2.5 screens, down from about 4. This is the longest section today and the best place to cut.
-
-### 05 · Signal Tower (Contact)
-
-- **Arrival:** night. The train stops at a plaza under the lit tower.
-- **Stage:** your airmail postcard at a red postbox. The tower is an antenna, so **contact means sending a signal**.
-- **Interaction:** `Copy email` stamps the postcard and sends a light pulse up the tower. The whole city blinks once in reply.
-- **Keep:** "Bring me the hard part.", the copy button, the reply-time promise.
-- **Target:** 1.3 screens.
-
-### ↺ · Terminus (Footer)
-
-- The camera pulls back to the hero's exact framing, now at night. Neon HIMAONE, lit windows, last train crossing.
-- The sticker footer sits below on cobalt. `Back to the top` becomes **"First train 始発 ↑"**: clouds close, the sun rises, and you are at the start. **The page is a loop, like the track.**
-- One large name only: when neon HIMAONE is in view, hold back the footer's marker wordmark until the city has scrolled away.
-
-### Optional layer: stamp rally
-
-Japanese stations offer collectable stamps, and your Work board already has a stamp mechanic. Give each station one stamp. Six stamps unlock a downloadable Sunnyside sticker sheet. Stored in `localStorage`, never required, never shown as a pop-up.
+Home, practice, Letterboxd and Spotify are a short plain list on the sheet.
+**Best moment:** Fuji passes in the window, with the sun beside it.
+**Removed:** falling stickers, sticker tray, sideways track, train interior, scrolling word strip.
 
 ---
 
-## 6. How scenes connect
+## 6. Show & tell · 試作
 
-| Seam | Wipe | Carries across |
-|---|---|---|
-| Clouds → 00 | Clouds part | Sun mark |
-| 00 → 01 | Train doors, then torii pass | Train, west track |
-| 01 → 02 | Leaves turn into paper scraps, then posters | Falling particles |
-| 02 → 03 | Tunnel under HIMAONE | Lantern glow becomes screen glow |
-| 03 → 04 | Follow one carriage into the shed | The carriage |
-| 04 → 05 | Shed doors open to night | The repaired train |
-| 05 → ↺ | Tower pulse, camera pulls back | Light |
-| ↺ → 00 | Clouds close and reopen | Sun mark |
-
-**Four continuity threads:** the track is always in frame during transit · the sky never cuts, only blends · the paper sheet always enters from the same edge · the header line map always shows where you are.
-
-**Pacing**
+**One object: a print, lit by the sun.** Night blue, nothing else.
 
 ```text
- energy
-  █ clouds/city                 █ crossing                █ night pull-back
-  █ ▆ signs                     █ ▆                       █
-  █ █ ▅ board         ▄ alley   █ █         ▅ depot       █
-  █ █ █ ▂ shrine ▂ ▂  █ ▃       █ █ ▃ board █ ▃     ▄ tower
- ─────────────────────────────────────────────────────────────→
+ ┌──┬───────────────────────────────────────┐
+ │▓▓│  S U N  C L U B            ╭───────╮  │
+ │試│  P E E L  H E R E  ○○○     │ print │  │
+ │作│  T Y P E  T R A Y  ○○○     │  lit  │  │
+ │▲▲│  S P R I N G  S T U D Y ○  ╰───────╯  │
+ └──┴───────────────────────────────────────┘
 ```
 
-**Length budget:** hero 3.5 + transits 3.5 (five at 0.7) + stations 9.6 + terminus 1.2 = **17.8 screens**, against about 14.4 today. Do not go over 18. If it drags, shorten transits first.
+- Four names, each as large as the width allows. Three are outlines; the one in focus is filled.
+- The print is seen **through the sun's circle of light**. Between studies the circle closes to a point, hops to the next name and opens again.
+- **Each name acts out its study:** the U of _Sun_ is a sunrise · _Peel_ curls at a corner · every letter of _Type Tray_ sits at a different weight · _Spring_ bounces with the study's own three curves.
+- Pointing at a name brings it into focus early. Clicking opens the study in a sheet with an obi, palette switcher included.
+
+**Your line does the talking:** _Small studies, made after hours._
+**Kept:** the four prints and their notes. **Removed:** shopfronts, curtains, signs, wires.
 
 ---
 
-## 7. Design system upgrade
+## 7. Work · 作品
 
-### 7.1 Principles: what changes in `design.md`
+The peak, and the only 3D below the hero.
 
-| Current rule | Proposed |
-|---|---|
-| Paper is the room | **Paper is the city.** Sheets, signs, buildings and tickets are the same material |
-| One loud field at a time | Keep. In practice: loud city *or* loud content, never both |
-| Motion earns its place / no perpetual motion | Keep, with one exception: the city may idle in the hero and transits. It stops while reading and has a pause button |
-| Edges feel printed, not floating | Keep, and apply it to the header, which currently uses liquid glass |
-| *(new)* | **Wayfinding first.** Every sign must also help you navigate or tell you something true |
+### 7.1 The stage
 
-### 7.2 Colour
+Cobalt silence, the sun drops like a coin, **ピッ**, and the machines light up.
 
-All current tokens stay. Add only what day and night need:
+- **Two machines in full 3D.** They are the only things with light on them.
+- **Behind them, one giant line of type,** partly hidden by the machines. It starts as _Work that shipped._ When you point at a CD, **it becomes that project's name**. Turn a gachapon and it becomes ガチャ.
+- **The konbini is only a hint:** an awning, a lit window and a kerb in two tints of cobalt, all 2D SVG, no ink lines.
 
-| Token | Value | Use |
-|---|---|---|
-| `--night` | `#14163a` | Night sky, night sheets |
-| `--sky-dawn-hi` | `#6f86f0` | Dawn sky, top |
-| `--sky-dawn-lo` | `#ffd9b8` | Dawn sky, horizon |
-| `--lamp` | `= butter #ffd23f` | Windows, neon, LED |
-| `--gate` | `= tangerine #ff6a2b` | Torii, tower, trains |
+| Scroll     | View                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 to 0.7   | Opener and silence                                                                                                                      |
+| 0.7 to 1.1 | Both machines. _Sixteen releases_ [CD] _in one machine. Twenty-seven systems_ [capsule] _in four more._ The numbers come from your data |
+| 1.1 to 2.1 | The CD shelves fill the screen, so every thumbnail can be read                                                                          |
+| 2.1 to 3.1 | Across to the gachapon                                                                                                                  |
+| 3.1 to 3.8 | Back out, lights dim, the next tab appears                                                                                              |
 
-| Pair | Contrast | Use for text? |
-|---|---|---|
-| Paper Hi on night | 16.75 | Yes |
-| Butter on ink (LED) | 11.84 | Yes |
-| Ink on dawn horizon | 12.92 | Yes |
-| Paper Hi on mat cobalt `#2b3da8` | 8.65 | Yes |
-| Ink on tangerine | 5.98 | Yes |
-| Paper Hi on dawn sky top | 3.18 | Large text only |
-| Paper Hi on tangerine | 2.75 | **No.** Use ink on orange signs |
+### 7.2 HIMA DISC, the vending machine
 
-Text over the moving city always sits on a sheet or sign, never on the bare scene.
+**Size:** 1185 × 1830 × 741 mm, the listed size of one large Japanese can machine. The page it came from is no longer online, so it gets checked against photos.
 
-### 7.3 Type
-
-- Syne, Geist, Geist Mono and the marker script keep their jobs.
-- Add one Japanese display face, **Dela Gothic One** as first choice, since its weight sits well beside Syne. Self-host a subset with only the characters in §8. Target under 15 KB. Confirm licence and glyphs before subsetting.
-- Japanese text is always secondary, with `lang="ja"`, and never the only label.
-
-### 7.4 New components
-
-| Component | Job | Replaces |
-|---|---|---|
-| `StationSign` | Section header: number, name, kana, previous/next stop | `SectionHead` |
-| `LineMap` | Six stops and a moving train; click to travel | `ChapterRail` |
-| `DeparturesBoard` | Hero navigation | new |
-| `PaperSheet` | The one content surface, day and night variants | assorted panels |
-| `Ticket` | Buttons and CTAs with a punched edge | mixed button styles |
-| `LedTicker` | Short status text | marquee |
-| `Plaque`, `CommuterPass`, `StampMark` | Small content objects | assorted cards |
-
-**Header:** the notch island stays but becomes a paper station sign: sun mark, current stop, `Say hi`. During transit it reads "Next: Work".
-
-### 7.5 Brand assets
-
-- **Primary:** sun sticker and marker wordmark, unchanged.
-- **Secondary (new):** line badge, a sun with `H 00` on a rounded square. Draw it from the sun mark and **do not copy real railway number plates or logos**.
-- **Lockup (new):** `sunnyside · ひなた`, for signs and social only.
-- **Pattern (new):** the ∞ track as a repeating line, for OG images and the 404 page.
-- **404 page:** "Lost property 落とし物. This stop isn't on the line."
-
----
-
-## 8. Signage and copy deck
-
-Real copy only. No fake stats, clients or reviews on billboards.
-
-| Where | Text |
-|---|---|
-| Hero sign 1 | **INTERFACES** / that stay obvious |
-| Hero sign 2 | **DESIGN SYSTEMS** / teams can maintain |
-| Hero sign 3 | **MOTION** / with a job |
-| LED tower (I) | ヒマワン · HIMAONE · DESIGN ENGINEER |
-| Blimp | OPEN TO GOOD PROBLEMS |
-| Plane banner | say hi |
-| Konbini | HIMA MART · open 24h, sleeps sometimes |
-| Ramen stall | `npm run ramen` |
-| Construction hoarding | `// TODO: more city` |
-| Bus side | JAKARTA ⇄ HINATA · about 5,790 km |
-| Train destination | LOCAL 各駅停車 · ABOUT → CONTACT |
-| Platform voice line | Next stop: Work. Doors open on the deploy side. |
-| Traffic sign | SLOW · reflow ahead |
-| Vending machine | Coffee · Tea · Types |
-| Tower, at contact | SIGNAL: STRONG |
-
-**Japanese used**
-
-| Text | Reading | Meaning | Place |
-|---|---|---|---|
-| 日向 / ひなた | hinata | Sunny place | City, station 00 |
-| ヒマワン | himawan | Your name | Letter I, brand lockup |
-| 出発 | shuppatsu | Departures | Board |
-| 参道 | sandō | Shrine approach | 01 |
-| 横丁 | yokochō | Side alley | 02 |
-| 交差点 | kōsaten | Crossing | 03 |
-| 車両基地 | sharyō kichi | Rail depot | 04 |
-| 終点 | shūten | Terminus | 05 |
-| 始発 | shihatsu | First train | Back to top |
-| 各駅停車 | kakueki teisha | Local train | Train |
-| 落とし物 | otoshimono | Lost property | 404 |
-
-- Ask a native reader to check this list before launch.
-- Write your name in katakana, not kanji: 暇 is also read *hima* and means "idle".
-- **Respect rule:** no ads, logos or jokes on the shrine or torii.
-
----
-
-## 9. Engineering
-
-### 9.1 Architecture
-
-```mermaid
-flowchart LR
-  S[Native scroll] --> J[journey store<br/>progress, stop, beat]
-  J --> C[Camera rig]
-  J --> T[Time of day]
-  J --> D[District loader]
-  J --> H[Header, LineMap]
-  C --> R[Single fixed canvas]
-  T --> R
-  D --> R
-  T --> V[CSS sky variables]
-  P[HTML sections] --> J
+```text
+ ┌────────────────────────────┐  0
+ │  HIMA DISC   ☀   作品       │      lit header
+ ├────────────────────────────┤  130
+ │ ┌────┐ ┌────┐ ┌────┐ ┌────┐ │
+ │ │帯▓▓│ │帯▓▓│ │帯▓▓│ │帯▓▓│ │      16 CDs behind one pane
+ │ └────┘ └────┘ └────┘ └────┘ │
+ │  A1 ●   A2 ●   A3 ●   A4 ●  │      price and lit button under each
+ │   … B … C … D …             │
+ ├──────────────────┬─────────┤  1110
+ │  poster:         │ 7 7 7 7 │      display, coin slot,
+ │  こんばんは ☀     │ (●) ▭   │      return lever, card reader
+ ├──────────────────┴─────────┤  1350
+ │  ┌──────────────────────┐  │
+ │  │  取出口   push         │  │      hinged flap
+ │  └──────────────────────┘  │
+ └────────────────────────────┘  1830  kick plate, four feet
 ```
 
-- **One fixed canvas** behind the page, `z-index: 0`, transparent. The sky is CSS, so it works with no WebGL.
-- **HTML sections scroll normally on top.** Transits are empty spacer blocks that let the city show.
-- **Stay with plain Three.js**, as today. `@react-three/fiber` is installed, but converting the working rail and mesh code brings no visual gain.
-- **Camera:** swap the orthographic camera for a **long-lens perspective camera** (about 14° field of view, far away). It still looks isometric when wide, but can fly through clouds and gates with real parallax. Prototype this first.
-- **No smooth-scroll library.** Damp the camera, not the page.
+**Real parts we model:** rounded steel body with a door gap and hinges, clear front pane with one soft reflection, shelf strip lights, a pusher behind each CD, buttons that light, a coin slot with a return lever, a flap that swings, a kick plate with a vent, the maker's plate, and one crooked sticker.
 
-### 9.2 Files
+**The CD** is a real [jewel case](https://discodiscdoll.art/guides/cd-cover-size), 142 × 125 × 10 mm, shown about 1.6 times larger in the machine so its picture reads.
+
+- **Cover:** the whole 16:10 thumbnail, uncropped, on top; the title in Syne below.
+- **Obi:** genre word, shelf code, year, pattern. Its colour follows the genre.
+- **Case:** clear plastic with a black tray edge and a small light along the spine.
+- Projects without a picture use the generated cover you already have.
+
+**Buying a CD**
+
+| Step  | You                         | The machine                                                                                                 |
+| ----- | --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Look  | Point at one                | Its light warms, the CD leans out, the display shows name and year                                          |
+| Press | Click it or its button      | The button clicks in. The sun drops into the coin slot                                                      |
+| Drop  | Watch                       | The pusher slides the CD off the shelf. It tips, falls behind the glass and lands. The view follows it down |
+| Take  | Push the flap               | It swings in, and the CD comes up to your hand                                                              |
+| Open  | It opens itself, or drag it | **The obi slides off, the case swings open**                                                                |
+
+**The pop-up is the open case**
+
+```text
+ ┌─────┬─────────────────────┬─────────────────────┐
+ │ obi │  booklet            │   ◜ the disc ◝      │
+ │ 道  │  thumbnail, large   │   title and year    │
+ │ 具  │  description        │   ◟ spins slowly ◞  │
+ │ A1  │  your role          │  1 highlight        │
+ │ 2026│  stack              │  2 highlight        │
+ │ ▲▲▲ │                     │  3 highlight        │
+ └─────┴─────────────────────┴─────────────────────┘
+   Read the notes →    Visit ↗         ‹ A4   A2 ›
+```
+
+Highlights are the tracklist. Everything is real project data.
+
+**You can see the sounds.** The page is silent by default, so the machine speaks the way manga does: **ピッ** at the button, **チャリン** for the coin, **ガタン!** when it lands. Each is one huge word that hits the wall behind the machine and is gone in half a second.
+
+**Kept from today:** arrow keys, pressing twice to skip the drop, a first CD already waiting in the flap, the lucky number, and names in the email.
+
+### 7.3 HIMA CAPSULE, the gachapon
+
+**Size:** four machines, two by two. One real [Gashapon unit](https://www.ebay.co.uk/itm/145969554441) is about 270 wide × 570 high × 430 mm deep, and a stacked pair on its stand is about 1300 mm high.
+
+**Real parts we model:** clear box with rounded corners, a pile of two-colour capsules, a printed display card, a chunky round handle with a grip bar, a coin slot with a price plate, an outlet to one side with a clear door, a lock, a metal stand.
+
+**One series per machine, as in real life.** Your 27 systems split by their own materials:
+
+| Machine                  | Card           | Systems                                                                                                 |
+| ------------------------ | -------------- | ------------------------------------------------------------------------------------------------------- |
+| **Glass** ガラス         | Sky, Ring      | Reachable, Gloaming, Mullion, Halation, Wildflower Wind, Ledger, Clearing, Cove, Vitrine, Meniscus (10) |
+| **Paper** 紙             | Tangerine, Ray | Sunnyside, Serenica, Daybook, Arête, Vesper, Hachure, Riso Co., Huginn Studio (8)                       |
+| **Street** 街            | Butter, Check  | Setout, Causeway, Manifest, Bluewater Freight, Jakarta (5)                                              |
+| **Stone & linen** 石と布 | Mint, Sun wave | Quieta, Tavola, Porphyry, Strand (4)                                                                    |
+
+A new system joins a series from its material; if none fits, it goes to Paper until you choose.
+
+**Turning it**
+
+1. **Turn the handle.** Drag it round, or click, or press Enter. It resists, clicks at each quarter, and the pile shifts.
+2. **One full turn, one capsule.** It drops down the chute and rocks behind the clear door.
+3. **Take it.** It comes to your hand. The halves twist apart.
+4. **The pop-up** is the folded paper slip found in real capsules: cover, tagline, palette, tags, _Open the case_, and small outlines of the rest of the series, coloured in as you find them.
+
+**ガチャ ガチャ** fills the wall while you crank, letter by letter with the handle. **ポン!** when it drops. That is where the word _gachapon_ comes from, so visitors learn it by doing it.
+
+Random with no repeats inside each series. A **collection card** lists all 27 as links from the start, so nobody has to play.
+
+---
+
+## 8. Skills · 弁当
+
+**One object: a bento box.** Straight from above, on flat butter. No table, no room, nothing else.
+
+**What I reach for**, with chopsticks.
+
+1. **Closed.** Clear lid, cobalt obi across the middle: 弁当, A-04. The heading sits above.
+2. **Scroll: the obi pulls away.** **パカッ.** The lid pops and slides off.
+3. **Open.** Four compartments, one per skill group. The sun drops in as **a fried egg, sunny side up**. That is your brand name on a plate.
+
+| Compartment  | Group        | Food                                                                      | Tools                                                  |
+| ------------ | ------------ | ------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Large, left  | **Build**    | Five rice balls, the staple                                               | React, Next.js, TypeScript, Tailwind CSS, Node.js      |
+| Top right    | **Systems**  | Four identical sushi rolls, each cut the same                             | Design systems, Accessibility, Performance, Playwright |
+| Middle right | **Motion**   | Four octopus sausages. They wiggle                                        | Motion, GSAP, CSS transitions, WAAPI                   |
+| Bottom       | **The rest** | Six small sides: pickles, edamame, tomato, broccoli, lotus root, omelette | Figma, Git, Cloudflare, PostgreSQL, Vitest, Go         |
+
+- **The type plays along.** As you scroll, the group in focus has its name set huge behind the box, _Build_, _Systems_, _Motion_, _The rest_, and the box turns a few degrees towards that compartment.
+- **Every tool wears a paper flag** on a toothpick, as in a Japanese kids' lunch, so all 19 names are readable without pointing.
+- **Chopsticks follow the pointer.** Point at a piece and they lift it, and the group's sentence shows on the card beside the box. On a phone, tap.
+- **Eat it:** a click gives a small bite and a 済 stamp on the flag. It comes back. The section closes on **ごちそうさま**, what you say after a meal.
+
+**Look:** cut-paper food with ink edges and flat shading, realistic shapes and proportions, sheen only on the lid.
+**Removed:** the machine cutaway, chute, blueprint, all four old drawings, spring buttons.
+
+---
+
+## 9. Contact · 便り
+
+**One object: a postcard.** The emptiest sleeve on the page: flat pink, huge words, one card.
+
+1. 便り, _a letter_, becomes the obi while the sleeve slides up. This sleeve is not pinned.
+2. **Bring me the hard part.** Set as wide as the screen. _hard part_ is heavier than the rest: it drops, lands, and the line above it jumps.
+3. A real Japanese postcard slides over the words and stops: portrait, 100 × 148 mm, red boxes for the postcode, vertical guide lines. The sun is its stamp. The message is already started with the CDs and capsules you took.
+
+- **Email me** and **Copy email** stay the two actions. Copying thumps a postmark over the stamp: **ペタッ**.
+- The reply promise stays in your words: _usually within a day or two_.
+- Socials and résumé are one line of plain links.
+
+**Removed:** the postbox, can, counter, airmail border and radio.
+
+---
+
+## 10. Back cover · 朝
+
+The last sleeve is turned over, so you see **the back of the record**. Cobalt, as you like it, with everything redrawn.
+
+```text
+ ┌────┬────────────────────────────────────────────────┐
+ │ 朝 │  Side A                          ☀ rising      │
+ │    │  1  About ............ 18:10     behind the    │
+ │    │  2  Show & tell ...... 20:30     record        │
+ │    │  3  Work ............. 00:00                   │
+ │    │  4  Skills ........... 02:00   ◜  record ◝     │
+ │    │  5  Contact .......... 04:50   ◟ half out ◞    │
+ │    │                                                │
+ │    │  h i m a o n e   (marker script, full width)   │
+ │ ≋≋ │  credits · email · socials · Jakarta GMT+7     │
+ └────┴────────────────────────────────────────────────┘
+                 ( Play side A again ↺ )
+```
+
+- **It opens like the others:** 朝, morning, fills the screen and becomes the last obi.
+- **The tracklist is the site map**, with real links.
+- **A record slides half out** of the sleeve as you arrive. Its label is the sun, so this is the sunrise.
+- **What you took** is stuck on as die-cut stickers beside the usual ones, and they can still be dragged.
+- **Play side A again** closes the clouds and returns to the morning city.
+- Kept from the footer you like, because it is Sunnyside itself: the cobalt field, the marker wordmark and the draggable stickers.
+- **Removed:** the separate morning strip, so there is nothing between Contact and the footer.
+
+---
+
+## 11. Phones, keyboard, reduced motion
+
+| Case                   | What they get                                                                                                                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Phone**              | The same openers: the word fills the width, then becomes a band across the top. Titles stretch on two or three lines. CD shelves at 4 × 4 with tap targets of 44px or more. The bento turns portrait |
+| **Keyboard**           | Names, CDs, handles and food are real buttons in real lists, in reading order. Pop-ups return focus. Tabbing never lands on something that hasn't appeared yet                                       |
+| **Screen reader**      | Hears your English headings once, whole. Giant words, sound words and split letters are hidden from it                                                                                               |
+| **Reduced motion**     | Obi and title already in place, no pinning, no glide, no sound words. Sentences are fully inked. The bento is open                                                                                   |
+| **No WebGL**           | Both machines drawn in SVG, front on, with the same buttons and pop-ups. Built first                                                                                                                 |
+| **Search and sharing** | Every word is real text in the server's HTML, never drawn on a canvas                                                                                                                                |
+
+---
+
+## 12. Engineering
+
+### Structure
 
 ```text
 features/landing-page/
-  city/
-    city-canvas.tsx          client shell, lazy import, poster fallback
-    engine/                  renderer, camera-rig, time-of-day, quality, picking
-    kit/                     materials, box, edges, letters, trees, signs (from paper-city-scene.ts)
-    rail/                    path maths, track mesh, trains (keep logic, new waypoints)
-    traffic/                 instanced cars, people, birds
-    districts/               hinata, shrine, alley, crossing, depot, tower
-    signage/                 canvas textures, font loading
-  journey/
-    stops.ts                 single source of truth
-    journey-store.ts         scroll → state, no React re-render per frame
-  studio/                    existing sections, restyled as stations
+  obi/       the theme: Obi, Sleeve, Tab, Sheet, Hanko, Flag, patterns, tokens
+    type/    the seven type moves
+  hero/      unchanged
+  window/    About
+  studies/   Show & tell
+  machines/  Work: logic, SVG fallback, pop-ups, backdrop
+    model/   3D: disc machine, capsule machine, light, camera
+  bento/     Skills
+  letter/    Contact
+  back-cover/ Footer
 ```
 
-`paper-city-scene.ts` is 2,982 lines in one function. **Split it with no visual change before adding anything.**
+### Motion
 
-```ts
-// journey/stops.ts: header, line map, board, camera and sky all read this
-export type Stop = {
-  id: ChapterId                    // reuse the ids and hashes you have
-  code: `H ${string}`
-  name: string
-  ja: { text: string; reading: string }
-  railS: number                    // 0..1 along the ∞ track
-  camera: {
-    target: Vec3; azimuth: number; elevation: number; distance: number; fov: number
-  }
-  mobileCamera?: Partial<Stop['camera']>
-  time: number                     // 0 dawn → 1 night
-  sheet: 'left' | 'right' | 'full'
-  district: () => Promise<DistrictModule>
-}
-```
+- **One progress number per sleeve** drives everything, as today, written only to the elements that need it. That was one of the fixes that made today's Work section smooth.
+- **The stretch** changes font weight, which makes the browser lay the line out again. So the line's final width is reserved, it is isolated from the page, and at most two lines stretch at once.
+- **Giant words** move with transforms only, as pre-drawn shapes: nine characters in all, so no large font has to load for them.
+- The browser's own scroll animations now work in the current [Chrome, Safari and Firefox](https://swrice.com/css-scroll-driven-animations/), but Firefox only since October. They are used for small one-way reveals, where doing nothing is a fine fallback.
+- Lenis is already installed and unused. It provides the glide, or is removed if we drop it.
 
-### 9.3 Performance budget
+### Work in 3D
 
-| Metric | Today | Desktop target | Mobile target |
-|---|---|---|---|
-| Draw calls per frame | ~1,590 avg | **≤ 250** | ≤ 120 |
-| Vertices submitted per frame | ~300k | ≤ 350k | ≤ 120k |
-| 3D JS transferred | ~163 KB main chunk | ≤ 200 KB core, ≤ 25 KB per district | Same |
-| Largest text visible | No visible hero headline | ≤ 1.8 s | ≤ 2.5 s |
-| Layout shift | To record | ≤ 0.02 | ≤ 0.02 |
-| Frame rate | 60 on your Mac | 60 | ≥ 45 on a mid-range Android |
+- **One small canvas with a clear background.** The giant type and the konbini hint sit behind it as ordinary HTML and SVG. It draws only while in view, and only when something changes.
+- **Studio lighting, not city lighting:** one key light, a soft fill, glow from the shelves. Rounded edges, matte paint, one clear plastic.
+- Covers are packed into a single image. Five of them are GIFs today, so each gets a still frame.
+- HTML buttons sit on the projected position of every CD, handle and flap, as the hero's departures board does now.
+- The buying and drawing logic is already written and tested without 3D. It carries over, with one series per machine added.
 
-"Today" is measured on your MacBook at DPR 2. Phones have not been measured yet.
+### Limits
 
-**How to get there, in order of gain**
+| Thing                                      | Limit                                            |
+| ------------------------------------------ | ------------------------------------------------ |
+| Pinned scenes on the page                  | 5, the hero included                             |
+| Moves playing at once                      | 1, plus the sun                                  |
+| Both machines                              | 45,000 triangles and 25 draw calls               |
+| Cover image                                | One 2048px sheet                                 |
+| Late frames while scrolling, on a calm Mac | Under 2%, compared with the hero in the same run |
+| Press to CD in the flap                    | 1.2 s                                            |
+| Layout shift                               | 0                                                |
+| Page background visible between sections   | Never                                            |
 
-1. **Merge static geometry per district** into one mesh with vertex colours.
-2. **Merge edge lines** the same way: one `LineSegments` per district.
-3. **Instance** cars, people, trees, windows, poles, birds and cloud puffs.
-4. **Stop re-rendering static shadows.** Bake once per district; give moving things simple blob shadows.
-5. **Put all signs in one or two texture atlases.**
-6. **Stop the loop** while a sheet covers the city, when the tab is hidden, or when paused.
-7. **Adapt quality:** start at DPR 1.5, move within 1 to 2 by measured frame time.
-8. **Night without bloom:** lit windows are a vertex attribute and one uniform; glows are flat sprites.
+### Removed when its replacement is approved
 
-**About a PageSpeed 100:** a scene this size makes 100 on mobile unlikely if 3D starts during the test. The honest route is a fast HTML-and-poster first view, with 3D starting on idle. Do not detect Lighthouse and serve it something else: the unused `LandingGate` does this, and it would give you a score no visitor gets.
-
-### 9.4 Fallbacks
-
-| Case | Behaviour |
-|---|---|
-| No WebGL, or context lost | Six static posters, one per stop, with the same HTML |
-| Reduced motion | No ride. Stills cross-fade per stop, clouds already open |
-| Data saver or low memory | Posters only, with a "Load the 3D city" button |
-| Deep link such as `/#work` | Camera starts at that stop, no intro |
-| Clicking a far stop | Cloud wipe of 1.2 s at most, never a long flight |
+- `carriage/`, `works/`, `post/`, `night/join*`, and the old `mart/` scene and packets
+- `studio/`: `about`, `showcase`, `projects`, `skills`, `contact`, `gravity/`, `diorama/`, `journey/`, `hero/`, `hero-city/`, and helpers nothing else uses
+- The alley shopfronts and curtains. The four study prints stay
+- **Kept because other pages use them:** `doodles`, `script-word`, and `GeneratedCover` (used by `/projects`), which moves out of `work-gallery/` first
 
 ---
 
-## 10. Mobile, accessibility, SEO
+## 13. Build order
 
-**Mobile**
-- Hero framed for portrait: HIMAONE stacks as **HIMA / ONE**, tower behind, train in front.
-- The city shows in the hero, transits and terminus. Station content is full-width paper.
-- Load only the current and next district.
-- Use `svh` units so the iOS address bar does not make the camera jump.
+Each step ends with something to look at. **Bold** steps wait for your yes.
 
-**Accessibility**
-- A visible **Pause city** button. Movement that starts by itself and lasts over 5 seconds needs one (WCAG 2.2.2).
-- Keep "Skip to content" and add "Skip the ride" in the hero.
-- Canvas is `aria-hidden`; one text description covers the city. Every clickable building has an HTML equivalent.
-- No rapid flicker on neon. Sound is off by default, if used at all.
+| #   | Step                                                                                                                         | What you see                       |
+| --- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 0   | Save today's version on a new branch, as a point to return to                                                                | Nothing changes                    |
+| 1   | **Theme and type kit:** obi, sleeves, tabs, sheets, and all seven type moves on one test page you can scroll                 | The theme in motion                |
+| 2   | **The page in type only:** real openers, titles, sleeves and glide on the real page, with plain blocks where objects will be | The rhythm from hero to back cover |
+| 3   | **Machine look test:** the CD machine in 3D, one view, one CD you can buy                                                    | Is this the machine?               |
+| 4   | **Gachapon look test:** one unit in 3D, one handle you can turn                                                              | Is this the gachapon?              |
+| 5   | Work complete: backdrop type, sound words, camera, all CDs, four series, pop-ups                                             | The peak                           |
+| 6   | Bento                                                                                                                        | Skills                             |
+| 7   | Window and platform signs, studies                                                                                           | About, Show & tell                 |
+| 8   | Postcard, back cover                                                                                                         | The ending                         |
+| 9   | Remove old code, tests, real phones, Safari and Firefox                                                                      | Ready to ship                      |
 
-**SEO**
-- All section text stays in the server HTML, as now.
-- One visible `h1` with your name and role.
-- New OG image: HIMAONE city at sunrise.
+Step 2 matters most: **if the page isn't already good with only type and colour, objects won't save it.**
 
----
-
-## 11. Build order
-
-Each phase ships as its own `git am` patch and leaves the site deployable.
-
-| Phase | Build | Done when |
-|---|---|---|
-| **0. Baseline** | Fill `perf-baseline.md`, fix stale e2e selectors, split the scene file | Hero looks identical; numbers recorded |
-| **1. Budget** | Merge, instance, bake shadows, adaptive quality | **Current city at ≤ 250 draw calls** |
-| **2. Greybox ride** | `stops.ts`, journey store, new camera, full ∞ track, plain boxes for districts, empty sheets | You can scroll 00 → 05 → 00 and it *feels* right in grey |
-| **3. Hero** | HIMAONE letters, tower, torii, cloud intro, signs, departures board, traffic | Legibility test passes; clouds open in 2.4 s; the board works by keyboard |
-| **4. System** | Tokens, `StationSign`, `LineMap`, `PaperSheet`, `Ticket`, header | `/sunnyside` specimen and `design.md` updated |
-| **5. West loop** | Shrine Hill, Print Alley | About and Show & tell content complete |
-| **6. East loop** | Crossing, Depot, Tower | Work, Skills and Contact complete |
-| **7. Terminus** | Night city, loop, stamp rally, 404, OG image | Bottom-to-top loop has no visible cut |
-| **8. Finish** | Real-phone testing, copy check, delete dead code | Budgets in §9.3 met |
-
-**Two gates**
-- **After Phase 1:** if draw calls are not under 250, do not add city.
-- **After Phase 2:** judge the ride in greybox. Camera problems are cheap here and expensive after Phase 5.
-
-**Smallest version worth launching:** Phases 0 to 4, plus sky changes behind the existing sections. That already gives you the new hero, the brand and one connected page.
+**Tests:** no gap at any scroll position · every heading reads as one whole sentence to a screen reader · every project and system reachable by keyboard · no repeats within a series · header links land after the opener · contrast of every pair in `design.md` · nothing overflows at 320, 390, 820 and 1440px, at the widest stretch.
 
 ---
 
-## 12. Risks
+## 14. Risks
 
-| Risk | Plan |
-|---|---|
-| Scope: six districts is a lot of modelling | One shared kit, about 25 parts recombined. Launch the small version first |
-| Looks like a generic "Tokyo" template | Your palette, paper look, name, Kyoto job and Jakarta details. **No cyberpunk neon rain** |
-| The page feels slow to use | Express links, skip buttons, 18-screen limit |
-| City distracts from the work | Rule 4: the city goes still while reading |
-| Real landmarks and rail brands | Design your own tower called **Signal Tower**, inspired by the lattice shape. Avoid real names, logos and liveries. Check rights if you ever sell anything using it |
-| iOS memory limits | Two districts maximum in memory, smaller textures, posters as backup |
+| Risk                                    | Answer                                                                                                                                            |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Five openers get repetitive             | Same move, different word, colour, count of strokes and speed. It gets quicker each time, as jo-ha-kyū asks, and Contact's plays during the slide |
+| Visitors in a hurry wait for type       | Header links skip openers. Nothing is timed: scroll faster and it plays faster                                                                    |
+| Visitors can't read the Japanese        | Every word is explained by the English title that follows within half a screen                                                                    |
+| Big type breaks on phones or long words | Sizes come from the measured widest weight. The longest title is checked at 320px                                                                 |
+| Realistic and stylised pull apart       | Real shape, Sunnyside paint. Steps 3 and 4 settle this before the rest is built                                                                   |
+| Machines look pasted on                 | They cast a flat shadow on the backdrop and hide part of the giant type                                                                           |
+| Glide feels wrong to someone            | Wheels only, short, and easy to remove                                                                                                            |
+| Sound words look like a joke            | One at a time, half a second, only when you did something                                                                                         |
+| Japanese used wrongly                   | Few words, all listed in `design.md`, checked by a native reader                                                                                  |
 
 ---
 
-## 13. Decisions for you
+## 15. Your calls
 
-The plan works with the defaults. Change any you disagree with.
+Each has a default, so work can start without them.
 
-| # | Question | Default |
-|---|---|---|
-| 1 | Navigation scene | Departures board |
-| 2 | Time of day | Sunrise → night with scroll, not the visitor's real clock |
-| 3 | Clouds intro | Full once per session, short after |
-| 4 | Jakarta cameos | Yes, small ones |
-| 5 | Old hero word INTERFACES | Moves to hero sign 1 |
-| 6 | Sound (station melody) | Not in the first release |
-| 7 | Launch scope | Small version first (Phases 0–4), then districts |
+| #   | Question                                                                                              | Default                                |
+| --- | ----------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1   | The six opener words: 人 · 試作 · 作品 · 弁当 · 便り · 朝                                             | As listed, once a native reader agrees |
+| 2   | The four gachapon series and what is in them                                                          | As listed in 7.3                       |
+| 3   | Sound words when sound is off?                                                                        | Yes. When sound is on, both            |
+| 4   | Delete the unused files of the earliest train-ride city, still uncommitted in `city/` and `journey/`? | Leave them until you say               |
 
-**Next step:** Phase 0 and Phase 1, then the greybox ride.
+### Sources
+
+**Sites:** linked in section 2, with their descriptions from [Inspora](https://www.inspora.design/websites). KODE Immersive waits behind an enter screen, Design Canada was down, and Impossible Foods and RSquad gave no usable recording, so nothing here is based on them.
+**Type and pacing:** [Syne](https://fonts.google.com/specimen/Syne) · [Jo-ha-kyū](https://en.wikipedia.org/wiki/Jo-ha-ky%C5%AB) · [Ma as timing](https://www.jculturesydney.com/post/ma-the-space-you-don-t-fill) · [large and small in Japanese type videos](https://zuariya.com/) · [setting vertical text on the web](https://www.w3.org/International/articles/vertical-text/) · [Grids at Awwwards](https://www.awwwards.com/grids-by-obys-wins-site-of-the-month-september-2021.html)
+**Objects:** [what an obi is](https://kaishu-vinyl.com/blogs/guides/what-is-an-obi-strip) · [CD case sizes](https://discodiscdoll.art/guides/cd-cover-size) · [Japanese vending machines](https://beyondnippon.com/the-ultimate-guide-how-to-use-japanese-vending-machines-like-a-local/) · [how a gachapon turns and drops](https://ameblo.jp/kalzatech/entry-12004666111.html)
+
+The machine sizes come from sellers' listings and a second-hand figure, and are used for proportion only. Platform signs, postcards and sound words are from general knowledge, so real photos and a native reader check them before drawing. Browser support comes from blogs, not from the browser makers.
