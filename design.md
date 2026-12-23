@@ -133,6 +133,27 @@ skips it, along with the pinned ride.
 - Every static part goes through `ModelKit` and merges into one mesh. Do not add a
   `THREE.Mesh` per object. A frame is about 19 draw calls.
 
+### Next: the city from the machine factory
+
+> **Status:** direction approved 24 December 2026, **not built**. Everything above
+> describes the hero as it is today. The full plan is
+> [`plan.md`, section 16](./plan.md#16-the-hero-joins-the-record--街); when it ships,
+> this part replaces the Colour table and the "Keep it calm" paragraph above.
+
+The city and its controls take the shape, paint and bands of HIMA DISC and HIMA
+CAPSULE, so the hero is sleeve A-00 of the same record.
+
+| Rule               | Value                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| **Shape**          | Rounded blocks with corners of 1.2 to 2.5 m, one body, one cap, few large windows                           |
+| **Paint**          | One colour per district: cobalt, sky, cream, mint, tangerine. Butter and pink only on landmarks             |
+| **Behind HIMAONE** | Always sky, never cream, so the cream letters stand out                                                     |
+| **Obi**            | Six landmarks wear the ground, band, word and pattern of A-01 to A-06, read from `obi/theme.ts`             |
+| **Stripes**        | Trains, bus and ferry each have one. HIMAONE has one butter band along its foot                             |
+| **Never**          | A band on an ordinary building, on Fuji, on the shrine or on a torii; two bands on one thing                |
+| **Panel**          | Cobalt body, butter header with sun and wave, gachapon dial for the hour, round coin for pause              |
+| **Controls**       | The dial is a picture over three real buttons with written names. The landmarks are not links; the board is |
+
 ## Side A Obi — the landing page below the hero
 
 > **Status:** approved direction, 24 December 2026, and built on the landing page. The order and what is left are in [`plan.md`](./plan.md).

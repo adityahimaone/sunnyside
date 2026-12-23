@@ -2,11 +2,13 @@
 
 > **One idea:** the page is a record from a Japanese shop. Every sleeve opens with one giant word. The word shrinks into the paper band, your title stretches in, and one object plays. The middle track is a vending machine that sells your projects as CDs.
 
-Second version, 24 December 2026, with Aditya. **Steps 1 to 8 are built** and on the real page. The old sections were approved for removal and are gone. Left of step 9: real phones, Safari and Firefox. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order. The hero stays as it is.
+Second version, 24 December 2026, with Aditya. **Steps 1 to 8 are built** and on the real page. The old sections were approved for removal and are gone. Left of step 9: real phones, Safari and Firefox. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order.
+
+**New, 24 December 2026: the hero joins the record.** The 3D city and the hero's controls take on the shape, colour and bands of the two machines. The direction is agreed and **not built yet**: see [section 16](#16-the-hero-joins-the-record--街).
 
 ![Theme board](./design/obi/theme-board.webp)
 
-**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls)
+**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls) · [16 The hero](#16-the-hero-joins-the-record--街)
 
 ---
 
@@ -55,16 +57,16 @@ Twelve sites from the [Inspora gallery](https://www.inspora.design/websites) wer
 
 ## 3. The rhythm of the page
 
-| Part                 | Time  | Sleeve           | Word              | One object                | Feel      | Screens               |
-| -------------------- | ----- | ---------------- | ----------------- | ------------------------- | --------- | --------------------- |
-|                      | 17:42 | Hero             |                   | Hinata, unchanged         | Loud      | 2.6                   |
-| **Jo**, slow         | 18:10 | A-01 About       | 人 _person_       | A train window            | ●○○○○     | 2.6                   |
-| **Ha**, builds       | 20:30 | A-02 Show & tell | 試作 _prototypes_ | One print, lit by the sun | ●●○○○     | 2.4                   |
-| **Ha**, peak         | 00:00 | **A-03 Work**    | 作品 _works_      | **The two machines**      | **●●●●●** | **3.8**               |
-| **Ha**, warm         | 02:00 | A-04 Skills      | 弁当 _bento_      | A bento box               | ●●●○○     | 2.6                   |
-| **Kyū**, quick, calm | 04:50 | A-05 Contact     | 便り _a letter_   | One postcard              | ●○○○○     | 1.4                   |
-|                      | 05:30 | Back cover       | 朝 _morning_      | The record                | ●●○○○     | 1.2                   |
-|                      |       |                  |                   |                           | **Total** | **16.6** (17.6 today) |
+| Part                 | Time  | Sleeve           | Word              | One object                                                | Feel      | Screens               |
+| -------------------- | ----- | ---------------- | ----------------- | --------------------------------------------------------- | --------- | --------------------- |
+|                      | 17:42 | A-00 Hero        | 街 _town_         | Hinata, rebuilt ([16](#16-the-hero-joins-the-record--街)) | Loud      | 2.6                   |
+| **Jo**, slow         | 18:10 | A-01 About       | 人 _person_       | A train window                                            | ●○○○○     | 2.6                   |
+| **Ha**, builds       | 20:30 | A-02 Show & tell | 試作 _prototypes_ | One print, lit by the sun                                 | ●●○○○     | 2.4                   |
+| **Ha**, peak         | 00:00 | **A-03 Work**    | 作品 _works_      | **The two machines**                                      | **●●●●●** | **3.8**               |
+| **Ha**, warm         | 02:00 | A-04 Skills      | 弁当 _bento_      | A bento box                                               | ●●●○○     | 2.6                   |
+| **Kyū**, quick, calm | 04:50 | A-05 Contact     | 便り _a letter_   | One postcard                                              | ●○○○○     | 1.4                   |
+|                      | 05:30 | Back cover       | 朝 _morning_      | The record                                                | ●●○○○     | 1.2                   |
+|                      |       |                  |                   |                                                           | **Total** | **16.6** (17.6 today) |
 
 **The rule for every screen: one word, one object, one move.** If a screen has two of any of these, one goes. The Japanese name for the space this leaves is _ma_ (間), and it is planned:
 
@@ -387,7 +389,8 @@ The last sleeve is turned over, so you see **the back of the record**. Cobalt, a
 features/landing-page/
   obi/       the theme: Obi, Sleeve, Tab, Sheet, Hanko, Flag, patterns, tokens
     type/    the seven type moves
-  hero/      unchanged
+  hero/      the machine panel, clouds (section 16)
+  city/      the 3D city and the departures board (section 16)
   window/    About
   studies/   Show & tell
   machines/  Work: logic, SVG fallback, pop-ups, backdrop
@@ -492,3 +495,125 @@ Each has a default, so work can start without them.
 **Objects:** [what an obi is](https://kaishu-vinyl.com/blogs/guides/what-is-an-obi-strip) · [CD case sizes](https://discodiscdoll.art/guides/cd-cover-size) · [Japanese vending machines](https://beyondnippon.com/the-ultimate-guide-how-to-use-japanese-vending-machines-like-a-local/) · [how a gachapon turns and drops](https://ameblo.jp/kalzatech/entry-12004666111.html)
 
 The machine sizes come from sellers' listings and a second-hand figure, and are used for proportion only. Platform signs, postcards and sound words are from general knowledge, so real photos and a native reader check them before drawing. Browser support comes from blogs, not from the browser makers.
+
+---
+
+## 16. The hero joins the record · 街
+
+> **One idea:** the city is made in the same factory as the two machines. Same paint, same round corners, same printed bands. The visitor meets every sleeve as a building before scrolling to it.
+
+**Status:** agreed with Aditya on 24 December 2026. Not built.
+
+### 16.1 What was decided
+
+| Topic   | Decision                                                                                        | Turned down                             |
+| ------- | ----------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Shapes  | Rebuild every building as a rounded toy block. Streets, river, trains and camera ride stay      | Repaint only; a new city of machines    |
+| Colour  | One paint colour per district, cream between                                                    | Landmarks only; every building coloured |
+| Obi     | Six landmarks, the trains, bus and ferry, and HIMAONE. Both machines stand small by the station | Landmarks only; one giant band          |
+| Hero UI | One machine panel: name, work button, hour dial and pause coin                                  | Record sleeve card; train ticket        |
+
+### 16.2 Why the city and the machines don't match today
+
+| The machines                      | The city today                                                | The change                                           |
+| --------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------- |
+| Corners you can see               | Corners rounded by 14 cm, which is under a pixel from the air | 1.2 to 2.5 m on the four upright corners and roof    |
+| One solid colour per body         | Cream walls, small coloured roofs scattered about             | The whole body takes the district's paint            |
+| A few large openings              | Hundreds of tiny dark windows, the main source of noise       | Windows about twice as large and half as many        |
+| A coloured cap and a printed band | Flat roof, parapet and hut                                    | A cap in a second colour; bands on landmarks only    |
+| Warm key light, soft reflections  | Near-white sun, matte paper                                   | The machines' key colour and satin paint at Day      |
+| Cobalt body, cream lettering      | Cream HIMAONE in front of cream buildings                     | Sky-blue buildings behind it, so the name stands out |
+
+### 16.3 The districts
+
+| Where, as the camera sees it      | Paint     | Why                                              |
+| --------------------------------- | --------- | ------------------------------------------------ |
+| Back left, the tall towers        | Cobalt    | The biggest calm block, like HIMA DISC           |
+| Behind HIMAONE                    | Sky       | Quietest colour, and the letters read against it |
+| Back right, around the red tower  | Cream     | Leaves the tower as the only loud thing there    |
+| Front left                        | Mint      | Balances the green of the island                 |
+| Front centre, around The Crossing | Cream     | Two landmarks stand here and need quiet around   |
+| Front right                       | Tangerine | Warm weight opposite the cobalt towers           |
+
+Inside a district, buildings use the main paint and one lighter step of it. About one in six is cream. Caps are cream on coloured buildings and coloured on cream ones. Butter and pink are saved for landmarks.
+
+### 16.4 The six landmarks
+
+Each wears its sleeve's own ground, band, word and pattern from `obi/theme.ts`, so the two can never drift apart.
+
+| Sleeve           | Body and band                    | Word | Stands                       | Carries                     |
+| ---------------- | -------------------------------- | ---- | ---------------------------- | --------------------------- |
+| A-01 About       | Cream, cobalt band, wave         | 人   | Among the cobalt towers      | Its band only               |
+| A-02 Show & tell | Deep cobalt, tangerine band, ray | 試作 | Over The Crossing            | Today's MOTION screen       |
+| A-03 Work        | Cobalt, butter band, ring        | 作品 | Behind HIMAONE, to the right | Today's Design systems sign |
+| A-04 Skills      | Butter, cobalt band, check       | 弁当 | On the canal, front centre   | Today's INTERFACES sign     |
+| A-05 Contact     | Pink, mint band, ray             | 便り | Front left, among mint       | A post box at its door      |
+| A-06 Back cover  | Cobalt, tangerine band, wave     | 朝   | At the foot of the red tower | Its band only               |
+
+The word must be readable from the opening view at 1440px, so a band is at least 8 m wide. On phones, where the plan is narrower, at least four landmarks stay in view.
+
+The landmarks are pictures. The links stay on the departures board, where a keyboard and a screen reader can use them.
+
+### 16.5 Everything else that wears the look
+
+- **HIMAONE:** thick cream enamel, corners rounded, cobalt sides as now. Along the foot runs one butter band with the wave pattern, `HIMAONE`, and `SIDE A`.
+- **Commuter train:** cobalt body, butter stripe with the ring pattern. **Shinkansen:** cream, tangerine stripe. **Bus:** butter, cobalt stripe. **Ferry:** cream hull, tangerine band with waves.
+- **HIMA DISC and HIMA CAPSULE** stand by the station entrance, in view as the ride arrives. They are small, simple copies, not the machines from Work.
+- **Smaller street signs** become little obi: a word above, a pattern at the foot. Fewer of them, about half of today.
+- **Unchanged:** Fuji, the birds, the shrine and torii (nothing is printed on those), the street plan, the hours, the pop-up opening.
+
+### 16.6 The machine panel
+
+It replaces the name strip, the hour switch and the pause button, and fixes a present fault: at 1280 × 720 the hour switch covers part of **See the work**.
+
+```text
+╭─────────────────────────────────────────────────────────╮
+│ ☺  Aditya Himawan                  A-00 街 │≋≋≋≋≋≋≋≋≋≋│  butter
+├─────────────────────────────────────────────────────────┤
+│ Design engineer, Jakarta     Day ╭───╮ Night     ╭───╮  │  cobalt
+│ [ See the work ↗ ]               │ ◐ │           │ ‖ │  │
+│                             Sunset ───╯          ╰───╯  │
+╰─────────────────────────────────────────────────────────╯
+```
+
+- **Header:** butter, with the sun, the name as the page's `h1`, `A-00 街` and the wave pattern, like the top of HIMA DISC.
+- **Hour dial:** the gachapon handle. It turns to the chosen hour with one small overshoot. Underneath are three ordinary buttons with written names; pressing one turns the dial.
+- **Pause coin:** round, with the pause and play icons used now.
+- **Before the city is ready** the dial and coin are already in place but switched off, so nothing jumps. If 3D can't run, they are left out.
+- **Phones:** full width. The header on top, then the work button, then dial and coin in one row. HIMAONE stays uncovered.
+
+**Departures board:** a cobalt machine frame with a butter header. Its rows change from `H 01` to `A-01`, and each ends in a small tag in its sleeve's colour, word and pattern. The split-flap letters and the links stay.
+
+**Clouds:** same shapes and same lift, with softer round corners and no paper grain. The panel is already there while they part.
+
+### 16.7 Limits
+
+| Thing                               | Limit                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| Triangles a frame, shadows included | No more than today, about 540,000. Rounder corners are paid for by fewer signs and roof parts |
+| Draw calls                          | 22 (about 19 today)                                                                           |
+| Late frames, on a calm Mac          | No worse than today's hero in the same run                                                    |
+| Ground plan                         | `e2e/city-model.spec.ts` stays green: nothing overlaps, cars and people never meet            |
+| Text on the panel                   | 4.5:1 or better                                                                               |
+| Layout shift                        | 0                                                                                             |
+
+### 16.8 Build order
+
+| #   | Step                                                                                                                | What you see              |
+| --- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| 1   | **City look test** on `/city-test`: new blocks, paint and light, all districts, no bands yet. Day, Sunset and Night | Is this the same factory? |
+| 2   | Six landmarks, bands, HIMAONE, trains, bus, ferry, street signs                                                     | The city wearing the obi  |
+| 3   | Machine panel, departures board, clouds, small machines at the station                                              | The whole hero            |
+| 4   | New still images for visitors without 3D; checks at 320, 390, 820, 1280 × 720 and 1440; speed compared with today   | Ready                     |
+
+**Bold** waits for your yes: colour across a whole city can only be judged by looking at it.
+
+### 16.9 Risks
+
+| Risk                                         | Answer                                                                                      |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Full colour brings the noise back            | One paint per district, half the windows, half the signs. Step 1 is judged on this alone    |
+| The hero gives the machines away too early   | The small copies are only seen at the end of the ride, and they don't sell anything         |
+| Tangerine district fights the panel          | The panel sits in front of it at the bottom, so it is checked at every width. Fallback: sky |
+| Coloured walls look muddy at Sunset or Night | All three hours are part of step 1                                                          |
+| 街 is the wrong word for a town              | On the list for the native reader, with the other words                                     |

@@ -11,7 +11,7 @@ Living domain glossary maintained alongside Architecture Decision Records (`docs
 
 ## Hinata City Terms
 
-Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md)); not built yet. These replace **Backdrop Wordmark** and **Paper City Stage** below, which describe the earlier hero.
+Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md)); built. These replace **Backdrop Wordmark** and **Paper City Stage** below, which describe the earlier hero.
 
 - **Hinata (日向)**: The fictional city in the hero. Its street plan borrows Osaka's structure; its names, logos and landmarks are invented. _Avoid_: Osaka, Tokyo, "the map".
 - **Scale Model**: The 3D finish: a photographed model-railway town, with rounded edges, soft shade and real surface response. It applies to 3D only. _Avoid_: papercraft (that is the HTML language), photo-real.
@@ -24,6 +24,13 @@ Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md))
 - **Street Sign**: Any smaller sign (blade, curtain, lantern, tenant board). Mostly Japanese; flavour only, never needed to use the site.
 - **Name Strip**: The slim HTML strip at the hero's bottom edge, drawn as a platform name sign. Carries name, role, city and the work link. _Avoid_: hero card.
 - **Look Test**: One finished street corner, approved before the rest of the city is built.
+
+Agreed on 2026-12-24 for the hero's next version ([plan, section 16](../plan.md#16-the-hero-joins-the-record--街)); not built yet:
+
+- **District**: A part of Hinata painted in one colour, with cream between it and the next. _Avoid_: zone, neighbourhood.
+- **Landmark**: One of six buildings, one for each sleeve A-01 to A-06, wearing that sleeve's ground and obi. Ordinary buildings never wear an obi. A Landmark is not a link. Three of them carry the Key Signs.
+- **Machine Panel**: The hero's one set of controls, shaped like the front of HIMA DISC: name, work link, Hour Dial and Pause Coin. Replaces **Name Strip**. _Avoid_: toolbar, control bar.
+- **Hour Dial**: The gachapon handle on the Machine Panel that sets Day, Sunset or Night.
 
 ## Interactive Stage & Chapter Terms
 

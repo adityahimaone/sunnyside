@@ -1,6 +1,6 @@
 # ADR 0010: Hinata lives only in the hero, finished as a scale model
 
-- **Status**: Accepted (not built yet)
+- **Status**: Accepted, built. Finish amended 2026-12-24 (last section)
 - **Date**: 2026-12-23
 - **Deciders**: Aditya Himawan
 - **Scope**: `features/landing-page/city/`, `features/landing-page/journey/`, `studio/studio.tsx`
@@ -62,3 +62,20 @@ Hinata is no longer only in the hero. `HIMA MART`, a second small 3D set in the
 same finish, stands behind the Work section (`features/landing-page/mart/`). The
 two rules that mattered still hold: only one 3D scene draws at a time, and every
 word and control is HTML. See [the Night Off plan](../night-off-plan.md).
+
+## Amendment, 24 December 2026: toy blocks instead of a scale model
+
+HIMA MART is gone; its place is taken by the two machines in Work
+(`machines/model/`). Their rounded, painted, banded look was preferred to the
+city's, so the city follows them. _(Agreed, not built.)_
+
+- **Changes:** decision 2. The finish moves from realistic scale model to painted
+  toy: large corner radii, one colour per district, half as many windows. Six
+  buildings wear the obi of the page's six sleeves.
+- **Stays:** decisions 1, 3, 4 and 5: hero only, Osaka's structure, HIMAONE on the
+  island, and windows drawn by the shared material.
+- **Turned down:** repainting the present buildings, because their corners are
+  smaller than a pixel from the air and would still look sharp; and a new city made
+  of machines, because it throws away a checked street plan and camera ride.
+- **Cost:** the "mostly cream" proportion taken from `/sunnyside` no longer holds in
+  the city. Cream becomes the space between districts.
