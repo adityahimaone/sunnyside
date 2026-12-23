@@ -1,0 +1,239 @@
+.memoji {
+  border: 3px solid #fff;
+  border-radius: 24%;
+}
+.hello {
+  width: min(92%, 1100px);
+  height: auto;
+  color: #ff6a2b;
+}
+.read {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed #191a2e;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.facts dt {
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+  color: #5f5b6e;
+}
+.facts dd {
+  margin: 0;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 10px 0 0;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.full {
+  padding: 60px 0 0;
+}
+.window {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(100% - 28px);
+  height: min(76svh, 720px);
+  margin: 0 auto;
+}
+.pane {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #191a2e;
+  border-radius: 46px;
+  outline: 9px solid #fff;
+  box-shadow: 14px 18px 0 9px rgb(25 26 46 / 16%);
+}
+/* As big as the open window from the start: the pane only uncovers it. */
+.outside {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100vw - var(--band) - 28px);
+  height: min(76svh, 720px);
+  translate: -50% -50%;
+  background: linear-gradient(
+    #4c5fe0 0 24%,
+    #8d7be0 24% 41%,
+    #ffb6e1 41% 58%,
+    #ffb07a 58%
+  );
+}
+.far,
+.near {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  height: 100%;
+}
+.near {
+  bottom: 0;
+  height: 92%;
+}
+.far svg,
+.near svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+/* The platform, with its yellow line to stand behind. */
+.edge {
+  position: absolute;
+  inset: auto 0 0;
+  height: 15%;
+  border-top: 3px solid #191a2e;
+  background: linear-gradient(#ffd23f 0 34%, #191a2e 34% 38%, #cfc6b5 38%);
+}
+.shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 12%,
+    rgb(255 255 255 / 15%) 12% 21%,
+    transparent 21% 24%,
+    rgb(255 255 255 / 10%) 24% 27%,
+    transparent 27%
+  );
+  pointer-events: none;
+}
+.window ol {
+  position: absolute;
+  bottom: 9%;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: min(52vw, 760px);
+  width: max-content;
+  list-style: none;
+}
+.window li {
+  display: grid;
+  width: min(86vw, 520px);
+  padding-top: 20px;
+  border: 3px solid #191a2e;
+  border-radius: 8px;
+  background: #fffaf1;
+  color: #191a2e;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.55;
+  position: relative;
+  margin-bottom: 54px;
+}
+.window li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: 12%;
+  right: 12%;
+  height: 54px;
+  border: solid #191a2e;
+  border-width: 0 9px;
+}
+.window b {
+  font:
+    800 clamp(30px, 3.6vw, 46px) / 1.15 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.04em;
+}
+.window i {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 0 0 4px 4px;
+  background: #3d53d6;
+  color: #fffaf1;
+  font:
+    500 13px var(--font-geist-mono),
+    monospace;
+}
+.window em {
+  font-style: normal;
+}
+
+/* The sentence stands beside the machines, and lets clicks through to them. */
+.beside,
+.beside[data-on='true'] {
+  pointer-events: none;
+}
+.beside > p {
+  max-width: 10.4em;
+  font-size: clamp(24px, 3.55vw, 56px);
+}
+
+@media (max-width: 760px) {
+  .window,
+  .outside {
+    height: 62svh;
+  }
+  .pane {
+    outline-width: 6px;
+  }
+  .window b {
+    font-size: min(6.6vw, 46px);
+  }
+  .beside {
+    justify-content: flex-start;
+    padding-top: 138px;
+  }
+  .beside > p {
+    max-width: none;
+  }
+  .facts {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .pane {
+    height: auto;
+  }
+  .pane {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .outside {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    padding: 40px 12px;
+    translate: none;
+  }
+  .window ol {
+    position: relative;
+    bottom: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    translate: none !important;
+  }
+}

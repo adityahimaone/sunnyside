@@ -40,12 +40,12 @@ export const SOCIALS = [
 ] as const
 
 export const CHAPTERS = [
-  { id: 'home', label: 'Intro', number: '00' },
-  { id: 'about', label: 'About', number: '01' },
-  { id: 'showcase', label: 'Show & tell', number: '02' },
-  { id: 'work', label: 'Work', number: '03' },
-  { id: 'skills', label: 'Skills', number: '04' },
-  { id: 'contact', label: 'Contact', number: '05' },
+  { id: 'home', label: 'Intro', number: '00', time: '17:42' },
+  { id: 'about', label: 'About', number: '01', time: '18:10' },
+  { id: 'showcase', label: 'Show & tell', number: '02', time: '20:30' },
+  { id: 'work', label: 'Work', number: '03', time: '00:00' },
+  { id: 'skills', label: 'Skills', number: '04', time: '02:00' },
+  { id: 'contact', label: 'Contact', number: '05', time: '04:50' },
 ] as const
 
 export type ChapterId = (typeof CHAPTERS)[number]['id']
@@ -233,9 +233,19 @@ export const WORK_NOTES = [
   'Frontend refactors and bug fixes, backed by tests',
 ] as const
 
+/**
+ * Scroll to a chapter. A sleeve says how far past its opener to land, in
+ * screens, so a link arrives with the title already in place.
+ */
 export function scrollToSection(id: string, reduced: boolean) {
-  document.getElementById(id)?.scrollIntoView({
+  const target = document.getElementById(id)
+  if (!target) return
+  const land = reduced ? 0 : Number(target.dataset.land ?? 0)
+  window.scrollTo({
+    top:
+      target.getBoundingClientRect().top +
+      window.scrollY +
+      land * window.innerHeight,
     behavior: reduced ? 'auto' : 'smooth',
-    block: 'start',
   })
 }

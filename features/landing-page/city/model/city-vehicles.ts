@@ -175,7 +175,7 @@ function bogie(k: ModelKit, x: number) {
 export function commuter(head: boolean) {
   const k = new ModelKit()
   const top = 4.1
-  body(k, 18.4, head ? 1.3 : 0, train(TOWN.paperHi, false), top)
+  body(k, 18.4, head ? 1.3 : 0, train(TOWN.cobalt, false), top)
   // Underframe, equipment and wheels close the gap to the rails.
   k.crate(16.4, 0.5, 2.5, paint(TOWN.slate, 0.7), -0.3, 0.45, 0)
   k.crate(4.6, 0.55, 2.7, DARK, 0, 0.2, 0)
@@ -192,7 +192,7 @@ export function commuter(head: boolean) {
   if (head) {
     k.crate(0.14, 1.2, 2.2, gloss(TOWN.ink), 9.2, 2.15, 0)
     k.crate(0.18, 0.3, 1.3, lamp('#ffd23f', 0.8), 9.2, 3.42, 0)
-    k.crate(0.16, 0.72, 2.36, gloss(TOWN.tangerine), 9.2, 1.28, 0)
+    k.crate(0.16, 0.72, 2.36, gloss(TOWN.butter), 9.2, 1.28, 0)
     for (const s of [-1, 1])
       k.crate(0.2, 0.28, 0.46, lamp('#fff5dc'), 9.24, 1.5, s * 0.82)
     k.crate(0.7, 0.4, 2.3, DARK, 8.9, 0.42, 0)
@@ -270,8 +270,8 @@ export function car() {
 
 export function bus() {
   const k = new ModelKit()
-  k.box(9.2, 1.1, 2.4, paint(TOWN.paperHi, 0.35), 0, 0.42, 0, { b: 0.14 })
-  k.crate(9.22, 0.32, 2.42, paint(TOWN.tangerine, 0.4), 0, 0.92, 0)
+  k.box(9.2, 1.1, 2.4, paint(TOWN.butter, 0.35), 0, 0.42, 0, { b: 0.14 })
+  k.crate(9.22, 0.32, 2.42, paint(TOWN.cobalt, 0.4), 0, 0.92, 0)
   k.crate(9, 0.95, 2.3, GLASS, 0, 1.5, 0)
   for (const x of [-4.3, -2.15, 0, 2.15, 4.1])
     k.crate(0.26, 0.96, 2.42, paint(TOWN.paperHi, 0.4), x, 1.5, 0)

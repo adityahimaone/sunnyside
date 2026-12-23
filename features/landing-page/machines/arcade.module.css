@@ -1,0 +1,447 @@
+.arcade {
+  position: absolute;
+  inset: 0 0 0 var(--band);
+  /* Not hidden: focus on a CD outside the view would scroll it. */
+  overflow: clip;
+  pointer-events: none;
+}
+.arcade button,
+.arcade a {
+  pointer-events: auto;
+}
+.konbini {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.canvas > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The shop's lights come on the way a tube does: once, off, and then for good.
+   Only opacity: a filter over the 3D stops the page for a quarter second. */
+.arcade[data-zone='dark'] .canvas > canvas {
+  opacity: 0.22;
+}
+.arcade:not([data-zone='dark']) .canvas > canvas {
+  animation: tube 0.5s steps(1);
+}
+
+/* ── Type on the wall behind the machines ── */
+.behind,
+.wall {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  color: transparent;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.behind {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  -webkit-text-stroke: 2px rgb(255 250 241 / 60%);
+  font:
+    800 min(15vw, 25svh) / 0.94 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.05em;
+  text-align: center;
+  animation: change 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wall {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  justify-content: end;
+  column-gap: 1vw;
+  padding-right: max(132px, 9vw);
+  font: 400 min(14vw, 36svh) / 1.14 var(--obi-ja);
+}
+.wall span {
+  justify-self: center;
+  letter-spacing: -0.08em;
+  -webkit-text-stroke: 2px rgb(255 250 241 / 55%);
+  transition: color 0.12s;
+}
+.wall span[data-on='true'] {
+  color: #ffd23f;
+  -webkit-text-stroke-color: #191a2e;
+  animation: clunk 0.26s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.arcade[data-mode='live'][data-zone='discs'] .behind,
+.arcade[data-mode='live'][data-zone='capsules'] .wall {
+  opacity: 1;
+}
+/* Other sounds take its place on the wall, beside what makes them. */
+.arcade:has([data-sound]) .wall,
+.arcade:has([data-sound]) .behind {
+  visibility: hidden;
+}
+.arcade > [data-sound] {
+  z-index: 0;
+  place-items: center start;
+  padding-left: 2vw;
+  font-size: calc(27vw / var(--n));
+}
+
+/* ── Buttons that lie over the 3D ── */
+.discs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arcade[data-mode='live'] :is(.discs a, .handle, .out) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.arcade[data-mode='live'] :is(.discs a > *, .handle > *, .stand, .unit > p) {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.arcade[data-mode='live'] .discs a img {
+  display: none;
+}
+.arcade[data-zone='dark'] :is(a, button),
+.arcade[data-mode='loading'] :is(a, button) {
+  pointer-events: none;
+}
+.arcade :is(.discs a, .handle, .out):focus-visible {
+  outline: 3px solid #ff6a2b;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.arcade[data-mode='live'] .handle {
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.arcade[data-mode='live'] .handle:active {
+  cursor: grabbing;
+}
+.out {
+  display: grid;
+  place-items: center;
+}
+.out:disabled {
+  visibility: hidden;
+}
+.out > span {
+  position: absolute;
+  top: calc(100% + 24px);
+  padding: 10px 21px;
+  border: 1.5px solid #191a2e;
+  border-radius: 99px;
+  background: #ffd23f;
+  color: #191a2e;
+  box-shadow: 3px 3px 0 #191a2e;
+  font:
+    700 16px var(--font-geist),
+    system-ui;
+  white-space: nowrap;
+  animation: nudge 0.9s ease-in-out infinite alternate;
+}
+
+/* ── The bar ── */
+.bar {
+  position: absolute;
+  right: 132px;
+  bottom: 20px;
+  left: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s;
+}
+.bar svg {
+  width: 18px;
+  margin-right: 8px;
+}
+.bar > :first-child {
+  margin-right: auto;
+}
+.arcade:is([data-zone='discs'], [data-zone='capsules'], [data-zone='out'])
+  .bar {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── No 3D: a shelf and four cards, one screen each ── */
+.arcade[data-mode='flat'] .canvas,
+.arcade[data-mode='flat'] .out {
+  display: none;
+}
+.arcade[data-mode='flat'] :is(.discs, .units) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px clamp(18px, 5vw, 84px) 90px;
+  opacity: 0;
+  visibility: hidden;
+}
+.arcade[data-mode='flat'][data-zone='discs'] .discs,
+.arcade[data-mode='flat']:is([data-zone='capsules'], [data-zone='out']) .units {
+  opacity: 1;
+  visibility: visible;
+}
+.stand {
+  margin: 0 0 14px;
+  font:
+    500 13px var(--font-geist-mono),
+    monospace;
+}
+.arcade[data-mode='flat'] .discs ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 980px;
+}
+.arcade[data-mode='flat'] .discs a {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid #191a2e;
+  border-radius: 5px;
+  background: #fffaf1;
+  color: #191a2e;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.discs i {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 34px;
+  padding-top: 7px;
+  border-right: 2px solid #191a2e;
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+}
+.discs i b {
+  font: 400 16px/1.05 var(--obi-ja);
+  writing-mode: vertical-rl;
+}
+.discs a > span {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 8px;
+  text-indent: 8px;
+}
+.discs img,
+.discs em {
+  display: block;
+  width: 100%;
+  height: clamp(40px, 8.5svh, 84px);
+  margin-bottom: 7px;
+  border-bottom: 2px solid #191a2e;
+  background: radial-gradient(circle at 50% 100%, #ffd23f 38%, #1d2258 39%);
+  object-fit: cover;
+}
+.arcade[data-mode='flat'] .units {
+  flex-flow: row wrap;
+  align-content: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+.arcade[data-mode='flat'] .units .stand {
+  width: 100%;
+  margin: 0;
+}
+.arcade[data-mode='flat'] .unit {
+  width: min(230px, calc(50% - 8px));
+  border: 2.5px solid #191a2e;
+  border-radius: 14px;
+  background: #fffaf1;
+  color: #191a2e;
+  overflow: hidden;
+}
+.unit > p {
+  margin: 0;
+  padding: 14px 16px;
+  border-bottom: 2.5px solid #191a2e;
+  background: var(--tone);
+  font-size: 14px;
+}
+.unit > p b {
+  display: block;
+  font:
+    800 21px/1.2 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.04em;
+}
+.arcade[data-mode='flat'] .handle {
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.arcade[data-mode='flat'] .handle > span {
+  align-self: center;
+  padding: 14px 8px;
+}
+.arcade[data-mode='flat'] .handle > i {
+  height: 60px;
+  border-top: 2.5px solid #191a2e;
+}
+
+@keyframes nudge {
+  to {
+    translate: 0 -7px;
+  }
+}
+@keyframes clunk {
+  from {
+    transform: rotate(-9deg) scale(1.25);
+  }
+}
+@keyframes change {
+  from {
+    translate: 0 4%;
+  }
+}
+@keyframes tube {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.25;
+  }
+  44% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0.5;
+  }
+  72% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1099px) {
+  .bar {
+    right: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .arcade {
+    inset: 122px 0 0;
+  }
+  .bar {
+    right: 8px;
+    bottom: 12px;
+    left: 8px;
+    justify-content: center;
+    gap: 6px;
+  }
+  .arcade[data-zone='out'] .bar {
+    bottom: 58px;
+  }
+  .bar > * {
+    min-height: 44px;
+    padding: 0 11px;
+    font-size: 13px;
+  }
+  .bar > :first-child {
+    margin-right: 0;
+  }
+  .bar svg {
+    margin-right: 5px;
+  }
+  .arcade > [data-sound] {
+    place-items: start center;
+    padding: 2svh 0 0;
+    font-size: calc(80vw / var(--n));
+  }
+  .wall {
+    align-content: space-between;
+    justify-content: center;
+    padding: 0 0 11svh;
+    font-size: min(25vw, 14svh);
+  }
+  .arcade[data-mode='flat'] :is(.discs, .units) {
+    padding: 14px 14px 74px;
+  }
+  .arcade[data-mode='flat'] .discs ul {
+    gap: 6px;
+  }
+  .arcade[data-mode='flat'] .discs a {
+    flex-direction: column;
+    font-size: 11px;
+  }
+  .discs i {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+    padding: 3px 0;
+    border-right: 0;
+    border-bottom: 2px solid #191a2e;
+  }
+  .discs i b {
+    display: none;
+  }
+  .discs a > span {
+    text-indent: 4px;
+  }
+}
+
+/* Nothing is held: the shelf, then the cards, then the buttons. */
+@media (prefers-reduced-motion: reduce) {
+  .arcade {
+    position: relative;
+    inset: auto;
+    margin-left: var(--band);
+    padding-bottom: 60px;
+  }
+  .arcade[data-mode='flat'] :is(.discs, .units) {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    padding-block: 24px;
+  }
+  .bar {
+    position: relative;
+    inset: auto;
+    padding: 24px clamp(18px, 5vw, 84px);
+    opacity: 1;
+    visibility: visible;
+  }
+  .behind,
+  .wall,
+  .konbini {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .arcade {
+    position: relative;
+  }
+  .arcade[data-mode='flat'] :is(.discs, .units) {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+  }
+}

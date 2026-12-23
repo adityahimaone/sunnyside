@@ -16,6 +16,7 @@ export const TOWN = {
   cobalt: '#3d53d6',
   cobaltInk: '#2c3cae',
   sky: '#a9c8ff',
+  skyHi: '#c9dcff',
   tangerine: '#ff6a2b',
   brick: '#ff7d45',
   butter: '#ffd23f',

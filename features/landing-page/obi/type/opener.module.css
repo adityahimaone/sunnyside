@@ -1,0 +1,97 @@
+.opener {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  max-height: 100svh;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* In a sleeve that scrolls, the band stays beside what goes past. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-flow='true'] .opener {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin-bottom: -100svh;
+  }
+}
+.opener[data-ready='true'] {
+  visibility: visible;
+}
+.mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1000px;
+  height: 1000px;
+}
+.band {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 2px solid #191a2e;
+}
+.pill {
+  margin-top: 22px;
+  padding: 4px 10px;
+  border: 1.5px solid #191a2e;
+  border-radius: 99px;
+  background: #ffd23f;
+  color: #191a2e;
+  box-shadow: 2px 2px 0 #191a2e;
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.06em;
+}
+.line {
+  margin-top: 150px;
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+.foot {
+  width: 100%;
+  height: 24%;
+  margin-top: auto;
+  border-top: 2px solid #191a2e;
+}
+@media (max-width: 760px) {
+  .band {
+    inset: 66px 0 auto;
+    width: auto;
+    height: 56px;
+    flex-direction: row;
+    border: solid #191a2e;
+    border-width: 2px 0;
+  }
+  .pill {
+    margin: 0 0 0 14px;
+  }
+  .line {
+    margin: 0 0 0 98px;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+  }
+  .foot {
+    flex: 1;
+    height: 100%;
+    margin: 0 0 0 14px;
+    border: 0;
+    border-left: 2px solid #191a2e;
+  }
+}
+
+/* With nothing held, the band runs the whole length of its sleeve. */
+@media (prefers-reduced-motion: reduce) {
+  .opener {
+    max-height: none;
+  }
+}

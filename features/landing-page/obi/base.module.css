@@ -1,0 +1,55 @@
+@font-face {
+  font-family: 'Dela Obi';
+  src: url('/fonts/dela-gothic-one-obi.woff2') format('woff2');
+  font-display: swap;
+}
+/* Every sleeve lives inside one of these. */
+.base {
+  --obi-ja: 'Dela Obi', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  position: relative;
+  overflow-x: clip;
+  background: #191a2e;
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+/* On the page, the first sleeve slides over the held end of the hero. */
+.after {
+  z-index: 2;
+  margin-top: -100svh;
+  background: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .after {
+    margin-top: -24px;
+  }
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid #191a2e;
+  border-radius: 99px;
+  background: #fffaf1;
+  color: #191a2e;
+  box-shadow: 4px 4px 0 #191a2e;
+  font:
+    600 15px var(--font-geist),
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    translate 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.button:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 #191a2e;
+}
+.button:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 #191a2e;
+}
+.button:focus-visible {
+  outline: 3px solid #ff6a2b;
+  outline-offset: 3px;
+}

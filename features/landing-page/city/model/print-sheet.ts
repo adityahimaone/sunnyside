@@ -238,7 +238,7 @@ export function printCorner(
       c.textAlign = 'left'
       c.fillStyle = C.butter
       c.font = `500 46px ${f.mono}`
-      c.fillText(`H ${stop.code}`, 44, y)
+      c.fillText(`A-${stop.code}`, 44, y)
       const letters = stop.name.toUpperCase().padEnd(11).split('')
       letters.forEach((letter, k) => {
         const x = 240 + k * 70

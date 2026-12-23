@@ -275,11 +275,12 @@ if (kind == 1) {
 }
 else if (kind == 12) {
   float style = floor(vSurf.y + 0.5);
-  sRough = 0.82;
+  // Satin enamel, the finish of the two machines.
+  sRough = 0.5;
   sMetal = 0.0;
   if (flatUp) {
-    // Cream lids, with a few in dusty cobalt, green or brick.
-    base = vPaint.a > 0.93 ? ${glsl(TOWN.brick)} : vPaint.a > 0.86 ? ${glsl(TOWN.teal)} : vPaint.a > 0.76 ? ${glsl(TOWN.cobalt)} : vPaint.a > 0.3 ? ${glsl(TOWN.paper)} : ${glsl(TOWN.paperLo)};
+    // Cream lids, with a few in the machines' own enamels.
+    base = vPaint.a > 0.93 ? ${glsl(TOWN.tangerine)} : vPaint.a > 0.88 ? ${glsl(TOWN.butter)} : vPaint.a > 0.83 ? ${glsl(TOWN.mint)} : vPaint.a > 0.74 ? ${glsl(TOWN.cobalt)} : vPaint.a > 0.3 ? ${glsl(TOWN.paper)} : ${glsl(TOWN.paperLo)};
   } else {
     vec2 at = vCell;
     vec2 f = max(fwidth(at), vec2(1e-4));
@@ -303,6 +304,8 @@ else if (kind == 12) {
     // Ink windows in paper walls, paper windows in deep ones.
     bool deep = dot(base, vec3(0.3, 0.6, 0.1)) < 0.3;
     vec3 pane = deep ? mix(${glsl(TOWN.paperLo)}, ${glsl(TOWN.sky)}, 0.35) : mix(${glsl(TOWN.slate)}, ${glsl(TOWN.slateHi)}, 0.3 + 0.3 * hash1(who + 1.0));
+    // Blue walls get blue glass, so the town behind the name stays quiet.
+    if (!deep && base.b > base.r * 1.45) pane = mix(pane, base, 0.5 * (1.0 - uDusk * 0.6));
     if (deep) pane *= 1.0 - uDusk * 0.82;
     pane = mix(pane, ${glsl(TOWN.paperLo)} * (1.0 - uDusk * 0.5), blind * (deep ? 0.0 : 0.1)) * mix(0.7, 1.0, lintel);
     float home = step(1.0 - (street ? 0.92 : sGlow), hash1(who * 7.0 + 0.31));
@@ -396,10 +399,8 @@ else if (kind == 12) {
   sMetal = 0.0;
   glassy = 0.35;
 } else if (kind == 15) {
-  float joint = max(seam(vO.x, 3.0, 0.035), seam(vO.y, 3.0, 0.035));
-  base *= 1.0 - 0.06 * joint;
-  sBump -= joint * 0.012;
-  sEmit += base * sGlow * uDusk * 1.5 * (1.0 - joint * 0.5);
+  // One poured piece of enamel, no joints.
+  sEmit += base * sGlow * uDusk * 1.5;
 } else if (kind == 16) {
   // Paddies: rows of rice, or a sheet of water between low banks.
   float rows = 0.5 + 0.5 * sin(vCell.y * 4.5);
@@ -450,13 +451,12 @@ else if (kind == 12) {
     float glass = fast ? between(y, 2.3, 2.95, f.y) * between(px, 0.16, 0.84, f.x) : between(y, 2.0, 3.0, f.y) * between(px, 0.9, 3.7, f.x);
     float doors = fast ? 0.0 : between(y, 1.1, 3.1, f.y) * (1.0 - between(px, 0.72, 3.88, f.x));
     if (fast) {
-      base = mix(base, vec3(0.047, 0.088, 0.67), between(y, 1.35, 1.75, f.y) + between(y, 2.2, 3.05, f.y) * 0.0);
+      base = mix(base, ${glsl(TOWN.tangerine)}, between(y, 1.3, 1.75, f.y));
     } else {
-      base = mix(base, vec3(1.0, 0.145, 0.024), between(y, 1.5, 1.85, f.y) + between(y, 3.25, 3.45, f.y));
-      base = mix(base, vec3(1.0, 0.645, 0.05), between(y, 1.3, 1.5, f.y));
+      base = mix(base, ${glsl(TOWN.butter)}, between(y, 1.25, 1.8, f.y) + between(y, 3.25, 3.45, f.y));
       base *= 1.0 - 0.16 * doors;
     }
-    base = mix(base, ${glsl(TOWN.cobaltInk)}, glass);
+    base = mix(base, fast ? ${glsl(TOWN.cobaltInk)} : ${glsl(TOWN.skyHi)} * (1.0 - uDusk * 0.6), glass);
     sEmit += vec3(1.0, 0.84, 0.6) * glass * uDusk * 0.95;
     sRough = mix(0.32, 0.08, glass);
     glassy = glass;
@@ -562,7 +562,7 @@ export function createSurface(
         `#include <lights_physical_fragment>
         // Real glazing is a double pane in front of a dark room: it mirrors.
         if (kind == 4) material.specularColor = material.specularColorBlended = vec3(0.3);
-        else if (glassy <= 0.0) material.specularColor = material.specularColorBlended = mix(vec3(0.01), diffuseColor.rgb, sMetal);
+        else if (glassy <= 0.0) material.specularColor = material.specularColorBlended = mix(vec3(kind == 0 || kind == 12 || kind == 15 ? 0.026 : 0.01), diffuseColor.rgb, sMetal);
         else material.specularColor = material.specularColorBlended = mix(vec3(0.04), vec3(0.24), glassy);`,
       )
       .replace(

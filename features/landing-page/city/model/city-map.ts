@@ -284,7 +284,7 @@ function island(k: ModelKit, plan: Plan) {
   if (plan.stacked) {
     // HIMA stands on a riverside hall, ONE on the steps in front of it.
     const h = 27
-    k.block(98, 21.4, 13, TOWN.teal, 'ribbon', 0, 0.3, -9, {
+    k.block(98, 21.4, 13, TOWN.cobalt, 'ribbon', 0, 0.3, -9, {
       seed: 0.42,
       lit: 0.7,
       shop: true,
@@ -459,7 +459,7 @@ function signs(k: ModelKit, p: CityPrints, plan: Plan) {
   // DESIGN SYSTEMS: rooftop billboard behind the word, to its right.
   const bx = billboardAt(plan)
   const top = building(k, bx, -118, 30, 16, 34, 903, {
-    wall: TOWN.teal,
+    wall: TOWN.cobalt,
     style: 'ribbon',
   })
   const steel = paint(TOWN.slate, 0.5)

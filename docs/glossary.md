@@ -11,7 +11,7 @@ Living domain glossary maintained alongside Architecture Decision Records (`docs
 
 ## Hinata City Terms
 
-Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md)); not built yet. These replace **Backdrop Wordmark** and **Paper City Stage** below, which describe the earlier hero.
+Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md)); built. These replace **Backdrop Wordmark** and **Paper City Stage** below, which describe the earlier hero.
 
 - **Hinata (日向)**: The fictional city in the hero. Its street plan borrows Osaka's structure; its names, logos and landmarks are invented. _Avoid_: Osaka, Tokyo, "the map".
 - **Scale Model**: The 3D finish: a photographed model-railway town, with rounded edges, soft shade and real surface response. It applies to 3D only. _Avoid_: papercraft (that is the HTML language), photo-real.
@@ -22,7 +22,8 @@ Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md))
 - **Giant Name**: The HIMAONE letters, about 30 m tall, on the river island in the middle of Hinata. One row on wide screens, HIMA over ONE on phones. _Avoid_: rooftop name, letter buildings.
 - **Key Sign**: One of three large signs that say what Aditya does: Interfaces, Design systems, Motion. English leads.
 - **Street Sign**: Any smaller sign (blade, curtain, lantern, tenant board). Mostly Japanese; flavour only, never needed to use the site.
-- **Name Strip**: The slim HTML strip at the hero's bottom edge, drawn as a platform name sign. Carries name, role, city and the work link. _Avoid_: hero card.
+- **Name Obi**: The lying obi at the hero's bottom edge, sleeve A-00. Carries name, role, city and the work link. _Avoid_: name strip, hero card.
+- **Keys**: The cobalt panel beside the Name Obi that sets Day, Sunset or Night and pauses the city. _Avoid_: toolbar.
 - **Look Test**: One finished street corner, approved before the rest of the city is built.
 
 ## Interactive Stage & Chapter Terms

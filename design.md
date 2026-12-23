@@ -74,29 +74,32 @@ Use the palette by role, not as a checklist. Tangerine, butter, pink, mint, and 
 The homepage opens on Hinata, a fictional Japanese city built as a paper scale
 model in Sunnyside's own colours. It lives in the hero only: scrolling flies the
 camera from the whole city in late-morning sun to the station wall at dusk, where
-the departures board links to every chapter. The chapters below keep their own
-design.
+the departures board links to every chapter. Everything below the hero follows
+[Side A Obi](#side-a-obi--the-landing-page-below-the-hero).
 
 **Colour**
 
 The city uses the exact colours of `/sunnyside`, in the same proportions: mostly
-cream, one loud cobalt field, small pure accents. The two greens and the slate
-come from the first paper city (`studio/hero-city/paper-city-scene.ts`). The
+cream, one loud cobalt field, small pure accents. On buildings and vehicles these
+are the enamels of HIMA DISC and HIMA CAPSULE, in their satin finish. The
 light is near white and set so paint shows close to its real value; the blue sky
 you see does not tint the buildings.
 
-| Role               | Where                                  | Colour                                          |
-| ------------------ | -------------------------------------- | ----------------------------------------------- |
-| Paper              | Most walls and roofs, HIMAONE, station | `#fffaf1`, `#f3ecdf`, `#e9dfcf`                 |
-| Cobalt field       | Sea (the cutting mat), mountain, sky   | `#3d53d6`, `#2c3cae`, opening to `#a9c8ff`      |
-| Small, loud things | Rooftop plant, tower, bridges, signs   | `#ff6a2b`, `#ffd23f`, `#ffb6e1`                 |
-| Green              | Lawns, trees, a few buildings          | `#58c474`, `#48bd99`, `#2b9e7c`, `#b7e4c7`      |
-| Road               | Streets                                | `#b4c3f2`, a pale cobalt                        |
-| Ink                | Lettering, sign faces, thin parts      | `#191a2e`, `#34385e`. Never on a roof or a road |
+| Role               | Where                                    | Colour                                          |
+| ------------------ | ---------------------------------------- | ----------------------------------------------- |
+| Paper              | Most walls and roofs, HIMAONE, station   | `#fffaf1`, `#f3ecdf`, `#e9dfcf`                 |
+| Cobalt field       | Sea (the cutting mat), mountain, sky     | `#3d53d6`, `#2c3cae`, opening to `#a9c8ff`      |
+| Small, loud things | Rooftop plant, tower, bridges, signs     | `#ff6a2b`, `#ffd23f`, `#ffb6e1`                 |
+| Green              | Lawns and trees; mint on a few buildings | `#58c474`, `#48bd99`, `#2b9e7c`, `#b7e4c7`      |
+| Road               | Streets                                  | `#b4c3f2`, a pale cobalt                        |
+| Ink                | Lettering, sign faces, thin parts        | `#191a2e`, `#34385e`. Never on a roof or a road |
 
 The hour is the reader's to choose: Day, Sunset or Night, from the control beside
 the pause button. Until they pick one, the scroll takes the day to sunset. Night
 is cobalt (`#1d2258` to `#4c5fe0`) with a cream moon, never black.
+
+Buildings behind HIMAONE are always pale sky (`#a9c8ff`, `#c9dcff`), never cream, so
+the cream letters stand out.
 
 Keep it calm: about one roof in four has a colour, about one rooftop hut in
 eleven is tangerine, windows share two close blues and merge into one tone at a
@@ -124,7 +127,7 @@ skips it, along with the pinned ride.
 
 **Rules**
 
-- Real text stays HTML: the name strip holds the `h1`, and the board is links.
+- Real text stays HTML: the name obi holds the `h1`, and the board is links.
 - No invented stats, clients or reviews on signs. Nothing on the shrine or torii.
 - Japanese is secondary, marked `lang="ja"`, and set in the subset at
   `public/fonts/dela-gothic-one-line.woff2`.
@@ -133,9 +136,149 @@ skips it, along with the pinned ride.
 - Every static part goes through `ModelKit` and merges into one mesh. Do not add a
   `THREE.Mesh` per object. A frame is about 19 draw calls.
 
-Chapter 03 (Work) is a **papercraft moodboard**, and the board is one object rather than a bar above a mat: a dark bezel frames a cork surface, the toolbar is printed on that cork, and twelve taped pieces — the six latest releases and the six latest documented systems — sit on it at their own angle, stamped with a rose "Approved / craft" mark, and linked to the archive (`/projects`, `/design-system`) from washi-tape labels. An `Everything / Releases / Systems` switch re-lays the mat with a layout animation, and seven small die-cut shapes — the same stickers the About release liner is peeled from — sit on the cork's edge band: draggable, decorative, never over a piece's copy. Hovering or keyboard-focusing a piece lifts a print of the same cover (`.peek`, ~44% of the mat wide, capped at 30rem) in front of the piece: it is aligned over that card's own artwork, hanging ~18px past its lower edge, kept below the toolbar and inside the mat, pointer-transparent, and never opened by a tap. Filtering re-lays the board with `layout="position"`; each piece carries its own vertical offset (`--cell-drop`), so a filter change glides cards instead of re-dealing their heights. The gamification is paper, not chrome — stamping a piece or peeling a scrap fills a mono counter, `Lucky dip` rings a random piece, `Paper party` throws paper confetti and re-tilts the board. Reduced motion drops the tilt, the confetti, and the re-toss while keeping the counters and the dip usable. `features/landing-page/studio/work-gallery/` owns that board; the chapter around it stays in `projects.tsx`.
+### The page around the city
 
-Treat this as the current landing-page direction. The former isolated hero diorama, rack, DAW, device-wall, and LCD concepts are historical and are not the visual source for new landing-page work.
+The city is the cover art and the page is the sleeve, so **every obi is HTML and
+none is in the model**.
+
+| Part             | Look                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Name obi         | A lying butter obi: `A-00 街`, the `h1`, role, work link, wave pattern. It is pulled off sideways at the station |
+| Keys             | Cobalt panel, cream keys with a written label, the chosen one pressed in and butter; pause is a round coin       |
+| Departures board | Cobalt frame, butter header, and per row the obi of its sleeve from `obi/theme.ts`                               |
+| Clouds           | The middle one wears `A-00 街`                                                                                   |
+
+## Side A Obi — the landing page below the hero
+
+> **Status:** approved direction, 24 December 2026, and built on the landing page. The order and what is left are in [`plan.md`](./plan.md).
+
+![The Side A Obi theme board](./design/obi/theme-board.webp)
+
+**The idea.** In Japan, records and CDs are sold wearing an [obi](https://kaishu-vinyl.com/blogs/guides/what-is-an-obi-strip): a loose paper band with the title, a sales line, the price and the catalogue number. The band speaks Japanese; the sleeve underneath stays untouched. Side A already treats this portfolio as a record, so every section, card and pop-up now wears one.
+
+**Sunnyside is the sleeve. Japan is the obi.** That sentence settles most questions: paper, ink, Syne, marker script, tape and stickers stay exactly as they are. Japanese lettering, pattern and shop detail live on the band and in the objects, never spread over everything.
+
+### What stays Sunnyside, and what is new
+
+| Kept from `/sunnyside`                                                      | New with the obi                      |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| Section marker: circled number, rule, mono label, marker script, Syne title | The obi beside it                     |
+| Sheet: 2px ink edge, 5px corners, hard shadow, about 2° tilt, striped tape  | Sheets can wear a small obi           |
+| Buttons and pills: 1.5px ink edge, 4px and 2px hard shadows                 | Hanko stamp for "done" and "taken"    |
+| Die-cut stickers with a white edge                                          | Four patterns cut from the sun mark   |
+| One sun with a face                                                         | The sun travels through every section |
+
+### The obi
+
+One component, three sizes. From top to bottom it always reads in the same order:
+
+| Part | What it holds                        | Rule                                                                                                      |
+| ---- | ------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Code | `A-03`, or a shelf code such as `B3` | Butter pill on large, plain mono on small                                                                 |
+| Word | One Japanese word, set vertically    | Never the only place a meaning lives. `lang="ja"`, hidden from screen readers when it repeats the heading |
+| Line | Side and story time, or genre        | Geist Mono, 11px or larger                                                                                |
+| Foot | A pattern block                      | 18 to 28% of the height, with an ink line above it                                                        |
+
+| Size       | Width                                                          | Used on                         |
+| ---------- | -------------------------------------------------------------- | ------------------------------- |
+| Large      | 72 to 88px; on phones it turns into a 44px band across the top | Sections                        |
+| Medium     | 52 to 64px, or about a fifth of the card                       | CDs, sheets, pop-ups            |
+| Lying down | 56 to 96px tall                                                | Bento, gachapon booklet, footer |
+
+It is paper: flat colour, 2px ink edges, no gradient, no shine. It may be **pulled off**, and that is its one signature motion: opening something always starts by sliding its obi away.
+
+### Patterns
+
+All four come from the sun mark, so they belong to Sunnyside and not to a stock library. Ink on a brand colour.
+
+| Name         | Comes from                    | Traditional relative     |
+| ------------ | ----------------------------- | ------------------------ |
+| **Sun wave** | Half suns with a centre dot   | _Seigaiha_, waves        |
+| **Ray**      | The sun's triangular rays     | _Uroko_, scales          |
+| **Ring**     | The sun's outline, overlapped | _Shippō_, linked circles |
+| **Check**    | Squares holding small suns    | _Ichimatsu_, checks      |
+
+A pattern fills a band, a foot or a cloth. Never a whole background, and never behind text.
+
+### Sleeves: one ground and one obi each
+
+| Section             | Ground           | Text  | Obi and pattern     | Word |
+| ------------------- | ---------------- | ----- | ------------------- | ---- |
+| A-01 About          | Paper `#f3ecdf`  | Ink   | Cobalt, Sun wave    | 人   |
+| A-02 Show & tell    | Night `#1d2258`  | Cream | Tangerine, Ray      | 試作 |
+| A-03 Work           | Cobalt `#3d53d6` | Cream | Butter, Ring        | 作品 |
+| A-04 Skills         | Butter `#ffd23f` | Ink   | Cobalt, Check       | 弁当 |
+| A-05 Contact        | Pink `#ffb6e1`   | Ink   | Mint, Ray           | 便り |
+| Back cover (footer) | Cobalt `#3d53d6` | Cream | Tangerine, Sun wave | 朝   |
+
+"One loud field at a time" still holds: a sleeve has one ground, and only one sleeve is being read.
+
+**Contrast, computed:** ink on tangerine 5.98, on butter 11.84, on pink 10.61, on mint 12.16 · cream on cobalt 5.93, on night 14.2 · butter on night 10.23.
+**Not for text:** ink on cobalt 2.77, cream on tangerine 2.75, cobalt on pink 3.82, muted on pink 4.06. Butter on cobalt and cobalt on butter (both 4.27) are for large titles only.
+
+### Type
+
+- **Syne 800** for titles, sentence case, as on `/sunnyside`.
+- **Marker script** once per section, three words at most.
+- **Geist** for reading. **Geist Mono** for codes and labels, never below 11px here.
+- **Japanese display:** Dela Gothic One, whose weight and width sit well beside Syne. The site already ships a small subset; it is extended with only the characters in use. A native reader approves every word before launch.
+
+### Transitions: sleeves in a crate
+
+There is one transition for the whole page. A section holds still while the next slides up over it with 24px rounded top corners, as records do in a shop crate.
+
+- The next sleeve starts **underneath the edge of the last one**, so there is nothing to see between them. A gap is impossible, not merely avoided.
+- Each sleeve carries a **divider tab**, like the name cards in a Japanese record shop: Japanese word, code, English name. It shows before the sleeve arrives and works as a link.
+- The one being covered shrinks to 0.96 and dims by 12%. Nothing else moves.
+- The sun hops from one sleeve to the next over the edge.
+- Reduced motion: no pinning and no shrinking. The sleeves simply follow each other, still touching.
+
+### Real objects
+
+Things are drawn from the real one: its parts, proportions and order of use. Then they are painted in Sunnyside.
+
+| Rule                                                                                                                  | Why                                           |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| **If you can touch it, it has depth.** The vending machine and gachapon are 3D; sheets, CDs and food have an ink edge | It says what is interactive without words     |
+| **If you can't, it is flat shapes** in two or three tints of the ground, with no ink edge                             | Scenery stays behind, and is only ever a hint |
+| Proportions come from the real object and are written in millimetres                                                  | It reads as real even in cobalt               |
+| Our own brands only: HIMA MART, HIMA DISC, HIMA CAPSULE                                                               | No real shop, maker or train line             |
+| No invented facts printed on objects. A price is the project's year                                                   | Everything on the page is true                |
+
+### Type that plays
+
+**One word, one object, one move per screen.** Type carries the page and objects are guests. The empty space is planned, not left over.
+
+| Move                 | Rule                                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Opener**           | One Japanese word fills the flat ground, then becomes the obi. Once per section, always first. This is the signature     |
+| **Stretch**          | A Syne title runs from weight 400 to 800 and grows about 1.8 times wider. Two lines at most. The final width is reserved |
+| **Fill**             | One sentence turns from 16% to full ink, word by word                                                                    |
+| **Sticker sentence** | Up to four stickers sit between the words, on the baseline, at cap height                                                |
+| **Sheet over word**  | A taped sheet slides over giant type and stops. The type behind is never needed                                          |
+| **Act it out**       | The words do what they say. Only when the meaning is really there                                                        |
+| **Sound word**       | One manga sound in Dela Gothic, tilted, gone in 500ms. Only in answer to something the reader did                        |
+
+- **Real text, always.** Split letters are hidden from screen readers and the whole sentence is given once.
+- **Paragraphs never play.** They arrive on a sheet and stay still.
+- **Giant** means the word fills at least 60% of the shorter side of the screen. If it is smaller, it is a title, not an opener.
+
+**Sound words:** ピッ press · チャリン coin · ガタン drop · ガチャ crank · ポン pop · パカッ lid · ペタッ stamp.
+
+### Motion
+
+Uses the existing tokens: `--fast` 160ms press, `--ui` 220ms hover, `--enter` 700ms, `--slap` 620ms.
+
+- **Pull:** an obi slides along its own length, 420ms, `cubic-bezier(.7,0,.2,1)`.
+- **Drop:** things fall with gravity and settle once. No floating.
+- **Hold:** text never moves while it is being read.
+- At most two idle movements on screen, both stopped by reduced motion.
+
+### Words
+
+_Sleeve:_ a section. _Obi:_ the band. _Tab:_ the divider that names the next sleeve. _CD:_ a project. _Capsule:_ a design system. _Haul:_ what the visitor took. _Opener:_ the giant word that becomes the obi. _Sound word:_ a manga sound set as type. _Avoid:_ card (say sheet or CD), join, konbini brand names.
+
+Paper Town (the hero) and Side A Obi (everything below it) are the current landing-page direction. The corkboard, pop-up book, former isolated hero diorama, rack, DAW, device-wall, and LCD concepts are historical and are not the visual source for new landing-page work.
 
 ## Archive wing
 
@@ -240,7 +383,8 @@ palette index chosen by an 8×8 Bayer threshold; there are no gradients, no
 | Design-engineering docs, Markdown twins and notes      | `features/design-engineering/`, `app/(booth)/design-engineering/llms.txt/route.ts`, `docs/design-engineering.md` |
 | Brand-system skill                                     | `skills/sunnyside-brand-system/`                                                                                 |
 | Landing chapters and composition                       | `features/landing-page/studio/studio.tsx`                                                                        |
-| Work chapter moodboard (pieces, stamps, stickers)      | `features/landing-page/studio/work-gallery/`                                                                     |
+| Side A Obi theme board and its renderer                | `design/obi/`                                                                                                    |
+| Generated covers (used by `/projects`)                 | `features/landing-page/studio/work-gallery/`                                                                     |
 | Landing palette, chapters, and principles              | `features/landing-page/studio/studio-data.ts`                                                                    |
 | Landing layout and scoped tokens                       | `features/landing-page/studio/studio.module.css`                                                                 |
 | Sunnyside palette, contrast, type, motion, and exports | `features/design-system/sunnyside-data.ts`                                                                       |

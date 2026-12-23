@@ -1,4 +1,4 @@
-/* The hero: Paper Town in the window, a name strip on the sill, and the clouds
+/* The hero: Paper Town in the window, the name's obi on the sill, and the clouds
    it all rises out of. Palette comes from the studio root. */
 
 @font-face {
@@ -27,8 +27,9 @@
 
 .hero {
   position: relative;
-  height: 260vh;
-  height: 260svh;
+  /* The last screen is held still while the first sleeve slides over it. */
+  height: 360vh;
+  height: 360svh;
 }
 
 .pin {
@@ -76,51 +77,80 @@
   }
 }
 
-/* ── Name strip ─────────────────────────────────────────────────────────── */
+/* ── The sill: the name's obi, and the keys beside it ───────────────────── */
 
-.strip {
+.sill {
   position: absolute;
   z-index: 3;
-  bottom: clamp(0.8rem, 2.4vh, 1.4rem);
-  left: 50%;
+  right: clamp(0.8rem, 2vw, 1.4rem);
+  bottom: clamp(0.9rem, 2.4vh, 1.5rem);
+  left: clamp(0.8rem, 2vw, 1.4rem);
   display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  width: max-content;
-  max-width: calc(100% - 1.6rem);
-  min-height: 4rem;
-  padding: 0.5rem 0.6rem 0.5rem 1.4rem;
-  translate: -50% 0;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.9rem;
+  pointer-events: none;
+}
+
+.sill > * {
+  pointer-events: auto;
+}
+
+/* A record's paper band, lying down: code, word, title, pattern. */
+.obi {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 4.6rem;
   border: 2px solid var(--ink);
-  border-radius: 14px;
-  background: var(--paper-hi);
+  border-radius: 3px;
+  background: var(--butter);
   color: var(--ink);
   box-shadow: 0 5px 0 var(--ink);
   transition:
-    transform 0.45s var(--ease-out),
-    opacity 0.25s ease,
+    transform 0.55s var(--ease-out),
     visibility 0s;
 }
 
-.hero[data-beat='wall'] .strip {
+/* Opening something starts by pulling its obi off, and this opens the ride. */
+.hero[data-beat='wall'] .obi {
   visibility: hidden;
-  opacity: 0;
-  transform: translateY(1.5rem);
+  transform: translateX(-110vw);
   transition:
-    transform 0.3s ease-in,
-    opacity 0.25s ease,
-    visibility 0s 0.3s;
+    transform 0.42s cubic-bezier(0.7, 0, 0.84, 0),
+    visibility 0s 0.42s;
 }
 
-.strip > div {
+.obiCode {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 1rem;
+  border-right: 2px solid var(--ink);
+  font:
+    500 0.82rem var(--font-geist-mono),
+    monospace;
+}
+
+.obiCode > [lang] {
+  font:
+    400 2.3rem/1 'Dela Obi',
+    'Hiragino Sans',
+    'Noto Sans JP',
+    sans-serif;
+}
+
+.title {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1.3rem;
+  padding: 0.5rem 1.3rem;
 }
 
 .name {
   font-family: var(--font-syne), var(--font-space-grotesk), sans-serif;
-  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -128,17 +158,20 @@
 }
 
 .role {
+  max-width: 8.2rem;
   font-size: 0.95rem;
-  line-height: 1.35;
-  color: var(--muted);
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .work {
   display: inline-flex;
   flex: none;
   align-items: center;
+  align-self: center;
   gap: 0.45rem;
-  min-height: 2.75rem;
+  min-height: 2.9rem;
+  margin-right: 1.1rem;
   padding: 0 1.15rem;
   border-radius: 9px;
   background: var(--ink);
@@ -158,95 +191,114 @@
   height: 1.05em;
 }
 
-/* ── Pause ──────────────────────────────────────────────────────────────── */
+.obiFoot {
+  position: relative;
+  flex: none;
+  width: clamp(4rem, 8vw, 8rem);
+  border-left: 2px solid var(--ink);
+}
 
-.pause {
+.obiFoot > svg,
+.tagFoot > svg {
   position: absolute;
-  z-index: 3;
-  right: clamp(0.8rem, 2vw, 1.4rem);
-  bottom: clamp(0.8rem, 2.4vh, 1.4rem);
+  inset: 0;
+}
+
+/* The front of the machine: a cobalt body, butter keys and one coin. */
+.keys {
+  display: flex;
+  flex: none;
+  gap: 0.35rem;
+  padding: 0.42rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--cobalt);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.hours {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.keys button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.28rem;
+  min-width: 3.2rem;
+  color: var(--paper-hi);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.keys i {
   display: grid;
   place-items: center;
   width: 2.75rem;
-  height: 2.75rem;
+  height: 2rem;
   border: 2px solid var(--ink);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--paper-hi);
   color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  transition:
+    translate 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    background-color 0.15s ease;
 }
 
-.pause:hover {
+.keys button:hover i {
+  background: var(--sky, #a9c8ff);
+}
+
+/* A key that is chosen stays pushed in. */
+.keys button[aria-pressed='true'] i,
+.keys button:active i {
+  translate: 0 3px;
+  background: var(--butter);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.keys button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.keys button:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid var(--butter);
+  outline-offset: 1px;
+}
+
+.keys .pause {
+  margin-left: 0.15rem;
+  padding-left: 0.4rem;
+  border-left: 2px solid rgb(25 26 46 / 0.35);
+}
+
+.pause i {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
   background: var(--butter);
 }
 
-.pause svg {
+.keys svg {
   width: 1rem;
   height: 1rem;
 }
 
-/* ── Time of day ────────────────────────────────────────────────────────── */
-
-.hours {
-  position: absolute;
-  z-index: 3;
-  right: calc(clamp(0.8rem, 2vw, 1.4rem) + 3.4rem);
-  bottom: clamp(0.8rem, 2.4vh, 1.4rem);
-  display: flex;
-  gap: 2px;
-  height: 2.75rem;
-  padding: 2px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: var(--paper-hi);
-}
-
-.hours button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-width: 2.75rem;
-  padding: 0 0.7rem;
-  border-radius: 6px;
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background-color 0.15s ease;
-}
-
-.hours button:hover {
-  background: var(--paper-lo);
-}
-
-.hours button[aria-pressed='true'] {
-  background: var(--butter);
-}
-
-.hours svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-/* Beside the name strip there is only room for the signs. */
-@media (max-width: 1240px) {
-  .hours button {
-    padding: 0;
+/* No room beside the band: the keys sit on top of it. */
+@media (max-width: 1199px) {
+  .sill {
+    flex-direction: column-reverse;
+    align-items: center;
   }
 
-  .hours span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
-/* Between a phone and a small laptop the strip takes the whole row. */
-@media (min-width: 768px) and (max-width: 1100px) {
-  .hours {
-    bottom: calc(clamp(0.8rem, 2.4vh, 1.4rem) + 5rem);
-    right: clamp(0.8rem, 2vw, 1.4rem);
+  .keys {
+    align-self: flex-end;
   }
 }
 
@@ -282,6 +334,21 @@
   to {
     transform: translate(calc(var(--side) * 1.1vw), -0.7vh);
   }
+}
+
+/* The band on the middle cloud, in the drawing's own units. */
+.cloudCode {
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+}
+
+.cloudWord {
+  font:
+    400 40px 'Dela Obi',
+    'Hiragino Sans',
+    'Noto Sans JP',
+    sans-serif;
 }
 
 /* The lift: far clouds leave slowly, near ones quickly, all of them up. The
@@ -327,11 +394,12 @@
 .board {
   width: 100%;
   overflow: hidden;
-  border: 3px solid var(--ink);
-  border-radius: 16px;
-  background: #14163a;
+  padding: clamp(6px, 0.9vw, 12px);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: var(--cobalt);
   color: var(--paper-hi);
-  box-shadow: 0 10px 0 rgb(25 26 46 / 0.35);
+  box-shadow: 0 10px 0 var(--ink);
   visibility: hidden;
   opacity: 0;
   transform: translateY(-0.75rem);
@@ -358,6 +426,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.8rem 1.15rem;
+  border: 2px solid var(--ink);
+  border-radius: 9px 9px 0 0;
   background: var(--butter);
   color: var(--ink);
   font-family: var(--font-syne), sans-serif;
@@ -376,15 +446,16 @@
 .boardRows {
   margin: 0;
   padding: 0;
+  background: #14163a;
   list-style: none;
 }
 
 .boardRow {
   display: grid;
-  grid-template-columns: 3.4rem auto minmax(0, 1fr) auto;
+  grid-template-columns: 9.4rem auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.62rem 1.15rem;
+  padding: 0.55rem 1.15rem 0.55rem 0.6rem;
   border-top: 1px solid rgb(255 250 241 / 0.13);
   transition: background-color 0.15s ease;
 }
@@ -400,7 +471,41 @@
   outline-offset: -4px;
 }
 
-.boardCode,
+/* Each row wears the obi of the sleeve it goes to. */
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: clamp(1.7rem, 2.6vw, 2.3rem);
+  padding-left: 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tagCode {
+  font:
+    500 0.78rem var(--font-geist-mono),
+    monospace;
+}
+
+.tagWord {
+  font:
+    400 1.2rem/1 'Dela Obi',
+    'Hiragino Sans',
+    'Noto Sans JP',
+    sans-serif;
+}
+
+.tagFoot {
+  position: relative;
+  width: 2.1rem;
+  height: 100%;
+  margin-left: auto;
+  border-left: 2px solid var(--ink);
+  color: var(--ink);
+}
+
 .boardStatus {
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.82rem;
@@ -465,36 +570,65 @@
 }
 
 .boardFoot {
-  padding: 0.75rem 1.15rem;
-  border-top: 1px solid rgb(255 250 241 / 0.13);
+  padding: 0.7rem 0.6rem 0.3rem;
   font-size: 0.86rem;
-  color: rgb(255 250 241 / 0.78);
+  color: var(--paper-hi);
 }
 
 /* ── Phones ─────────────────────────────────────────────────────────────── */
 
 @media (max-width: 767px) {
-  .strip {
-    right: 0.8rem;
-    left: 0.8rem;
-    justify-content: space-between;
-    gap: 0.8rem;
-    width: auto;
-    max-width: none;
-    padding-left: 1rem;
-    translate: none;
+  .sill {
+    align-items: stretch;
+    gap: 0.7rem;
   }
 
-  .strip > div {
+  .obi {
+    position: relative;
     display: grid;
-    gap: 0.1rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-bottom: 14px;
+  }
+
+  /* The pattern runs along the edge: there is no room for it at the end. */
+  .obiFoot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 14px;
+    border: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .obiCode {
+    flex-direction: column;
+    grid-row: 1 / 3;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
+  }
+
+  .obiCode > [lang] {
+    font-size: 2rem;
+  }
+
+  .title {
+    display: contents;
   }
 
   .name {
-    font-size: clamp(0.86rem, 4.3vw, 1.25rem);
+    grid-column: 2 / 4;
+    padding: 0.7rem 0.75rem 0.1rem;
+    font-size: clamp(0.9rem, 5.2vw, 1.7rem);
   }
 
   .role {
+    align-self: center;
+    max-width: none;
+    padding-left: 0.75rem;
     font-size: 0.84rem;
   }
 
@@ -504,24 +638,15 @@
   }
 
   .work {
+    grid-column: 3;
+    min-height: 2.75rem;
+    margin: 0.2rem 0.6rem 0.55rem 0;
     padding-inline: 0.9rem;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
   }
 
   .work svg {
     display: none;
-  }
-
-  .pause {
-    top: 4.2rem;
-    right: 0.8rem;
-    bottom: auto;
-  }
-
-  .hours {
-    top: 4.2rem;
-    right: 4rem;
-    bottom: auto;
   }
 
   .boardHead {
@@ -531,18 +656,28 @@
   }
 
   .boardRow {
-    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    grid-template-columns: 3.4rem minmax(0, 1fr) auto;
     gap: 0.25rem 0.6rem;
     min-height: 2.9rem;
-    padding: 0.6rem 0.85rem;
+    padding: 0.6rem 0.7rem 0.6rem 0.45rem;
   }
 
   .boardNote {
     display: none;
   }
 
-  .boardCode {
-    font-size: 0.76rem;
+  .tag {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .tagCode {
+    font-size: 0.72rem;
+  }
+
+  .tagWord,
+  .tagFoot {
+    display: none;
   }
 
   .boardStatus {
@@ -567,12 +702,13 @@
   }
 
   .boardRow {
-    grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+    grid-template-columns: 9.4rem minmax(0, 1fr) auto;
   }
 }
 
 @media (max-width: 359px) {
-  .role {
+  .role,
+  .obiCode > span:first-child {
     display: none;
   }
 }
@@ -635,7 +771,7 @@
     animation: none;
   }
 
-  .hero .strip {
+  .hero .obi {
     visibility: visible;
     opacity: 1;
     transform: none;

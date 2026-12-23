@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 
+import { SLEEVE_ZERO } from './sleeve-zero'
+
 import styles from './hero.module.css'
 
 /**
@@ -40,6 +42,49 @@ const SHEETS: Record<string, readonly [string, string]> = {
   paper: ['var(--paper-hi)', '#e9dfcf'],
 }
 
+/** The middle cloud wears the record's band while the page loads. */
+const WEARS_OBI = 5
+
+function CloudObi() {
+  const [x, w] = [262, 54]
+  return (
+    <g clipPath="url(#cloud-obi)">
+      <clipPath id="cloud-obi">
+        <path d={PATH} />
+      </clipPath>
+      <clipPath id="cloud-obi-paper">
+        <rect x={x} y="0" width={w} height="200" />
+      </clipPath>
+      <rect x={x} y="0" width={w} height="200" fill="#ffd23f" />
+      <g
+        clipPath="url(#cloud-obi-paper)"
+        fill="none"
+        stroke="#191a2e"
+        strokeWidth="1.3"
+      >
+        {[0, 1, 2, 3].map((row) =>
+          [0, 1, 2, 3].map((i) => (
+            <path
+              key={`${row}${i}`}
+              d={`M${x + i * 18 - (row % 2) * 9} ${156 + row * 9}a9 9 0 0 1 18 0m-13 0a4 4 0 0 1 8 0`}
+            />
+          )),
+        )}
+        <path d={`M${x} 146H${x + w}`} />
+        <path d={`M${x} 0V200M${x + w} 0V200`} />
+      </g>
+      <g fill="#191a2e" textAnchor="middle">
+        <text x={x + w / 2} y="76" className={styles.cloudCode}>
+          {SLEEVE_ZERO.code}
+        </text>
+        <text x={x + w / 2} y="124" className={styles.cloudWord} lang="ja">
+          {SLEEVE_ZERO.word}
+        </text>
+      </g>
+    </g>
+  )
+}
+
 /** Cut paper: a sheet, and the same sheet in shade showing under its edge. */
 export function Clouds({
   state,
@@ -77,6 +122,7 @@ export function Clouds({
           <g className={state === 'still' ? styles.drift : undefined}>
             <path d={PATH} transform="translate(0 9)" fill={SHEETS[sheet][1]} />
             <path d={PATH} fill={SHEETS[sheet][0]} />
+            {i === WEARS_OBI ? <CloudObi /> : null}
           </g>
         </svg>
       ))}

@@ -1,0 +1,357 @@
+'use client'
+
+import Image from 'next/image'
+
+import { WORK_PROJECTS } from '@/data/projects'
+import type { DesignCase } from '@/features/case-library/cases'
+
+import { Bento } from '../bento/bento'
+import { Arcade, Konbini } from '../machines/arcade'
+import { WORK_RUN } from '../machines/model/views'
+import { Glide } from '../obi/glide'
+import { Obi, Sheet } from '../obi/parts'
+import { Beat, Sleeve } from '../obi/sleeve'
+import { SunPath } from '../obi/sun-path'
+import { SLEEVES } from '../obi/theme'
+import { ActOut } from '../obi/type/act'
+import { Opener } from '../obi/type/opener'
+import { Sentence } from '../obi/type/sentence'
+import { SheetOver } from '../obi/type/sheet-over'
+import { Stretch } from '../obi/type/stretch'
+import { Atom, Sun as SunMark } from '../studio/doodles'
+import { ScriptWord } from '../studio/script-word'
+import { ABOUT_FACTS, PRINCIPLES } from '../studio/studio-data'
+import { BackCover } from './back-cover'
+import { Contact } from './contact'
+import { Names } from './names'
+import { Out } from './out'
+import { Platforms } from './platforms'
+import base from '../obi/base.module.css'
+import styles from './side-a.module.css'
+
+const TITLES = {
+  about: ['I make the', 'interface and', 'the thing', 'behind it.'],
+  aboutTall: ['I make', 'the inter-', 'face and', 'the thing', 'behind it.'],
+  showcase: ['Small studies,', 'made after', 'hours.'],
+  showcaseTall: ['Small', 'studies,', 'made', 'after', 'hours.'],
+  work: ['Work that', 'shipped.'],
+  workTall: ['Work', 'that', 'shipped.'],
+  skills: ['What I', 'reach for.'],
+  skillsTall: ['What I', 'reach', 'for.'],
+}
+
+const NUMBERS = [
+  'No',
+  'One',
+  'Two',
+  'Three',
+  'Four',
+  'Five',
+  'Six',
+  'Seven',
+  'Eight',
+  'Nine',
+  'Ten',
+  'Eleven',
+  'Twelve',
+  'Thirteen',
+  'Fourteen',
+  'Fifteen',
+  'Sixteen',
+  'Seventeen',
+  'Eighteen',
+  'Nineteen',
+]
+const TENS = [
+  '',
+  '',
+  'Twenty',
+  'Thirty',
+  'Forty',
+  'Fifty',
+  'Sixty',
+  'Seventy',
+  'Eighty',
+  'Ninety',
+]
+/** Counts come from the data and are written as words. */
+export const inWords = (n: number) =>
+  n < 20
+    ? NUMBERS[n]
+    : n < 100
+      ? `${TENS[Math.floor(n / 10)]}${n % 10 ? `-${NUMBERS[n % 10].toLowerCase()}` : ''}`
+      : String(n)
+
+function About() {
+  const theme = SLEEVES.about
+  const [home, practice, off] = [ABOUT_FACTS[2], ABOUT_FACTS[1], ABOUT_FACTS[3]]
+  return (
+    <Sleeve id="about" theme={theme} run={4.35}>
+      <Opener theme={theme} />
+      <SunPath
+        stops={[
+          { at: 0, x: 0.86, y: 0.16, size: 86, form: 'face' },
+          { at: 1.1, x: 0.9, y: 0.84, size: 74, form: 'face' },
+          { at: 2.25, x: 0.9, y: 0.84, size: 74, form: 'face' },
+          { at: 2.75, x: 0.8, y: 0.3, size: 104, form: 'face' },
+          { at: 3.1, x: 0.8, y: 0.3, size: 104, form: 'face' },
+          { at: 3.3, x: 0.9, y: 0.86, size: 74, form: 'face' },
+          {
+            at: 4.3,
+            x: 0.88,
+            y: 0.72,
+            tall: [0.86, 0.74],
+            size: 84,
+            form: 'face',
+          },
+        ]}
+      />
+      <Beat from={0} to={0.55}>
+        <Stretch
+          id="about-title"
+          lines={TITLES.about}
+          tall={TITLES.aboutTall}
+          accent={{ from: 3, color: '#3d53d6' }}
+          tallAccent={{ from: 4, color: '#3d53d6' }}
+        />
+      </Beat>
+      <Beat from={0.55} to={1.15}>
+        <Sentence
+          size="huge"
+          pieces={[
+            'I’m Aditya',
+            {
+              key: 'me',
+              art: (
+                <Image
+                  src="/memoji-1.webp"
+                  alt=""
+                  width={110}
+                  height={110}
+                  className={styles.memoji}
+                />
+              ),
+            },
+            'a design engineer in Jakarta',
+            { key: 'sun', art: <SunMark /> },
+            'six years into React',
+            { key: 'atom', art: <Atom /> },
+          ]}
+        />
+      </Beat>
+      <Beat from={1.15} to={1.8}>
+        <SheetOver
+          giant={<ScriptWord text="hello!" className={styles.hello} />}
+        >
+          <Sheet
+            tape
+            obi={<Obi code="A-01" word="人" pattern="ray" color="#ffb6e1" />}
+          >
+            <p className={styles.read}>
+              Over the past several years I&apos;ve built product interfaces for
+              teams in manufacturing, developer tools, and finance, mostly where
+              a design has to hold up against messy data, real browsers, and
+              tight deadlines. I prototype directly in code, shape the component
+              API and state behind the UI, and hand off working pull requests
+              instead of static specs.
+            </p>
+            <dl className={styles.facts}>
+              {[home, practice, off].map((fact) => (
+                <div key={fact.key}>
+                  <dt>{fact.key}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.links}>
+              <Out href="https://letterboxd.com/adityahimaone/">Letterboxd</Out>
+              <Out href="https://open.spotify.com/user/212nmrqpklzmvpntgorzpavgq">
+                Spotify
+              </Out>
+            </p>
+          </Sheet>
+        </SheetOver>
+      </Beat>
+      <Beat from={1.8} to={2.6} className={styles.full}>
+        <Platforms />
+      </Beat>
+      {PRINCIPLES.map((principle, i) => {
+        const cut = [2, 1, 3][i]
+        const words = principle.title.split(' ')
+        return (
+          <Beat
+            key={principle.number}
+            from={2.6 + i * 0.4}
+            to={3 + i * 0.4}
+            stay={i === 2}
+          >
+            <ActOut
+              act={(['clear', 'push', 'hand'] as const)[i]}
+              lead={words.slice(0, cut).join(' ')}
+              rest={words.slice(cut).join(' ')}
+            />
+          </Beat>
+        )
+      })}
+    </Sleeve>
+  )
+}
+
+function Studies() {
+  const theme = SLEEVES.showcase
+  return (
+    <Sleeve id="showcase" theme={theme} run={2.75}>
+      <Opener theme={theme} />
+      <SunPath
+        stops={[
+          { at: 0, x: 0.88, y: 0.16, size: 84, form: 'lantern' },
+          { at: 1.1, x: 0.9, y: 0.8, size: 74, form: 'lantern' },
+          {
+            at: 1.35,
+            x: 0.92,
+            y: 0.13,
+            tall: [0.88, 0.9],
+            size: 78,
+            form: 'lantern',
+          },
+        ]}
+      />
+      <Beat from={0} to={0.55}>
+        <Stretch
+          id="showcase-title"
+          lines={TITLES.showcase}
+          tall={TITLES.showcaseTall}
+          accent={{ from: 2, color: '#ff6a2b' }}
+          tallAccent={{ from: 4, color: '#ff6a2b' }}
+        />
+      </Beat>
+      <Beat from={0.55} to={2.05} stay>
+        <Names />
+      </Beat>
+    </Sleeve>
+  )
+}
+
+const Disc = () => (
+  <svg viewBox="-50 -50 100 100">
+    <circle r="49" fill="#fff" />
+    <circle r="43" fill="#ff6a2b" />
+    <path d="M0 0L30 -31A43 43 0 0 1 43 0Z" fill="#ffd23f" />
+    <circle r="14" fill="#fff" />
+    <circle r="6" fill="#191a2e" />
+  </svg>
+)
+const Capsule = ({ color = '#ffb6e1' }: { color?: string }) => (
+  <svg viewBox="-50 -50 100 100">
+    <circle r="49" fill="#fff" />
+    <circle r="41" fill="#fffaf1" />
+    <path d="M-41 0a41 41 0 0 0 82 0Z" fill={color} />
+    <path d="M-41 0H41" stroke="#191a2e" strokeWidth="6" />
+    <circle r="41" fill="none" stroke="#191a2e" strokeWidth="6" />
+  </svg>
+)
+
+function Work({ cases }: { cases: readonly DesignCase[] }) {
+  const theme = SLEEVES.work
+  return (
+    <Sleeve id="work" theme={theme} run={WORK_RUN}>
+      <Konbini />
+      <Opener theme={theme} />
+      {/* The quiet before the peak: only the sun, falling like a coin. */}
+      <SunPath
+        stops={[
+          { at: 0.4, x: 0.5, y: -0.12, size: 96, form: 'coin' },
+          {
+            at: 0.95,
+            x: 0.93,
+            y: 0.13,
+            tall: [0.92, 0.112],
+            size: 72,
+            form: 'coin',
+          },
+          {
+            at: 2.3,
+            x: 0.93,
+            y: 0.13,
+            tall: [0.92, 0.112],
+            size: 60,
+            form: 'coin',
+          },
+        ]}
+      />
+      {/* On the wall: the machines come to stand in front of it. */}
+      <Beat from={0.02} to={0.85}>
+        <Stretch
+          id="work-title"
+          lines={TITLES.work}
+          tall={TITLES.workTall}
+          accent={{ from: 1, color: '#ffd23f' }}
+          tallAccent={{ from: 2, color: '#ffd23f' }}
+          most={230}
+        />
+      </Beat>
+      <Arcade cases={cases} />
+      <Beat from={0.88} to={1.55} className={styles.beside}>
+        <Sentence
+          pieces={[
+            `${inWords(WORK_PROJECTS.length)} releases`,
+            { key: 'cd', art: <Disc /> },
+            `in one machine. ${inWords(cases.length)} systems`,
+            { key: 'capsule', art: <Capsule /> },
+            'in four more.',
+          ]}
+        />
+      </Beat>
+    </Sleeve>
+  )
+}
+
+function Skills() {
+  const theme = SLEEVES.skills
+  return (
+    <Sleeve id="skills" theme={theme} run={3.7}>
+      <Opener theme={theme} />
+      <SunPath
+        stops={[
+          { at: 0, x: 0.88, y: 0.16, size: 84, form: 'face' },
+          { at: 1.1, x: 0.88, y: 0.84, size: 84, form: 'face' },
+          {
+            at: 1.5,
+            x: 0.86,
+            y: 0.2,
+            tall: [0.86, 0.2],
+            size: 96,
+            form: 'face',
+          },
+        ]}
+      />
+      <Beat from={0} to={0.6}>
+        <Stretch
+          id="skills-title"
+          lines={TITLES.skills}
+          tall={TITLES.skillsTall}
+          accent={{ from: 1, color: '#2c3cae' }}
+          most={200}
+        />
+      </Beat>
+      <Beat from={0.6} to={3.1} stay>
+        <Bento />
+      </Beat>
+    </Sleeve>
+  )
+}
+
+/** Everything after the hero: one record, six sleeves. See `plan.md`. */
+export function SideA({ cases }: { cases: readonly DesignCase[] }) {
+  return (
+    <div className={`${base.base} ${base.after}`}>
+      <Glide />
+      <About />
+      <Studies />
+      <Work cases={cases} />
+      <Skills />
+      <Contact />
+      <BackCover />
+    </div>
+  )
+}

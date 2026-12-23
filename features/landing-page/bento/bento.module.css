@@ -1,0 +1,534 @@
+/* Straight from above, on flat butter. The box is as tall as the room allows. */
+.table {
+  --w: min(calc(100% - 210px), 980px, calc((100svh - 240px) * 1.52));
+  position: relative;
+  display: grid;
+  place-items: end start;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── The group's name, partly behind the box ── */
+.name {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  margin: 0;
+  color: #3d53d6;
+  font:
+    800 min(20vw, 36svh, calc(89vw / var(--n))) / 0.9 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  opacity: 0;
+}
+.name[data-shown='true'] {
+  opacity: 1;
+  animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.name[lang='ja'] {
+  font: 400 min(26svh, calc(76vw / var(--n))) / 1 var(--obi-ja);
+  letter-spacing: 0;
+}
+
+/* ── The box ── */
+.box {
+  /* What is inside is measured in shares of the box. */
+  container-type: inline-size;
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1.52;
+  padding: 1.7%;
+  border: 3px solid #191a2e;
+  border-radius: 34px;
+  background: #2a2c4a;
+  box-shadow:
+    inset 0 0 0 5px #3c3f66,
+    16px 20px 0 rgb(25 26 46 / 20%);
+  transition: rotate 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.table[data-now='0'] .box {
+  rotate: 2.4deg;
+}
+.table[data-now='1'] .box {
+  rotate: -2.2deg;
+}
+.table[data-now='2'] .box {
+  rotate: -1deg;
+}
+.table[data-now='3'] .box {
+  rotate: 1.2deg;
+}
+.trays {
+  display: grid;
+  grid-template: 'build systems' 1fr 'build motion' 1fr 'also also' 0.94fr / 0.84fr 1fr;
+  gap: 1.5%;
+  height: 100%;
+}
+.tray {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 3px solid #191a2e;
+  border-radius: 18px;
+  background: var(--tone);
+  box-shadow: inset 5px 7px 0 rgb(25 26 46 / 20%);
+  transition: filter 0.3s;
+}
+.tray[data-lit='false'] {
+  filter: brightness(0.78) saturate(0.85);
+}
+.tray[data-tray='build'] {
+  --tone: #3d53d6;
+  grid-area: build;
+  color: #fffaf1;
+}
+.tray[data-tray='systems'] {
+  --tone: #ffb6e1;
+  grid-area: systems;
+}
+.tray[data-tray='motion'] {
+  --tone: #b7e4c7;
+  grid-area: motion;
+}
+.tray[data-tray='also'] {
+  --tone: #a9c8ff;
+  grid-area: also;
+}
+.tray h3 {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 6px;
+  margin: 0;
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+}
+.tray > p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tray ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0 1.5%;
+  list-style: none;
+}
+.tray[data-tray='build'] ul,
+.tray[data-tray='also'] ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tray[data-tray='also'] ul {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.tray li {
+  min-width: 0;
+}
+/* The sixth place in the rice is the sun's. */
+.egg {
+  position: absolute;
+  right: 4%;
+  bottom: 9%;
+  width: 31%;
+  aspect-ratio: 1;
+}
+
+/* ── One piece ── */
+.piece {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.food {
+  display: block;
+  width: 10.6cqw;
+  margin-top: -1.4cqw;
+  filter: drop-shadow(3px 4px 0 rgb(25 26 46 / 24%));
+  transition:
+    translate 0.22s cubic-bezier(0.3, 1.5, 0.5, 1),
+    rotate 0.22s,
+    filter 0.22s;
+}
+.food svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.tray[data-tray='build'] .food {
+  width: 12.6cqw;
+}
+.tray li:nth-child(even) .food {
+  rotate: 6deg;
+}
+.tray li:nth-child(3n) .food {
+  rotate: -5deg;
+}
+.piece > span:first-child {
+  z-index: 1;
+  transition: translate 0.22s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.piece > span:first-child span {
+  padding: 0.55cqw 1.5cqw 0.55cqw 0.95cqw;
+  font-size: clamp(9.5px, 1.45cqw, 14px);
+}
+.piece:is(:hover, :focus-visible) .food {
+  translate: 0 -9px;
+  rotate: -3deg;
+  filter: drop-shadow(8px 15px 0 rgb(25 26 46 / 20%));
+}
+.piece:is(:hover, :focus-visible) > span:first-child {
+  translate: 0 -11px;
+}
+.piece:focus-visible {
+  outline: none;
+}
+.piece:focus-visible > span:first-child span {
+  background: #ffd23f !important;
+}
+.piece:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -6px 2px;
+  border: 3px solid #ff6a2b;
+  border-radius: 12px;
+}
+.piece[data-eaten='true'] .food {
+  animation: bite 0.3s;
+}
+.done {
+  position: absolute;
+  z-index: 2;
+  top: 42%;
+  left: 50%;
+  translate: -50% 0;
+  scale: 0.86;
+}
+.done > span {
+  background: rgb(255 250 241 / 92%);
+}
+.tray[data-tray='motion'] .food svg {
+  transform-origin: 50% 88%;
+  animation: wiggle 1.5s calc(var(--i) * -0.37s) ease-in-out infinite;
+}
+.tray[data-tray='motion'][data-lit='false'] .food svg {
+  animation-play-state: paused;
+}
+
+/* ── The lid and its band ── */
+.lid {
+  position: absolute;
+  z-index: 3;
+  inset: -7px;
+  border: 3px solid #191a2e;
+  border-radius: 38px;
+  background: linear-gradient(
+      118deg,
+      transparent 18%,
+      rgb(255 255 255 / 42%) 18% 27%,
+      transparent 27% 31%,
+      rgb(255 255 255 / 30%) 31% 34%,
+      transparent 34%
+    ),
+    rgb(214 226 255 / 58%);
+  box-shadow: inset 0 0 0 9px rgb(255 255 255 / 30%);
+}
+.band {
+  position: absolute;
+  z-index: 4;
+  inset: 36% -14px;
+  display: flex;
+  align-items: center;
+  gap: 3%;
+  padding-left: 4%;
+  border: 3px solid #191a2e;
+  background: #3d53d6;
+  color: #fffaf1;
+  box-shadow: 0 9px 0 rgb(25 26 46 / 20%);
+}
+.band b {
+  padding: 4px 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  font:
+    500 13px var(--font-geist-mono),
+    monospace;
+}
+.band span {
+  font: 400 clamp(38px, 7vw, 92px) / 1 var(--obi-ja);
+}
+.band em {
+  font:
+    500 13px var(--font-geist-mono),
+    monospace;
+}
+.band i {
+  align-self: stretch;
+  width: 24%;
+  margin-left: auto;
+  border-left: 3px solid #191a2e;
+}
+
+/* ── What the group is for ── */
+.card {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 36px;
+  width: 236px;
+  margin: 0;
+  padding: 18px 20px 20px;
+  border: 2px solid #191a2e;
+  border-radius: 5px;
+  background: #fffaf1;
+  box-shadow: 9px 11px 0 rgb(25 26 46 / 18%);
+  font-size: 15px;
+  line-height: 1.5;
+  rotate: 2deg;
+  pointer-events: none;
+  opacity: 0;
+}
+.card[data-shown='true'] {
+  opacity: 1;
+  animation: rise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card b {
+  display: block;
+  margin-bottom: 6px;
+  font:
+    800 25px/1.1 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.04em;
+}
+
+/* ── Chopsticks: the tips are where you point ── */
+.sticks {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  width: min(36vw, 520px);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    translate 0.09s linear;
+}
+.sticks svg {
+  display: block;
+  width: 100%;
+  margin-top: -6%;
+  overflow: visible;
+  filter: drop-shadow(10px 16px 0 rgb(25 26 46 / 16%));
+}
+.sticks g {
+  transform-origin: 0 30px;
+  transition: transform 0.16s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.sticks g:first-child {
+  transform: translate(4px, 24px) rotate(30deg);
+}
+.sticks g:last-child {
+  transform: translate(26px, -22px) rotate(18deg);
+}
+.sticks[data-hold='true'] g:first-child {
+  transform: translate(8px, 14px) rotate(27deg);
+}
+.sticks[data-hold='true'] g:last-child {
+  transform: translate(18px, -8px) rotate(21deg);
+}
+.sticks[data-near='true'] {
+  opacity: 1;
+}
+
+@keyframes rise {
+  from {
+    translate: 0 26px;
+    opacity: 0;
+  }
+}
+@keyframes bite {
+  40% {
+    scale: 1.12 0.9;
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-6deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(6deg) scaleY(0.95);
+  }
+}
+
+@media (max-width: 1099px) {
+  .card {
+    bottom: 10px;
+  }
+  /* Its name is behind the box; here it stays for screen readers. */
+  .tray h3 {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* Upright, one tray under the other: phones, and a tablet held upright. */
+@media (max-width: 760px), (max-width: 1099px) and (orientation: portrait) {
+  .table {
+    --w: min(100%, calc((100svh - 318px) * 0.72));
+    place-items: start center;
+    padding-top: min(17vw, 9svh);
+  }
+  .name {
+    top: -14px;
+    font-size: min(27vw, 14svh, calc(100vw / var(--n)));
+  }
+  .name[lang='ja'] {
+    top: -4px;
+    font-size: min(9svh, calc(82vw / var(--n)));
+  }
+  .box {
+    aspect-ratio: 0.72;
+    border-radius: 24px;
+  }
+  .trays {
+    grid-template: 'build' 1.9fr 'systems' 1fr 'motion' 1fr 'also' 1.9fr / minmax(
+        0,
+        1fr
+      );
+    gap: 1.4cqw;
+  }
+  .tray {
+    border-width: 2px;
+    border-radius: 12px;
+    box-shadow: inset 3px 4px 0 rgb(25 26 46 / 20%);
+  }
+  .tray[data-tray='also'] ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tray[data-tray] .food {
+    width: 14cqw;
+    margin-top: -3.4cqw;
+  }
+  .piece > span:first-child {
+    padding-bottom: 4cqw;
+  }
+  .piece > span:first-child span {
+    padding: 0.7cqw 3cqw 0.7cqw 1.4cqw;
+    font-size: clamp(9.5px, 2.9cqw, 16px);
+    line-height: 1.3;
+  }
+  .egg {
+    right: 6%;
+    bottom: 4%;
+    width: 22%;
+  }
+  .done {
+    top: 26%;
+    scale: 0.6;
+  }
+  .band {
+    inset: 40% -8px;
+  }
+  .band em {
+    display: none;
+  }
+  .lid {
+    border-radius: 28px;
+  }
+  .card {
+    right: 0;
+    bottom: -14px;
+    left: 0;
+    width: auto;
+    padding: 10px 14px 12px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    rotate: 0deg;
+  }
+  .card b {
+    margin-bottom: 2px;
+    font-size: 18px;
+  }
+}
+/* A short phone: the box first, the sentence is for screen readers. */
+@media (max-width: 760px) and (max-height: 700px) {
+  .table {
+    --w: min(100%, calc((100svh - 220px) * 0.72));
+  }
+  .card {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table {
+    height: auto;
+    padding-top: 120px;
+  }
+  .lid,
+  .band,
+  .name,
+  .card,
+  .sticks {
+    display: none;
+  }
+  .box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    rotate: none !important;
+  }
+  .trays {
+    grid-auto-rows: auto;
+    grid-template-rows: auto;
+  }
+  .tray {
+    padding: 18px 12px;
+    filter: none !important;
+  }
+  .tray ul {
+    height: auto;
+    row-gap: 14px;
+  }
+  .tray h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 15px;
+  }
+  .tray > p {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 4px 0 16px;
+    clip-path: none;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .food,
+  .food svg {
+    animation: none !important;
+    transition: none;
+  }
+}
+@media (scripting: none) {
+  .lid,
+  .band {
+    display: none;
+  }
+}
