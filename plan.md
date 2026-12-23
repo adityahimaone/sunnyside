@@ -2,7 +2,7 @@
 
 > **One idea:** the page is a record from a Japanese shop. Every sleeve opens with one giant word. The word shrinks into the paper band, your title stretches in, and one object plays. The middle track is a vending machine that sells your projects as CDs.
 
-Second version, 24 December 2026, with Aditya. **Steps 1 to 8 are built** and on the real page. Step 9 is left: removing the old code once this is approved, real phones, Safari and Firefox. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order. The hero stays as it is.
+Second version, 24 December 2026, with Aditya. **Steps 1 to 8 are built** and on the real page. The old sections were approved for removal and are gone. Left of step 9: real phones, Safari and Firefox. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order. The hero stays as it is.
 
 ![Theme board](./design/obi/theme-board.webp)
 
@@ -426,12 +426,12 @@ features/landing-page/
 | Layout shift                               | 0                                                                                   |
 | Page background visible between sections   | Never                                                                               |
 
-### Removed when its replacement is approved
+### Removed
 
 - `carriage/`, `works/`, `post/`, `night/join*`, and the old `mart/` scene and packets
 - `studio/`: `about`, `showcase`, `projects`, `skills`, `contact`, `gravity/`, `diorama/`, `journey/`, `hero/`, `hero-city/`, and helpers nothing else uses
 - The alley shopfronts and curtains. The four study prints stay
-- **Kept because other pages use them:** `doodles`, `script-word`, and `GeneratedCover` (used by `/projects`), which moves out of `work-gallery/` first
+- **Kept because other pages use them:** `doodles`, `script-word`, and `GeneratedCover` (used by `/projects`), still in `work-gallery/`
 
 ---
 
@@ -450,7 +450,7 @@ Each step ends with something to look at. **Bold** steps wait for your yes.
 | 6   | Bento                                                                                                                        | Skills                             |
 | 7   | Window and platform signs, studies                                                                                           | About, Show & tell                 |
 | 8   | Postcard, back cover                                                                                                         | The ending                         |
-| 9   | Remove old code, tests, real phones, Safari and Firefox                                                                      | Ready to ship                      |
+| 9   | Old code removed and tested. Next: real phones, Safari and Firefox                                                           | Ready to ship                      |
 
 Step 2 matters most: **if the page isn't already good with only type and colour, objects won't save it.**
 

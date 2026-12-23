@@ -7,7 +7,6 @@ import {
   packOf,
   type Purchase,
 } from '@/features/landing-page/mart/catalogue'
-import { shotAt } from '@/features/landing-page/mart/layout'
 import {
   addToHaul,
   EMPTY_HAUL,
@@ -15,7 +14,6 @@ import {
   mailtoWithHaul,
   type HaulItem,
 } from '@/features/landing-page/night/haul'
-import { springDrop, zigzag } from '@/features/landing-page/works/spring'
 
 const idle: Purchase = { phase: 'idle', item: null }
 
@@ -80,12 +78,6 @@ describe('the shop', () => {
     expect(isLucky(() => 0)).toBe(true)
     expect(isLucky(() => 0.9)).toBe(false)
   })
-
-  it('starts a tall screen at the machine and a wide one at the whole shop', () => {
-    expect(shotAt(0, 390, 844).x).toBe(shotAt(0.4, 390, 844).x)
-    expect(shotAt(0, 1440, 900).x).not.toBe(shotAt(0.4, 1440, 900).x)
-    expect(shotAt(1, 1440, 900).s).toBeGreaterThan(shotAt(0.4, 1440, 900).s)
-  })
 })
 
 describe('the night’s haul', () => {
@@ -108,23 +100,5 @@ describe('the night’s haul', () => {
     const haul = addToHaul(EMPTY_HAUL, item('Riso Co.'))
     const href = decodeURIComponent(mailtoWithHaul('mailto:x@y.z', haul))
     expect(href).toContain('I was looking at Riso Co.\n')
-  })
-})
-
-describe('inside the machine', () => {
-  it('drops a spring to rest, bouncing more when it is looser', () => {
-    const loose = springDrop(62, 5)
-    const soft = springDrop(120, 26)
-    expect(loose.at(-1)).toBe(0)
-    expect(soft.at(-1)).toBe(0)
-    expect(Math.max(...loose)).toBeGreaterThan(Math.max(...soft))
-  })
-
-  it('keeps the chute inside its walls', () => {
-    for (let y = 0; y < 2000; y += 37) {
-      const x = zigzag(y, 400, 70, 30)
-      expect(x).toBeGreaterThanOrEqual(40)
-      expect(x).toBeLessThanOrEqual(100)
-    }
   })
 })
