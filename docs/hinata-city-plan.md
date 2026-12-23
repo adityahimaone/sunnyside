@@ -5,7 +5,7 @@ same day, with two changes: HIMAONE is a giant word in the middle of the city, a
 the whole city has to stay light. Terms are in
 the [glossary](./glossary.md), the reasoning in
 [ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md). This replaces the city,
-ride and terminus parts of [`plan.md`](../plan.md).
+ride and terminus parts of [the Sunnyside Line plan](./sunnyside-line-plan.md).
 
 ## 1. Decisions
 

@@ -119,15 +119,14 @@ export function StickerPit() {
         <span className={styles.hint} aria-hidden>
           pick one up, throw it
         </span>
-        {reduced ? null : (
-          <button
-            type="button"
-            className={styles.shake}
-            onClick={() => runtime.current?.shake()}
-          >
-            Shake the tray
-          </button>
-        )}
+        {/* Hidden by CSS under reduced motion, so both renders match. */}
+        <button
+          type="button"
+          className={styles.shake}
+          onClick={() => runtime.current?.shake()}
+        >
+          Shake the tray
+        </button>
       </div>
     </div>
   )

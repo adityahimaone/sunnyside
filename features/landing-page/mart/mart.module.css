@@ -1,0 +1,364 @@
+.mart {
+  position: relative;
+  height: 345vh;
+  background: #1d2258;
+  color: #fffaf1;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(#141846, #1d2258 40%, #3a48b8);
+}
+.world {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.mart[data-3d='true'] .world {
+  opacity: 1;
+}
+.world :global(canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.heading {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 90px;
+  padding-inline: 20px;
+  text-align: center;
+  pointer-events: none;
+}
+.heading p {
+  margin: 0;
+  font:
+    500 12px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.14em;
+  color: #ffd23f;
+}
+.heading h2 {
+  margin: 6px 0;
+  font:
+    800 clamp(30px, 5vw, 62px) / 1 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 24px #12153d;
+}
+.heading .sub {
+  max-width: 52ch;
+  margin-inline: auto;
+  font:
+    400 14px/1.5 var(--font-geist),
+    system-ui;
+  letter-spacing: 0;
+  color: #fffaf1;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 2200px;
+  height: 1180px;
+  transform-origin: 0 0;
+  /* Before the script frames it, keep the whole shop roughly in view. */
+  transform: scale(0.5);
+}
+.spot {
+  position: absolute;
+}
+.doors {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 46px;
+  border-radius: 8px;
+}
+.doors span {
+  padding: 12px 22px;
+  border: 3px solid #191a2e;
+  border-radius: 999px;
+  background: #fffaf1;
+  color: #191a2e;
+  font:
+    700 22px var(--font-geist),
+    system-ui;
+}
+.doors:hover span {
+  background: #ffd23f;
+}
+.doors:focus-visible {
+  outline: 6px solid #ffd23f;
+}
+
+/* The shop drawn flat, until (or unless) the 3D one stands. */
+.flat span {
+  position: absolute;
+}
+.mart[data-3d='true'] .flat {
+  display: none;
+}
+.flatShop {
+  left: 420px;
+  top: 150px;
+  width: 1700px;
+  height: 930px;
+  background:
+    linear-gradient(
+        90deg,
+        transparent 670px,
+        #ffe6b0 670px 1180px,
+        transparent 1180px
+      )
+      0 330px / 100% 600px no-repeat,
+    #f3ecdf;
+  border-radius: 16px 16px 0 0;
+}
+.flatSign {
+  left: 420px;
+  top: 40px;
+  width: 1700px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  border-block: 22px solid #3d53d6;
+  border-bottom-color: #ff6a2b;
+  background: #fffaf1;
+  color: #191a2e;
+  font:
+    800 64px var(--font-syne),
+    system-ui;
+}
+.flatSign i {
+  font-style: normal;
+  color: #ff6a2b;
+}
+.flatLamp {
+  left: 280px;
+  top: 190px;
+  width: 16px;
+  height: 890px;
+  background: #5a68b4;
+  box-shadow: 0 -6px 90px 40px rgb(255 214 140 / 55%);
+}
+.flatGround {
+  left: -900px;
+  top: 1080px;
+  width: 4200px;
+  height: 500px;
+  background: #34385e;
+}
+
+.tools {
+  position: absolute;
+  z-index: 4;
+  right: 16px;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font:
+    500 12px var(--font-geist-mono),
+    monospace;
+}
+.tools button,
+.tools summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #191a2e;
+  border-radius: 999px;
+  background: #fffaf1;
+  color: #191a2e;
+  cursor: pointer;
+  list-style: none;
+}
+.tools summary::-webkit-details-marker {
+  display: none;
+}
+.tools svg {
+  width: 16px;
+  height: 16px;
+}
+.tools details > div {
+  position: absolute;
+  right: 0;
+  width: min(330px, 86vw);
+  max-height: 60svh;
+  margin-top: 8px;
+  overflow: auto;
+  padding: 14px 16px;
+  border: 2px solid #191a2e;
+  border-radius: 16px;
+  background: #fffaf1;
+  color: #191a2e;
+  overscroll-behavior: contain;
+}
+.tools ul {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.tools li {
+  padding: 5px 0;
+  border-bottom: 1px dashed rgb(25 26 46 / 22%);
+}
+.tools li a {
+  font:
+    700 14px var(--font-geist),
+    system-ui;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tools li span {
+  color: #5f5b6e;
+  font-size: 11px;
+}
+.tools :focus-visible,
+.receipt :focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+}
+
+.receipt {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 6px;
+  font:
+    500 12px var(--font-geist-mono),
+    monospace;
+  color: #191a2e;
+}
+.receipt > button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #191a2e;
+  border-radius: 999px;
+  background: #ffd23f;
+  cursor: pointer;
+}
+.roll {
+  width: min(300px, 84vw);
+  max-height: 52svh;
+  overflow: auto;
+  padding: 14px 16px 18px;
+  background: #fffaf1;
+  border: 2px solid #191a2e;
+  border-bottom-style: dashed;
+  animation: print 0.3s ease-out;
+}
+.roll p {
+  margin: 0 0 8px;
+  text-align: center;
+}
+.roll ul {
+  margin: 0 0 8px;
+  padding: 8px 0;
+  list-style: none;
+  border-block: 1px dashed #191a2e;
+}
+.roll li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+.roll li span {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border: 1px solid #191a2e;
+}
+.roll li a {
+  flex: 1;
+  text-decoration: underline;
+}
+.roll li em {
+  font-style: normal;
+  opacity: 0.6;
+}
+@keyframes print {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+/* Reduced motion: no camera. The two machines stand one after the other. */
+.mart[data-still='true'] {
+  height: auto;
+}
+.mart[data-still='true'] .pin {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  padding: 90px 16px 90px;
+}
+.mart[data-still='true'] .heading {
+  position: static;
+  opacity: 1;
+  margin-bottom: 24px;
+}
+.flow {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+}
+.browse {
+  justify-self: center;
+  grid-column: 1 / -1;
+  padding: 12px 22px;
+  border: 2px solid #191a2e;
+  border-radius: 999px;
+  background: #fffaf1;
+  color: #191a2e;
+  font-weight: 700;
+}
+.mart[data-still='true'] .receipt {
+  position: static;
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .tools {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    flex-direction: row;
+    align-items: center;
+  }
+  .tools details > div {
+    bottom: 100%;
+    margin-bottom: 8px;
+  }
+  .tools span {
+    display: none;
+  }
+  .tools summary {
+    font-size: 11px;
+  }
+  .heading .sub {
+    display: none;
+  }
+}

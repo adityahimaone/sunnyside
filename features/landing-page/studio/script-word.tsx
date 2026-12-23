@@ -31,6 +31,8 @@ export function ScriptWord({
 }: Props) {
   const reduced = useReducedMotion() ?? false
   const { ref, inView } = useInView<SVGSVGElement>()
+  // Reduced motion changes only the timing: the first render has to match
+  // the server's, which cannot know the setting.
   const shown = reduced || inView
   const word = useMemo(() => layoutScript(text), [text])
 
@@ -60,13 +62,17 @@ export function ScriptWord({
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+          initial={{ pathLength: 0, opacity: 0 }}
           animate={
             shown
               ? { pathLength: 1, opacity: 1 }
               : { pathLength: 0, opacity: 0 }
           }
-          transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+          transition={
+            reduced
+              ? { duration: 0 }
+              : { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }
+          }
         />
         {word.extra.map((d, i) => (
           <motion.path
@@ -77,17 +83,21 @@ export function ScriptWord({
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+            initial={{ pathLength: 0, opacity: 0 }}
             animate={
               shown
                 ? { pathLength: 1, opacity: 1 }
                 : { pathLength: 0, opacity: 0 }
             }
-            transition={{
-              duration: 0.28,
-              delay: delay + 0.9 + i * 0.16,
-              ease: 'easeOut',
-            }}
+            transition={
+              reduced
+                ? { duration: 0 }
+                : {
+                    duration: 0.28,
+                    delay: delay + 0.9 + i * 0.16,
+                    ease: 'easeOut',
+                  }
+            }
           />
         ))}
       </g>

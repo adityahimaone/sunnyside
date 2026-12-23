@@ -1,0 +1,453 @@
+/*
+ * --p runs 0 → 1 while the seam between two scenes crosses the screen (one
+ * screen of scrolling), so each join is fully closed in the middle. --in and
+ * --out are 0 → 1 eases built from it.
+ */
+.join {
+  position: relative;
+  z-index: 30;
+  height: 240vh;
+  margin-block: -120vh;
+  pointer-events: none;
+}
+.pin {
+  --in: clamp(0, calc((var(--p, 0) - 0.02) / 0.24), 1);
+  --out: clamp(0, calc((var(--p, 0) - 0.66) / 0.2), 1);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  visibility: hidden;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.join[data-live='true'] .pin {
+  visibility: visible;
+}
+.pin > * {
+  position: absolute;
+}
+
+/* ── J1 ticket ── */
+.dusk {
+  inset: 0;
+  background: linear-gradient(#f39ac0, #ffd9a0 70%, #ffb27a);
+  opacity: calc(var(--in) - var(--out));
+}
+.sunDrop {
+  --fall: clamp(0, calc((var(--p, 0) - 0.08) / 0.2), 1);
+  width: 120px;
+  height: 120px;
+  left: calc(78% - var(--fall) * (78% - 50% + 60px));
+  top: calc(8% + var(--fall) * var(--fall) * 58%);
+  scale: calc(1 - var(--fall) * 0.55);
+}
+.gate {
+  left: 50%;
+  bottom: 0;
+  width: min(420px, 80vw);
+  height: 27vh;
+  translate: -50% calc((1 - var(--in) + var(--out)) * 110%);
+  background: #e8ebff;
+  border: 3px solid #191a2e;
+  border-bottom: 0;
+  border-radius: 34px 34px 0 0;
+  box-shadow: inset 0 14px 0 #3d53d6;
+}
+.gateSlot {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  width: 120px;
+  height: 14px;
+  translate: -50% 0;
+  background: #191a2e;
+  border-radius: 8px;
+}
+.gateSign {
+  position: absolute;
+  inset: auto 0 22px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #191a2e;
+}
+.ticket {
+  --print: clamp(0, calc((var(--p, 0) - 0.3) / 0.14), 1);
+  --zoom: clamp(0, calc((var(--p, 0) - 0.44) / 0.24), 1);
+  left: 50%;
+  top: 50%;
+  width: min(440px, 86vw);
+  padding: 26px 100px 22px 26px;
+  translate: -50% calc(-50% + (1 - var(--print)) * 34vh);
+  scale: calc(0.4 + var(--print) * 0.6 + var(--zoom) * var(--zoom) * 7);
+  transform-origin: calc(100% - 58px) 50%;
+  display: grid;
+  gap: 4px;
+  background: #fffaf1;
+  border: 2px solid #191a2e;
+  border-radius: 10px;
+  color: #191a2e;
+  opacity: calc(var(--print) * 6 - var(--out) * 6);
+}
+.ticket b {
+  font:
+    800 clamp(48px, 12vw, 74px) / 1 var(--font-syne),
+    system-ui;
+}
+.ticketLine {
+  font-size: 15px;
+  letter-spacing: 0.2em;
+}
+.ticketSmall {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+.punch {
+  position: absolute;
+  right: 30px;
+  top: calc(50% - 28px);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e8ebff;
+  box-shadow: inset 0 3px 0 rgb(25 26 46 / 35%);
+}
+/* The hole grows past the edges and you are inside the print. */
+.through {
+  --zoom: clamp(0, calc((var(--p, 0) - 0.5) / 0.2), 1);
+  inset: 0;
+  background: #e8ebff;
+  clip-path: circle(calc(var(--zoom) * 150vmax) at 50% 50%);
+  opacity: calc(1 - var(--out));
+}
+
+/* ── J2 doors ── */
+.door {
+  --close: calc(var(--in) - var(--out));
+  top: 0;
+  bottom: 0;
+  width: 50.3%;
+  background: linear-gradient(90deg, #dfe4fb, #f3ecdf 40%, #e9dfcf);
+  border-inline: 3px solid #191a2e;
+}
+.door[data-side='left'] {
+  left: 0;
+  translate: calc((var(--close) - 1) * 101%) 0;
+}
+.door[data-side='right'] {
+  right: 0;
+  translate: calc((1 - var(--close)) * 101%) 0;
+}
+.pane {
+  position: absolute;
+  inset: 16% 16% 40%;
+  display: grid;
+  place-items: center;
+  border: 3px solid #191a2e;
+  border-radius: 40px;
+  background: linear-gradient(#2c3cae, #f39ac0 80%, #ffb27a);
+  color: #fffaf1;
+  text-align: center;
+}
+.paneText {
+  padding: 8px;
+  font-size: clamp(13px, 2.4vw, 30px);
+  letter-spacing: 0.1em;
+}
+.handle {
+  position: absolute;
+  top: 52%;
+  width: 10px;
+  height: 90px;
+  border-radius: 6px;
+  background: #191a2e;
+}
+.door[data-side='left'] .handle {
+  right: 18px;
+}
+.door[data-side='right'] .handle {
+  left: 18px;
+}
+.caution {
+  position: absolute;
+  inset: auto 0 8%;
+  padding: 8px;
+  background: #ffd23f;
+  color: #191a2e;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+.doorSun {
+  width: 84px;
+  height: 84px;
+  left: calc(34% + var(--p, 0) * 16%);
+  top: calc(62% - clamp(0, calc((var(--p, 0) - 0.55) / 0.2), 1) * 46%);
+}
+
+/* ── J3 lights out ── */
+.night {
+  inset: 0;
+  background: linear-gradient(#12153d, #1d2258 65%, #2c3cae);
+  opacity: calc(clamp(0, calc((var(--p, 0) - 0.04) / 0.2), 1) - var(--out));
+}
+.shutter {
+  --drop: clamp(0, calc((var(--p, 0) - 0.02) / 0.22), 1);
+  inset: 0;
+  translate: 0 calc((var(--drop) - 1) * 100%);
+  background: repeating-linear-gradient(#34385e 0 34px, #232642 34px 40px);
+  opacity: calc(1 - clamp(0, calc((var(--p, 0) - 0.34) / 0.14), 1));
+  border-bottom: 10px solid #191a2e;
+}
+.string {
+  left: 0;
+  right: 0;
+  top: 15%;
+  display: flex;
+  justify-content: space-evenly;
+  opacity: calc(var(--in) - var(--out));
+}
+.lamp {
+  --lit: clamp(0, calc((var(--off) + 0.14 - var(--p, 0)) * 30), 1);
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 6vw, 72px);
+  aspect-ratio: 3/4;
+  border-radius: 46%;
+  border: 2px solid #191a2e;
+  background: color-mix(in srgb, #ff8a3d calc(var(--lit) * 100%), #3a3d63);
+  box-shadow: 0 0 calc(var(--lit) * 48px) rgb(255 150 60 / 80%);
+  color: #191a2e;
+  font-size: clamp(13px, 2vw, 22px);
+}
+.farShop {
+  --near: clamp(0, calc((var(--p, 0) - 0.4) / 0.36), 1);
+  left: 50%;
+  top: 56%;
+  width: min(72vw, 900px);
+  aspect-ratio: 9/5;
+  translate: -50% -50%;
+  scale: calc(0.035 + var(--near) * var(--near) * 0.965 + var(--out) * 0.4);
+  opacity: calc(
+    clamp(0, calc((var(--p, 0) - 0.36) * 14), 1) - var(--out) * 1.4
+  );
+  background: #fffaf1;
+  box-shadow: 0 0 90px 20px rgb(255 244 214 / 55%);
+  border-radius: calc(var(--near) * 14px);
+}
+.farSign {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22%;
+  display: grid;
+  place-items: center;
+  border-block: 10px solid #3d53d6;
+  border-bottom-color: #ff6a2b;
+  color: #191a2e;
+  font:
+    800 clamp(12px, 4vw, 54px) var(--font-syne),
+    system-ui;
+}
+.farDoor {
+  position: absolute;
+  inset: 34% 26% 0;
+  border: 6px solid #3d53d6;
+  border-bottom: 0;
+  background: linear-gradient(
+    90deg,
+    #ffe6b0 49.4%,
+    #3d53d6 49.4% 50.6%,
+    #ffe6b0 50.6%
+  );
+}
+.lightSun {
+  --near: clamp(0, calc((var(--p, 0) - 0.4) / 0.36), 1);
+  width: calc(110px - var(--near) * 56px);
+  aspect-ratio: 1;
+  left: calc(50% - 55px - var(--near) * 17%);
+  top: calc(30% + var(--near) * 44%);
+}
+
+/* ── J4 slot ── */
+.plate {
+  --grow: clamp(0, calc((var(--p, 0) - 0.12) / 0.28), 1);
+  left: 50%;
+  top: 50%;
+  width: 180px;
+  height: 250px;
+  translate: -50% -50%;
+  scale: calc(var(--in) * (1 + var(--grow) * var(--grow) * 26));
+  border-radius: 26px;
+  border: 3px solid #191a2e;
+  background: linear-gradient(120deg, #eef0ff, #aeb6e8);
+  opacity: calc(1 - clamp(0, calc((var(--p, 0) - 0.4) * 14), 1));
+}
+.slit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 130px;
+  translate: -50% -50%;
+  border-radius: 10px;
+  background: #1d2258;
+}
+.plateText {
+  position: absolute;
+  inset: auto 0 16px;
+  text-align: center;
+  font-size: 11px;
+  color: #191a2e;
+}
+.inside {
+  inset: 0;
+  background-color: #2c3cae;
+  background-image: linear-gradient(
+      rgb(255 250 241 / 10%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgb(255 250 241 / 10%) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: calc(clamp(0, calc((var(--p, 0) - 0.34) * 9), 1) - var(--out));
+}
+.draft {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fffaf1;
+  stroke-width: 2.5;
+  opacity: calc(clamp(0, calc((var(--p, 0) - 0.4) * 9), 1) - var(--out));
+}
+.draft text {
+  fill: #fffaf1;
+  stroke: none;
+  font:
+    500 18px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.14em;
+}
+.draft path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, calc((var(--p, 0) - 0.42) / 0.24), 1));
+}
+.slotSun {
+  --in-slot: clamp(0, calc((var(--p, 0) - 0.18) / 0.18), 1);
+  width: calc(90px - var(--in-slot) * 40px);
+  aspect-ratio: 1;
+  left: calc(50% - 45px + var(--in-slot) * 20px);
+  top: calc(
+    18% + var(--in-slot) * 29% + clamp(0, calc((var(--p, 0) - 0.62) / 0.3), 1) *
+      30%
+  );
+}
+
+/* ── J5 change ── */
+.predawn {
+  inset: 0;
+  background: linear-gradient(#1d2258, #4c5fe0 75%, #a9c8ff);
+  opacity: calc(var(--in) - var(--out));
+}
+.chute {
+  --grow: var(--in);
+  left: 50%;
+  top: 0;
+  width: 130px;
+  height: calc(var(--grow) * 62%);
+  translate: -50% 0;
+  background: repeating-linear-gradient(#232642 0 22px, #2c3cae 22px 26px);
+  border-inline: 5px solid #fffaf1;
+  opacity: calc(1 - var(--out));
+}
+.changeSun {
+  --fall: clamp(0, calc((var(--p, 0) - 0.2) / 0.36), 1);
+  --hop: clamp(0, calc((var(--p, 0) - 0.56) / 0.16), 1);
+  width: 90px;
+  height: 90px;
+  left: calc(50% - 45px + var(--hop) * 14%);
+  top: calc(
+    4% + var(--fall) * var(--fall) * 62% - var(--hop) * (1 - var(--hop)) * 40%
+  );
+}
+.tray {
+  left: 50%;
+  bottom: 6%;
+  width: min(380px, 82vw);
+  height: 18%;
+  translate: -50% calc((1 - var(--in) + var(--out)) * 200%);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+  border: 3px solid #191a2e;
+  border-radius: 18px;
+  background: #e8ebff;
+  color: #191a2e;
+  box-shadow: inset 0 18px 26px rgb(25 26 46 / 30%);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.tray b {
+  font:
+    800 34px var(--font-syne),
+    system-ui;
+  color: #ff6a2b;
+  scale: clamp(0, calc((var(--p, 0) - 0.55) * 20), 1);
+}
+
+/* ── J6 horizon ── */
+.horizonLine {
+  --wide: clamp(0, calc((var(--p, 0) - 0.14) / 0.3), 1);
+  left: 50%;
+  top: 62%;
+  width: calc(140px + var(--wide) * 110vw);
+  height: calc(14px - var(--wide) * 10px);
+  translate: -50% 0;
+  border-radius: 10px;
+  background: #191a2e;
+  opacity: calc(var(--in) - var(--out));
+  z-index: 2;
+}
+.dawnGlow {
+  inset: 0;
+  background: radial-gradient(
+    120% 70% at 50% 62%,
+    #ffd9a0 0%,
+    #f39ac0 34%,
+    #4c5fe0 70%,
+    #1d2258 100%
+  );
+  opacity: calc(var(--in) - var(--out));
+}
+.earth {
+  inset: 62% 0 0;
+  background: #3d53d6;
+  opacity: calc(var(--in) - var(--out));
+  z-index: 3;
+}
+.riseSun {
+  --up: clamp(0, calc((var(--p, 0) - 0.42) / 0.3), 1);
+  width: calc(64px + var(--up) * 110px);
+  aspect-ratio: 1;
+  left: calc(50% - (64px + var(--up) * 110px) / 2);
+  top: calc(56% - var(--up) * 34%);
+}
+.horizonTime {
+  left: 0;
+  right: 0;
+  top: 72%;
+  z-index: 4;
+  text-align: center;
+  color: #fffaf1;
+  letter-spacing: 0.2em;
+  font-size: 13px;
+  opacity: calc(clamp(0, calc((var(--p, 0) - 0.4) * 8), 1) - var(--out));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .join {
+    display: none;
+  }
+}

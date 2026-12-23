@@ -136,3 +136,9 @@
     justify-content: flex-end;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    display: none;
+  }
+}

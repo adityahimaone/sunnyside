@@ -24,10 +24,12 @@ export function ChapterRail({ active }: { active: string }) {
           className={styles.railItem}
           data-active={active === chapter.id}
           onClick={() => scrollToSection(chapter.id, reduced)}
-          aria-label={`${chapter.number} ${chapter.label}`}
+          aria-label={`${chapter.number} ${chapter.label}, ${chapter.time}`}
           aria-current={active === chapter.id ? 'true' : undefined}
         >
-          <span className={styles.railLabel}>{chapter.label}</span>
+          <span className={styles.railLabel}>
+            {chapter.time} {chapter.label}
+          </span>
           <span className={styles.railDot} />
         </button>
       ))}

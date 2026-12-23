@@ -1,11 +1,11 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 
 import type StickerSlapFooterType from '@/components/ui/sticker-slap-footer'
 
-import { CONTACT, PALETTE, SOCIALS, scrollToSection } from './studio-data'
+import { NextDay } from '../post/next-day'
+import { CONTACT, PALETTE, SOCIALS } from './studio-data'
 import styles from './studio.module.css'
 
 type FooterComp = ComponentType<
@@ -13,7 +13,6 @@ type FooterComp = ComponentType<
 >
 
 export function SiteFooter() {
-  const reduced = useReducedMotion() ?? false
   const wrapRef = useRef<HTMLDivElement>(null)
   const [Footer, setFooter] = useState<FooterComp | null>(null)
 
@@ -76,13 +75,7 @@ export function SiteFooter() {
   return (
     <div id="outro" ref={wrapRef} className={styles.footerWrap}>
       <div className={styles.footerTop}>
-        <button
-          type="button"
-          onClick={() => scrollToSection('home', reduced)}
-          className={styles.footerTopButton}
-        >
-          Back to the top <span aria-hidden>↑</span>
-        </button>
+        <NextDay className={styles.footerTopButton} />
       </div>
 
       {Footer ? (

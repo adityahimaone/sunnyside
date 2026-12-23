@@ -17,7 +17,19 @@ test('the departures board opens at the platform and rides to a stop', async ({
     window.scrollTo(0, hero.offsetHeight - window.innerHeight)
   })
   await expect(board).toBeVisible()
-  await board.getByRole('link', { name: /^Work/ }).click()
+  // The board slides into place. Clicking before it rests makes Playwright
+  // scroll the page about to retry, which hides the row it is looking for.
+  const work = board.getByRole('link', { name: /^Work/ })
+  let before = -1
+  await expect
+    .poll(async () => {
+      const y = (await work.boundingBox())?.y ?? -2
+      const rested = Math.abs(y - before) < 0.1
+      before = y
+      return rested
+    })
+    .toBe(true)
+  await work.click()
   await expect
     .poll(() =>
       page.evaluate(

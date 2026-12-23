@@ -1,0 +1,226 @@
+.popup {
+  width: min(880px, calc(100vw - 24px));
+  max-height: calc(100svh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+.popup::backdrop {
+  background: rgb(18 21 61 / 72%);
+}
+.sheet {
+  position: relative;
+  padding: clamp(18px, 3vw, 34px);
+  border: 3px solid #191a2e;
+  border-radius: 22px;
+  background: #fffaf1;
+  color: #191a2e;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  animation: unfold 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: 50% 100%;
+}
+.sheet h3 {
+  margin: 2px 0 10px;
+  font:
+    800 clamp(28px, 4.4vw, 44px) / 1 var(--font-syne),
+    system-ui;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #191a2e;
+  border-radius: 50%;
+  background: #ffd23f;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 26px;
+}
+.front {
+  --turn: 0deg;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #e8ebff;
+  perspective: 700px;
+}
+.held {
+  display: block;
+  width: 150px;
+  height: 195px;
+  transform: rotateY(var(--turn));
+  transition: transform 0.15s;
+}
+.cover {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  border: 2px solid #191a2e;
+  border-radius: 10px;
+}
+.sheetCover {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  border: 2px solid #191a2e;
+  border-radius: 10px;
+  background: repeating-linear-gradient(
+    135deg,
+    #fffaf1 0 12px,
+    #dfe4fb 12px 24px
+  );
+}
+.kicker {
+  margin: 0;
+  font:
+    500 12px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5f5b6e;
+}
+.sheet dl {
+  margin: 14px 0;
+  font-size: 14px;
+}
+.sheet dt {
+  margin-top: 10px;
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5f5b6e;
+}
+.sheet dd {
+  margin: 3px 0 0;
+}
+.sheet dd ul {
+  margin: 0;
+  padding-left: 16px;
+  list-style: disc;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.links a,
+.links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid #191a2e;
+  border-radius: 999px;
+  background: #fffaf1;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.links a:first-child {
+  background: #191a2e;
+  color: #fffaf1;
+}
+.popup :focus-visible {
+  outline: 3px solid #3d53d6;
+  outline-offset: 2px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags span {
+  padding: 3px 10px;
+  border: 1.5px solid #191a2e;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.halves {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  translate: -50% 0;
+  border: 3px solid #191a2e;
+  border-radius: 50%;
+}
+.stampCard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stampCard a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px dashed rgb(25 26 46 / 35%);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.stampCard span {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid #191a2e;
+  border-radius: 50%;
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.stampCard li[data-found='true'] a {
+  border-style: solid;
+  background: #e8ebff;
+}
+.stampCard li[data-found='true'] span {
+  filter: none;
+  opacity: 1;
+}
+.stampCard em {
+  font:
+    500 11px var(--font-geist-mono),
+    monospace;
+  font-style: normal;
+  color: #5f5b6e;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotateX(14deg);
+  }
+}
+@media (max-width: 720px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .held {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}

@@ -7,63 +7,38 @@ import type { DesignCase } from '@/features/case-library'
 import { DESIGN_CASES } from '@/features/case-library/cases'
 
 import { CityHero } from '../hero/city-hero'
-import { About } from './about'
+import {
+  ChangeJoin,
+  DoorsJoin,
+  HorizonJoin,
+  LightsJoin,
+  SlotJoin,
+  TicketJoin,
+} from '../night/joins'
+import { Sun } from '../night/sun'
 import { ChapterRail } from './chapter-rail'
-import { Contact } from './contact'
-import { Sparkle } from './doodles'
 import { SiteFooter } from './site-footer'
 import { SiteHeader } from './site-header'
 import { useLandingMotion } from './use-landing-motion'
 import { usePagePosition } from './use-page-position'
 import styles from './studio.module.css'
 
-/* SSR stays enabled on content chapters so the server HTML, SEO landmarks, and
-   `scripts/inline-critical-css.mjs` class set remain complete with zero CLS,
-   while splitting heavy interactive bundles out of the critical hydration path. */
-const Showcase = dynamic(() => import('./showcase').then((mod) => mod.Showcase))
-const Projects = dynamic(() => import('./projects').then((mod) => mod.Projects))
-const Skills = dynamic(() => import('./skills').then((mod) => mod.Skills))
-/* Purely decorative scroll-driven flyer overlay (`aria-hidden`); skipping SSR
-   keeps 30+ spark DOM nodes out of initial HTML and defers `journey-runtime`. */
-const StickerJourney = dynamic(
-  () => import('./journey/sticker-journey').then((mod) => mod.StickerJourney),
-  { ssr: false },
+/* Every scene is rendered on the server, so its words are in the page's HTML;
+   its own code is split off the critical path. */
+const Carriage = dynamic(() =>
+  import('../carriage/carriage').then((mod) => mod.Carriage),
+)
+const Alley = dynamic(() => import('../alley/alley').then((mod) => mod.Alley))
+const Mart = dynamic(() => import('../mart/mart').then((mod) => mod.Mart))
+const Works = dynamic(() => import('../works/works').then((mod) => mod.Works))
+const Post = dynamic(() => import('../post/post').then((mod) => mod.Post))
+const Morning = dynamic(() =>
+  import('../post/morning').then((mod) => mod.Morning),
 )
 
-const MARQUEE_WORDS = [
-  'Design engineering',
-  'Motion',
-  'Typography',
-  'TypeScript',
-  'Systems',
-  'Interfaces',
-] as const
-
-function Marquee() {
-  return (
-    <div className={styles.marqueeWrap} data-journey="marquee" aria-hidden>
-      <div className={styles.marquee}>
-        {[0, 1].map((group) => (
-          <div className={styles.marqueeGroup} key={group}>
-            {MARQUEE_WORDS.map((word) => (
-              <span key={word} className="flex items-center gap-4">
-                {word}
-                <Sparkle className="size-4 text-[var(--butter)]" />
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 /**
- * Side A: one scroll, six chapters, a wall of things made after hours, and a
- * footer that writes its own name. The DAW timeline this page used to be is
- * still here in the connective tissue — chapter numbers, a playhead-style rail,
- * a running tempo of stickers — but the machine is now a pinboard rather than
- * a mixing desk.
+ * The Sun's Night Off: after the hero the sun clocks off, and every scene is
+ * where it goes next, until it rises again behind the footer. See `docs/night-off-plan.md`.
  */
 export default function Studio({
   designCases,
@@ -92,16 +67,24 @@ export default function Studio({
 
       <main>
         <CityHero systems={designCases?.length ?? DESIGN_CASES.length} />
-        <Marquee />
-        <About />
-        <Showcase />
-        <Projects designCases={designCases} />
-        <Skills />
-        <Contact />
+        <TicketJoin />
+        <Carriage />
+        <DoorsJoin />
+        <Alley />
+        <LightsJoin />
+        <Mart designCases={designCases} />
+        <SlotJoin />
+        <Works />
+        <ChangeJoin />
+        <Post />
+        <HorizonJoin />
       </main>
 
-      <SiteFooter />
-      <StickerJourney />
+      <div data-sun-stage>
+        <Morning />
+        <SiteFooter />
+      </div>
+      <Sun />
     </div>
   )
 }

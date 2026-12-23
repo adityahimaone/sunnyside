@@ -55,3 +55,10 @@ Japanese city that fills the hero and looks close to real.
   sun mark have to carry the link between them.
 - "One line, one page" in `design.md` stops being true and is rewritten when the
   new hero ships, not before.
+
+## Update, 24 December 2026
+
+Hinata is no longer only in the hero. `HIMA MART`, a second small 3D set in the
+same finish, stands behind the Work section (`features/landing-page/mart/`). The
+two rules that mattered still hold: only one 3D scene draws at a time, and every
+word and control is HTML. See [the Night Off plan](../night-off-plan.md).
