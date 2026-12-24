@@ -1,0 +1,708 @@
+/* The end of the page: a pink night on a sheet, and the morning under it. */
+.ending {
+  position: relative;
+  margin-top: -100svh;
+}
+.outro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+.night,
+.morning {
+  position: absolute;
+  inset: 0;
+}
+.night[data-on='false'],
+.morning[data-on='false'] {
+  pointer-events: none;
+}
+
+/* ── Night: everything on it goes up with it ── */
+.night {
+  z-index: 2;
+  background: var(--ground);
+  color: var(--text);
+}
+.night[data-lifting='true'] {
+  will-change: translate;
+  border-bottom: 3px solid #191a2e;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 22px 0 rgb(25 26 46 / 24%);
+}
+.night .title {
+  justify-content: flex-start;
+  padding-top: clamp(64px, 11svh, 108px);
+  padding-bottom: 0;
+}
+.counter {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 0 var(--band);
+  pointer-events: none;
+  /* How wide the drawn machine is. */
+  --w: min(76%, 88svh, 860px);
+}
+.counter > * {
+  pointer-events: auto;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+[data-built='live'] > .canvas {
+  opacity: 1;
+}
+
+/* The machine drawn flat, until it is built and where it cannot be. */
+.post {
+  position: absolute;
+  bottom: clamp(92px, 13svh, 128px);
+  left: 50%;
+  width: var(--w);
+  translate: -50% 0;
+}
+.post svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.counter[data-built='live'] .post {
+  display: none;
+}
+.counter:not([data-built='live'])[data-writing='true'] .post {
+  translate: calc(-50% - 170px) 0;
+}
+.counter:not([data-built='live'])[data-writing='true'] .parts {
+  translate: -170px 0;
+}
+
+.parts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.parts:not([data-live='true']) {
+  position: absolute;
+  bottom: clamp(92px, 13svh, 128px);
+  left: calc(50% - var(--w) * 0.49);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: calc(var(--w) * 0.52);
+  padding-bottom: clamp(8px, 1.6svh, 16px);
+}
+.parts label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  cursor: pointer;
+}
+.parts[data-live='true'] label {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.parts input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.art {
+  width: 78%;
+  transition:
+    translate 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    rotate 0.25s;
+}
+.art svg {
+  display: block;
+  overflow: visible;
+}
+.parts[data-live='true'] .art {
+  display: none;
+}
+.parts label:hover .art,
+.parts label[data-on='true'] .art {
+  translate: 0 -10px;
+  rotate: -6deg;
+}
+.partName {
+  margin-top: 6px;
+  padding: 3px 9px;
+  border: 1.5px solid transparent;
+  border-radius: 99px;
+  color: #191a2e;
+  font-size: clamp(11px, 1vw, 14.5px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+.parts label:hover .partName {
+  border-color: #191a2e;
+  background: #fffaf1;
+}
+.parts label[data-on='true'] .partName {
+  border-color: #191a2e;
+  background: #ffd23f;
+}
+.parts input:focus-visible ~ .partName {
+  outline: 3px solid #3d53d6;
+  outline-offset: 2px;
+}
+.parts label > :global([lang='ja']) {
+  position: absolute;
+  right: -4px;
+  top: 34%;
+  scale: 0.62;
+  pointer-events: none;
+}
+
+/* Everybody who came for one thing. */
+.direct {
+  position: absolute;
+  right: 0;
+  bottom: clamp(18px, 3.4svh, 34px);
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 clamp(14px, 2vw, 28px);
+  margin: 0;
+  padding: 0 clamp(18px, 5vw, 84px);
+  font-size: 15px;
+}
+.direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.direct a:focus-visible,
+.slip :is(button, textarea, input):focus-visible {
+  outline: 3px solid #3d53d6;
+  outline-offset: 2px;
+}
+
+/* On a phone the slip needs the room the words and the sun have. */
+@media (max-width: 760px) {
+  .night:has(.slip) .title {
+    visibility: hidden;
+  }
+}
+
+/* ── The slip ── */
+.slip {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  right: clamp(18px, 7vw, 150px);
+  width: 350px;
+  max-height: calc(100svh - 130px);
+  overflow-y: auto;
+  border: 2px solid #191a2e;
+  border-radius: 4px;
+  background: #fffaf1;
+  color: #191a2e;
+  box-shadow: 13px 15px 0 rgb(25 26 46 / 20%);
+  translate: 0 -46%;
+  rotate: 1.6deg;
+  animation: printed 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Straight, once someone writes on it. */
+.slip:focus-within {
+  rotate: 0deg;
+}
+@keyframes printed {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -38%;
+  }
+  to {
+    clip-path: inset(0 -40px -40px 0);
+  }
+}
+.slip header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding-left: 18px;
+  border-bottom: 2px solid #191a2e;
+  background: #ff6a2b;
+  font:
+    500 13px var(--font-geist-mono),
+    monospace;
+}
+.slip header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 42px;
+}
+.slip header svg {
+  width: 18px;
+}
+.slip h3 {
+  margin: 16px 18px 0;
+  font:
+    800 25px/1.1 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.03em;
+}
+.slip p {
+  margin: 0;
+  padding: 0 18px;
+}
+.first {
+  margin-top: 8px !important;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.slip label {
+  display: grid;
+  gap: 5px;
+  margin: 13px 18px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.slip label > span {
+  display: flex;
+  justify-content: space-between;
+}
+.slip label em {
+  font-style: normal;
+  font-weight: 500;
+}
+.slip :is(textarea, input) {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid #191a2e;
+  border-radius: 5px;
+  background: #fff;
+  color: #191a2e;
+  /* Smaller, and a phone zooms in on it. */
+  font:
+    500 16px/1.45 var(--font-geist),
+    system-ui;
+  resize: none;
+}
+.slip textarea {
+  min-height: 104px;
+}
+.slip ::placeholder {
+  color: #63647c;
+}
+.slip .actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+}
+.actions [data-loud] {
+  background: #3d53d6;
+  color: #fffaf1;
+}
+.actions svg {
+  width: 17px;
+  margin-left: 6px;
+}
+.slip .after {
+  min-height: 3em;
+  margin: 13px 0 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* ── Morning ── */
+.morning {
+  z-index: 1;
+  overflow: hidden;
+  /* The one gradient on the page: a sky. */
+  background: linear-gradient(
+      transparent 52%,
+      rgb(255 122 60 / calc(var(--dawn, 0) * 78%)) 100%
+    ),
+    #3d53d6;
+  color: #fffaf1;
+}
+.sun {
+  position: absolute;
+  bottom: 27%;
+  left: calc(var(--band) + (100% - var(--band)) * 0.4);
+  width: clamp(190px, 46svh, 460px);
+  translate: -50% calc((1 - var(--dawn, 0)) * 130%);
+  fill: none;
+  stroke: #191a2e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.sun circle {
+  fill: #ffd23f;
+}
+.rays {
+  fill: #ff6a2b;
+  stroke: none;
+  transform-origin: 0 0;
+  animation: turn 60s linear infinite;
+}
+.eyes {
+  fill: #191a2e;
+  stroke: none;
+  translate: var(--look-x, 0) var(--look-y, 0);
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.field {
+  position: absolute;
+  /* In front of the giant word, which the band is not. */
+  z-index: 4;
+  inset: 0 0 64px var(--band);
+}
+.field > .canvas {
+  touch-action: pan-y;
+}
+.field[data-built='live'] > .canvas {
+  pointer-events: auto;
+  cursor: grab;
+}
+.field[data-built='live'] > .canvas:active {
+  cursor: grabbing;
+}
+.flat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.field[data-built='live'] .flat {
+  display: none;
+}
+.name {
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  left: 6%;
+  width: 88%;
+  height: 46%;
+  filter: drop-shadow(8px 10px 0 rgb(25 26 46 / 55%));
+}
+.flat > svg:last-child {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(60px, 14svh, 130px);
+}
+.solvedFlat {
+  position: absolute;
+  bottom: 7%;
+  left: 71%;
+  width: clamp(80px, 9vw, 130px);
+}
+/* The stickers stay on the letters. */
+.field > ul:not(.taken) {
+  inset: auto 7% 11%;
+  height: 42%;
+  pointer-events: none;
+  opacity: clamp(0, (var(--dawn, 0) - 0.9) * 10, 1);
+}
+.field > ul:not(.taken) > li {
+  pointer-events: auto;
+}
+
+.tag,
+.taken li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.tag {
+  z-index: 3;
+}
+.tag button {
+  position: absolute;
+  bottom: 0;
+  left: -26px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+}
+.tag button > * {
+  scale: 0.68;
+}
+.tag p {
+  position: absolute;
+  bottom: 60px;
+  left: -115px;
+  width: 230px;
+  margin: 0;
+  padding: 11px 14px;
+  border: 2px solid #191a2e;
+  border-radius: 5px;
+  background: #fffaf1;
+  color: #191a2e;
+  box-shadow: 5px 6px 0 #191a2e;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.taken {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.taken a {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: max-content;
+  max-width: 170px;
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+.taken a {
+  color: #191a2e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.taken a {
+  padding: 0 10px;
+  background: linear-gradient(#fffaf1, #fffaf1) center / 100% 28px no-repeat;
+  border-radius: 99px;
+}
+.morning:not([data-awake='true']) :is(.tag, .taken) {
+  visibility: hidden;
+}
+
+.foot {
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 0 var(--band);
+  display: flex;
+  align-items: center;
+  gap: 0 clamp(18px, 3vw, 46px);
+  height: 64px;
+  padding: 0 clamp(16px, 2vw, 30px);
+  background: #191a2e;
+  font-size: 14.5px;
+}
+.foot :is(nav, p) {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: 0;
+}
+.foot nav {
+  font-weight: 700;
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.foot :is(a, button):focus-visible,
+.taken a:focus-visible,
+.tag button:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+}
+.foot p > span {
+  opacity: 0.82;
+}
+.again {
+  min-height: 44px;
+  margin-left: auto;
+  color: #ffd23f;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .foot p > span {
+    display: none;
+  }
+}
+/* ── Phones ── */
+@media (max-width: 760px) {
+  .night .title {
+    padding-top: 140px;
+  }
+  .counter {
+    --w: 94%;
+  }
+  .post {
+    bottom: 178px;
+  }
+  .parts:not([data-live='true']) {
+    bottom: 178px;
+  }
+  .counter:not([data-built='live'])[data-writing='true'] .post {
+    translate: -50% 0;
+  }
+  .counter:not([data-built='live'])[data-writing='true'] .parts {
+    translate: none;
+  }
+  .direct {
+    bottom: 14px;
+    gap: 0 18px;
+    font-size: 14px;
+  }
+  .partName {
+    padding: 2px 5px;
+  }
+  .slip {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 66svh;
+    translate: none;
+    rotate: none;
+    animation-name: raised;
+  }
+  @keyframes raised {
+    from {
+      translate: 0 110%;
+    }
+  }
+  .slip textarea {
+    min-height: 82px;
+  }
+  .field {
+    bottom: 112px;
+  }
+  .sun {
+    bottom: 44%;
+    left: 64%;
+    width: 62vw;
+  }
+  .foot {
+    flex-flow: row wrap;
+    align-content: center;
+    justify-content: space-between;
+    height: 112px;
+    gap: 0 14px;
+    font-size: 14px;
+  }
+  .foot p {
+    gap: 13px;
+  }
+  .foot nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .name {
+    height: 30%;
+    bottom: 16%;
+  }
+}
+
+/* ── Nothing plays: the counter, then the morning, one after the other ── */
+@media (prefers-reduced-motion: reduce) {
+  .ending {
+    margin-top: -24px;
+  }
+  .ending > section[data-last] {
+    padding-bottom: 0;
+  }
+  .outro {
+    top: auto !important;
+    bottom: 100svh;
+  }
+  .night,
+  .morning {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+  }
+  .night {
+    padding: 24px 0 40px var(--band);
+  }
+  .night .title {
+    margin-left: 0;
+  }
+  .counter {
+    position: relative;
+    inset: auto;
+    min-height: 460px;
+  }
+  .slip {
+    position: relative;
+    inset: auto;
+    max-height: none;
+    margin: 24px auto;
+    translate: none;
+    rotate: none;
+    animation: none;
+  }
+  .counter:not([data-built='live'])[data-writing='true'] .post {
+    translate: -50% 0;
+  }
+  .counter:not([data-built='live'])[data-writing='true'] .parts {
+    translate: none;
+  }
+  .rays {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .counter {
+    min-height: 560px;
+  }
+  .night {
+    padding-top: 130px;
+  }
+  .night .title {
+    padding-top: 24px;
+  }
+}
+@media (scripting: none) {
+  .night,
+  .morning {
+    position: relative;
+    min-height: 100svh;
+  }
+  .counter {
+    position: relative;
+    min-height: 460px;
+  }
+}
+@media (max-width: 359px) {
+  .foot {
+    font-size: 12.5px;
+  }
+  .foot p {
+    gap: 9px;
+  }
+}

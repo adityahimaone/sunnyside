@@ -28,6 +28,23 @@ Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md))
 
 - **Spot**: One of eight places in Hinata the camera can fly to, pressed where it stands, with an outline on hover or focus. Built 2026-12-24. _Avoid_: hotspot, pin, landmark.
 
+Agreed on 2026-12-24 for the end of the page ([plan, section 18](../plan.md#18-the-ending-hima-post-and-capsule-morning)):
+
+- **Ending**: The one pinned scene that holds both Contact and the footer. _Avoid_: outro, finale.
+- **HIMA POST**: The third machine, a post counter with a scale, a printer and a slot. _Avoid_: postbox, mailbox.
+- **Hard Part**: One of four toys that stand for a kind of work: messy data, a design system, motion, a rescue. Posting one starts an email about it. _Avoid_: item, topic, category.
+- **Solved Part**: The same toy in its mended form, found in the morning. A picture, never a claim about the visitor's project.
+- **Slip**: The form that HIMA POST prints. _Avoid_: postcard, ticket.
+- **Lift**: The pink sleeve going up like a sheet to show the morning under it. The only place on the page where a sleeve leaves upwards on its own.
+- **Capsule Morning**: The footer: the 3D name, the pile and the sunrise. _Avoid_: ball pit.
+
+Agreed on 2026-12-24 for the second ending ([plan, section 19](../plan.md#19-the-second-ending-postbox-and-paper-sunrise)); not built yet. **Postbox** and **Postcard** replace HIMA POST, Hard Part, Solved Part and Slip:
+
+- **Postbox**: The round Japanese postbox in Contact. _Avoid_: machine, mailbox, HIMA POST.
+- **Postcard**: The form in Contact, written on directly.
+- **Paper Sunrise**: The flat cut-paper Hinata behind the footer's name. _Avoid_: city (that is the hero's 3D one), backdrop.
+- **Letter Train**: The Shinkansen that carries the visitor's envelope through the Paper Sunrise.
+
 ## Interactive Stage & Chapter Terms
 
 - **Backdrop Wordmark**: The single-stroke SVG marker script (`"himaone"`) rendered behind the hero stage (`HeroCity`). Draws in during the `writing` phase (`0–1.0s`), parts horizontally during `dropping`/`compact`, and settles behind the 3D miniature.

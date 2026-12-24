@@ -21,7 +21,7 @@ async function at(page: Page, screens: number) {
 }
 async function open(page: Page, screens: number, mode = 'live') {
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await page.waitForSelector('#outro [data-ready="true"]', {
+  await page.waitForSelector('#contact [data-ready="true"]', {
     state: 'attached',
   })
   await at(page, screens)
@@ -77,7 +77,17 @@ for (const [width, height] of [
       page.locator('#slip-title, [role="dialog"] h2, dialog h2').first(),
     ).toBeVisible()
     await page.keyboard.press('Escape')
-    // What was taken starts the message on the postcard.
+    // What was taken starts the message on the slip.
+    await page.evaluate(() =>
+      window.scrollTo({
+        top:
+          document.getElementById('contact')!.getBoundingClientRect().top +
+          window.scrollY +
+          window.innerHeight * 1.35,
+        behavior: 'instant',
+      }),
+    )
+    await page.getByRole('button', { name: 'Just say hi' }).click()
     await expect(page.locator('#contact')).toContainText('I was looking at')
   })
 }

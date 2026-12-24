@@ -229,6 +229,25 @@ export function Beat({
   )
 }
 
+/**
+ * The same scroll, starting later: for a second opener inside one sleeve.
+ */
+export function Delay({ by, children }: { by: number; children: ReactNode }) {
+  const outer = useContext(SleeveContext)
+  const bus = useMemo<Bus | null>(
+    () =>
+      outer && {
+        run: Math.max(0, outer.run - by),
+        listen: (fn) =>
+          outer.listen((frame) =>
+            fn({ ...frame, screens: Math.max(0, frame.screens - by) }),
+          ),
+      },
+    [outer, by],
+  )
+  return <SleeveContext.Provider value={bus}>{children}</SleeveContext.Provider>
+}
+
 const WHOLE = [0, 1] as const
 
 /**

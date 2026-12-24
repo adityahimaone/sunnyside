@@ -253,6 +253,30 @@ Things are drawn from the real one: its parts, proportions and order of use. The
 | Our own brands only: HIMA MART, HIMA DISC, HIMA CAPSULE                                                               | No real shop, maker or train line             |
 | No invented facts printed on objects. A price is the project's year                                                   | Everything on the page is true                |
 
+### The ending
+
+> Built 24 December 2026. The full plan is [`plan.md`, section 18](./plan.md#18-the-ending-hima-post-and-capsule-morning).
+
+![Storyboard of the ending](./design/ending/storyboard.webp)
+
+- **HIMA POST** is the third machine: mint enamel, butter header with 便り and the Ray pattern, cream scale and slot. No 〒 and no post-office red.
+- **Four hard parts,** each with a night form and a solved morning form: tangle and coil, misfit blocks and cube, bent and straight spring, cracked cube and [kintsugi](https://en.wikipedia.org/wiki/Kintsugi) cube.
+- **himaone in 3D** is a thick cream tube along the marker script's own stroke, so the letters are the same hand everywhere.
+- **2D and 3D always touch:** a word lands on a machine, a parcel knocks a word into its obi, the sun rises behind the letters.
+- **Words to read stay HTML.** The morning sky is the only gradient allowed.
+
+### Next: the second ending
+
+> Agreed 24 December 2026, **not built**. The full plan is [`plan.md`, section 19](./plan.md#19-the-second-ending-postbox-and-paper-sunrise). It replaces HIMA POST and the hard parts above.
+
+![Storyboard of the second ending](./design/ending/storyboard-2.webp)
+
+- **Familiar first.** An object someone has to use must be one they know: a postbox and a postcard. Invented machines are for browsing, not for forms.
+- **Postbox:** the round Japanese kind in tangerine enamel, cream plate with 便り. No 〒.
+- **himaone** is one smooth poured piece, with no creases where strokes meet and no grain on it.
+- **Paper sunrise:** Hinata as flat cut paper, 2px ink edge and hard shadow. Fuji, towers, signs and the Shinkansen keep the shapes and colours they have in the hero.
+- **2D stands behind, 3D in front.** Only the train moves behind the name.
+
 ### Type that plays
 
 **One word, one object, one move per screen.** Type carries the page and objects are guests. The empty space is planned, not left over.

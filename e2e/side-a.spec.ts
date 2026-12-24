@@ -20,7 +20,7 @@ async function at(page: Page, id: string, screens: number) {
 }
 async function open(page: Page) {
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await page.waitForSelector('#outro [data-ready="true"]', {
+  await page.waitForSelector('#contact [data-ready="true"]', {
     state: 'attached',
   })
 }
@@ -91,27 +91,10 @@ for (const [width, height] of [
   })
 }
 
-test('copying the email stamps the postcard', async ({ browser }) => {
-  const context = await browser.newContext({
-    permissions: ['clipboard-read', 'clipboard-write'],
-  })
-  const page = await context.newPage()
-  await open(page)
-  await at(page, 'contact', 0.9)
-  await page.getByRole('button', { name: 'Copy email' }).click()
-  await expect(page.locator('#contact [role="status"]')).toHaveText(
-    'Email address copied to the clipboard',
-  )
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    '@',
-  )
-  await context.close()
-})
-
-test('a sticker on the back cover moves', async ({ page }) => {
+test('a sticker on the morning letters moves', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 860 })
   await open(page)
-  await at(page, 'outro', 1.35)
+  await at(page, 'contact', 4.3)
   const heart = page.getByRole('button', { name: 'Heart sticker' })
   const from = (await heart.boundingBox())!
   await page.mouse.move(from.x + 20, from.y + 20)

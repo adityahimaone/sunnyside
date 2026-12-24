@@ -5,7 +5,7 @@ import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useHaul, type HaulItem } from '../night/haul'
 import { clamp } from '../obi/maths'
 import { Bolt, Burst, Daisy, Heart, Smiley } from '../studio/doodles'
-import styles from './back-cover.module.css'
+import styles from './stickers.module.css'
 
 /** Always there. Places are shares of the wall, on the letters. */
 const USUAL = [
@@ -139,9 +139,14 @@ const Taken = ({ item }: { item: HaulItem }) => (
   </a>
 )
 
-/** The usual stickers, and what was taken from the machines tonight. */
-export function Stickers() {
-  const { items, gold } = useHaul()
+/**
+ * The usual stickers, and what was taken from the machines tonight, unless
+ * that is on show some other way.
+ */
+export function Stickers({ taken = true }: { taken?: boolean }) {
+  const haul = useHaul()
+  const items = taken ? haul.items : []
+  const gold = taken && haul.gold
   return (
     <ul className={styles.stickers} aria-label="Stickers, arrow keys move them">
       {USUAL.map(({ id, name, x, y, tilt, art }) => (
