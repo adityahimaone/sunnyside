@@ -150,7 +150,7 @@ function fill(
   }
 }
 
-const islandSize = (plan: Plan) =>
+export const islandSize = (plan: Plan) =>
   plan.stacked ? ([72, 25] as const) : ([128, 21] as const)
 /** Where the footbridges land, and how far out the island reaches there. */
 const footbridges = (plan: Plan) => {
@@ -318,8 +318,22 @@ function island(k: ModelKit, plan: Plan) {
   }
   // Footbridges north and south, from the quay to dry land.
   const { x, shore } = footbridges(plan)
-  bridge(k, x, RIVER[0], -shore + 1.6, 5, TOWN.paperHi)
-  bridge(k, x, shore - 1.6, RIVER[1], 5, TOWN.paperHi)
+  // Each deck stops where the kerb is furthest out, and a ramp takes the step.
+  const kerb = rz * Math.sqrt(1 - ((Math.abs(x) - 2.5) / rx) ** 2)
+  bridge(k, x, RIVER[0], -kerb, 5, TOWN.paperHi)
+  bridge(k, x, kerb, RIVER[1], 5, TOWN.paperHi)
+  const run = kerb - shore + 1.4
+  for (const s of [-1, 1])
+    k.crate(
+      4.4,
+      0.25,
+      Math.hypot(run, 0.6),
+      concrete(TOWN.paper),
+      x,
+      0.06,
+      s * (kerb - run / 2),
+      { rx: s * Math.atan2(0.6, run), ghost: true },
+    )
 }
 
 function blocks(
@@ -447,6 +461,8 @@ function signs(k: ModelKit, p: CityPrints, plan: Plan) {
   building(k, ix, 62, 48, 13, 18.4, 901, {
     wall: TOWN.paper,
     style: 'ribbon',
+    // A hut up here hid the foot of the A.
+    bare: true,
   })
   wall(p.interfaces, 45, 12.3, ix, 11.6, 69.4, 0.9, TOWN.tangerine)
   // MOTION: the building screen over The Crossing.
@@ -474,6 +490,10 @@ function green(k: ModelKit, plan: Plan) {
     for (let x = x0; x < x1; x += step * (0.8 + rand(x + z) * 0.5)) {
       if (NS.some((n) => Math.abs(n - x) < wide(n) / 2 + 4)) continue
       if (Math.abs(x - SPAN.x) < 8 || taken(x, z, 0, 0)) continue
+      // Nothing stands where a footbridge lands.
+      if (Math.abs(z) < 46 && Math.abs(x - footbridges(plan).x) < 7) continue
+      // Nothing stands where a footbridge lands.
+      if (Math.abs(z) < 46 && Math.abs(x - footbridges(plan).x) < 7) continue
       streetTree(k, x, y, z, 5.4 + rand(x * 1.3) * 2.6, x + z, tone)
     }
   }
@@ -659,6 +679,8 @@ export function buildCity(k: ModelKit, p: CityPrints, plan: Plan) {
     dresser(k, p),
     (x, z) => {
       if (z > 55 && z < 69 && x > -258 && x < -206) return true // the grove
+      // The way off the south footbridge.
+      if (z > 55 && z < 69 && Math.abs(x - footbridges(plan).x) < 6) return true
       if (z > 55 && z < 69) return Math.abs(x - interfacesAt(plan)) < 25
       if (z > 82 && z < 96) return Math.abs(x - MOTION_X) < 13
       return z < -108 && z > -134 && Math.abs(x - billboard) < 16

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { HIDDEN } from '../features/landing-page/journey/stops'
 
 /** What each sleeve's object does when you touch it. */
 async function at(page: Page, id: string, screens: number) {
@@ -37,6 +38,7 @@ test('the train stops at the job I have now', async ({ page }) => {
 test('a study opens from the keyboard and gives focus back', async ({
   page,
 }) => {
+  test.skip(HIDDEN.includes('showcase'), 'Show & tell is hidden')
   await page.setViewportSize({ width: 1440, height: 860 })
   await open(page)
   await at(page, 'showcase', 1.8)

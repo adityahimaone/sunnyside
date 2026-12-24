@@ -144,6 +144,12 @@ export function Arcade({ cases }: { cases: readonly DesignCase[] }) {
       const { mountArcade } = await import('./model/arcade')
       if (gone) return
       setMode('loading')
+      /** Back to the shelf, with the buttons back in their places on it. */
+      const shelve = () => {
+        for (const node of [...cds.current, ...handles.current, flap.current])
+          node?.removeAttribute('style')
+        setMode('flat')
+      }
       const made = await mountArcade(
         el,
         {
@@ -159,23 +165,29 @@ export function Arcade({ cases }: { cases: readonly DesignCase[] }) {
         },
         {
           ready: () => setMode('live'),
-          lost: () => setMode('flat'),
+          lost: shelve,
           moved: (p) => heard.current?.moved(p),
           quarter: (unit, n) => heard.current?.quarter(unit, n),
           dropped: (unit, tone) => heard.current?.dropped(unit, tone),
         },
       )
       if (gone) return made?.dispose()
-      if (!made) return setMode('flat')
+      if (!made) return shelve()
       machines.current = made
       made.at(screens.current)
     }
+    /** A build that fails leaves the shelf, never a half-made section. */
+    const start = () =>
+      build().catch((error) => {
+        console.warn('The machines could not be built', error)
+        if (!gone) setMode('flat')
+      })
     const near = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting || asked) return
         asked = true
         near.disconnect()
-        void build()
+        void start()
       },
       { rootMargin: '250% 0px' },
     )

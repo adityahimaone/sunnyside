@@ -451,9 +451,11 @@ else if (kind == 12) {
     float glass = fast ? between(y, 2.3, 2.95, f.y) * between(px, 0.16, 0.84, f.x) : between(y, 2.0, 3.0, f.y) * between(px, 0.9, 3.7, f.x);
     float doors = fast ? 0.0 : between(y, 1.1, 3.1, f.y) * (1.0 - between(px, 0.72, 3.88, f.x));
     if (fast) {
-      base = mix(base, ${glsl(TOWN.tangerine)}, between(y, 1.3, 1.75, f.y));
+      base = mix(base, ${glsl(TOWN.pink)}, between(y, 1.3, 1.75, f.y));
     } else {
-      base = mix(base, ${glsl(TOWN.butter)}, between(y, 1.25, 1.8, f.y) + between(y, 3.25, 3.45, f.y));
+      // Cobalt takes butter lines, tangerine cream, butter and mint cobalt.
+      vec3 line = base.b > base.r * 2.0 ? ${glsl(TOWN.butter)} : base.g < 0.3 ? ${glsl(TOWN.paperHi)} : ${glsl(TOWN.cobalt)};
+      base = mix(base, line, between(y, 1.25, 1.8, f.y) + between(y, 3.25, 3.45, f.y));
       base *= 1.0 - 0.16 * doors;
     }
     base = mix(base, fast ? ${glsl(TOWN.cobaltInk)} : ${glsl(TOWN.skyHi)} * (1.0 - uDusk * 0.6), glass);

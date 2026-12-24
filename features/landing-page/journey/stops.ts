@@ -26,6 +26,12 @@ export type Stop = {
   status: string
 }
 
+/**
+ * Chapters kept in the code but left off the page, its menus and the board.
+ * Empty this list to bring them back.
+ */
+export const HIDDEN: readonly string[] = ['showcase']
+
 export const STOPS: readonly Stop[] = [
   {
     id: 'home',

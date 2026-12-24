@@ -123,8 +123,18 @@ export function createMovers(
     { side: -1.95, dir: 1, from: 0.42 },
     { side: 1.95, dir: -1, from: 0.33 },
   ]
-  const middles = make(commuter(false), trains.length * (CARS - 2))
-  const heads = make(commuter(true), trains.length * 2)
+  // One enamel a train; its line is chosen to match in `surface.ts`.
+  const ENAMEL = [TOWN.cobalt, TOWN.tangerine, TOWN.butter, TOWN.mint]
+  const middles = make(
+    commuter(false),
+    trains.length * (CARS - 2),
+    (i) => ENAMEL[Math.floor(i / (CARS - 2))],
+  )
+  const heads = make(
+    commuter(true),
+    trains.length * 2,
+    (i) => ENAMEL[Math.floor(i / 2)],
+  )
 
   /* ── Shinkansen ── */
   const FAST_CARS = light ? 6 : 10
@@ -158,8 +168,38 @@ export function createMovers(
   )
   const legs = make(leg(), walkers.length * 2)
 
+  /** The middle of the Loop's near side, and which way `d` runs there. */
+  const front = (() => {
+    let best = 0
+    let score = Infinity
+    for (let d = 0; d < loopLine.length; d += 2) {
+      const p = loopLine.at(d)
+      const off = Math.abs(p.x) - p.z
+      if (off < score) [best, score] = [d, off]
+    }
+    const east = loopLine.at(best + 2).x > loopLine.at(best).x ? 1 : -1
+    return { d: best, east }
+  })()
+
   let before = 0
+  /** When the Shinkansen was last called, so one passes the reader. */
+  let called: number | null = null
   return {
+    /** Keep a Shinkansen coming past the near stretch, or stop doing so. */
+    /**
+     * Send one train each way towards the near side, from off the picture.
+     * With the clock held they are simply there.
+     */
+    local(t: number, still: boolean) {
+      trains.slice(0, 2).forEach((train, i) => {
+        const short = still ? -40 - i * 30 : 70 + i * 45
+        const want = front.d - train.dir * short
+        train.from = (want - train.dir * t * 13) / loopLine.length
+      })
+    },
+    express(at: number | null) {
+      called = at
+    },
     group,
     count: traffic.cars.length,
     /** `near` clears the street and the quay in front of the station. */
@@ -187,7 +227,12 @@ export function createMovers(
         }
       })
 
-      const lead = wrap(t * 62 + 560, fastLine.length + 900)
+      // Called, it runs the near stretch again and again, never out of sight
+      // for long. A still picture shows it already there.
+      const lead =
+        called === null
+          ? wrap(t * 62 + 560, fastLine.length + 900)
+          : 560 + wrap((t - called) * 55 + 80, 400)
       let b = 0
       let f = 0
       for (let c = 0; c < FAST_CARS; c++) {

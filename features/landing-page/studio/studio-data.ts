@@ -1,6 +1,8 @@
 import { WORK_PROJECTS } from '@/data/projects'
 import { DESIGN_CASES } from '@/features/case-library/cases'
 
+import { HIDDEN } from '../journey/stops'
+
 /**
  * The landing page is one continuous side: a studio wall the reader scrolls
  * past. The colours are shared with the sticker-slap footer at the bottom, so
@@ -39,7 +41,7 @@ export const SOCIALS = [
   { label: 'X', href: 'https://x.com/adityahimaone' },
 ] as const
 
-export const CHAPTERS = [
+const ALL_CHAPTERS = [
   { id: 'home', label: 'Intro', number: '00', time: '17:42' },
   { id: 'about', label: 'About', number: '01', time: '18:10' },
   { id: 'showcase', label: 'Show & tell', number: '02', time: '20:30' },
@@ -48,7 +50,11 @@ export const CHAPTERS = [
   { id: 'contact', label: 'Contact', number: '05', time: '04:50' },
 ] as const
 
-export type ChapterId = (typeof CHAPTERS)[number]['id']
+export type ChapterId = (typeof ALL_CHAPTERS)[number]['id']
+
+export const CHAPTERS = ALL_CHAPTERS.filter(
+  (chapter) => !HIDDEN.includes(chapter.id),
+)
 
 /** Every piece on the shelf: shipped releases plus the documented systems. */
 export const CATALOGUE_SIDES = WORK_PROJECTS.length + DESIGN_CASES.length

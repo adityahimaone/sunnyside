@@ -7,6 +7,7 @@ import type { DesignCase } from '@/features/case-library/cases'
 
 import { Bento } from '../bento/bento'
 import { Arcade, Konbini } from '../machines/arcade'
+import { HIDDEN } from '../journey/stops'
 import { WORK_RUN } from '../machines/model/views'
 import { Glide } from '../obi/glide'
 import { Obi, Sheet } from '../obi/parts'
@@ -341,13 +342,13 @@ function Skills() {
   )
 }
 
-/** Everything after the hero: one record, six sleeves. See `plan.md`. */
+/** Everything after the hero: one record, sleeve by sleeve. See `plan.md`. */
 export function SideA({ cases }: { cases: readonly DesignCase[] }) {
   return (
     <div className={`${base.base} ${base.after}`}>
       <Glide />
       <About />
-      <Studies />
+      {HIDDEN.includes('showcase') ? null : <Studies />}
       <Work cases={cases} />
       <Skills />
       <Contact />

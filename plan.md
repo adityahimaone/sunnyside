@@ -8,7 +8,7 @@ Second version, 24 December 2026, with Aditya. **Steps 1 to 8 are built** and on
 
 ![Theme board](./design/obi/theme-board.webp)
 
-**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls) · [16 The hero](#16-the-hero-joins-the-record--街)
+**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls) · [16 The hero](#16-the-hero-joins-the-record--街) · [17 Looking around](#17-the-city-you-can-look-around)
 
 ---
 
@@ -536,3 +536,113 @@ A first version rebuilt every building as a rounded toy block and put six obi in
 
 - 街 joins the words for the native reader.
 - The toy-block version is kept on the local branch `explore/toy-block-city`.
+
+---
+
+## 17. The city you can look around
+
+> **One idea:** the city rewards a second look. Turn it, pick a place, and nothing you find there is broken.
+
+**Status:** built on 24 December 2026.
+
+### 17.1 What was decided
+
+| Topic       | Decision                                                                         | Turned down                              |
+| ----------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
+| Free view   | A wider drag only. No zoom control                                               | Orbit with zoom buttons; an explore mode |
+| Zoom places | Eight: five places and the three Key Signs                                       | Five places only; The Crossing only      |
+| Trains      | One colour for each train                                                        | One colour per car; one per direction    |
+| Clouds      | Soft painted clouds, drawn once in the browser. No Japanese word or band on them | Photo images; 3D volumetric clouds       |
+
+### 17.2 Collision audit
+
+Found by flying a camera close to the reported places.
+
+| What                                                                | Fix                                                                              |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| The footbridges run 1.6 m into the island; end posts break the kerb | End each deck at the kerb, with a short ramp onto the lawn                       |
+| The letters' back stays read as rods stuck through trees and houses | Shorter, steeper stays that end behind the letters, with no tree near a foot     |
+| The rooftop hut on the INTERFACES building hides the feet of the A  | Remove the hut from that roof, and check the letters' feet from the opening view |
+| The collision test skips letters, stays, the island and bridge ends | Give them ground plans, so `e2e/city-model.spec.ts` can fail on them             |
+
+The first three are fixed by their new test as much as by eye. Then the camera sweeps the island, both banks, The Crossing and the Loop Line again, at both layouts.
+
+### 17.3 Trains
+
+| Train      | Body      | Line   |
+| ---------- | --------- | ------ |
+| Local 1    | Cobalt    | Butter |
+| Local 2    | Tangerine | Cream  |
+| Local 3    | Butter    | Cobalt |
+| Local 4    | Mint      | Cobalt |
+| Shinkansen | Cream     | Pink   |
+
+The four local trains share one model and take their colour per instance, so there are no extra draw calls.
+
+### 17.4 Free view
+
+- Turn: 90° each way (22° today). Tilt: from nearly level to looking well down (-6° to +40°).
+- Mouse and finger drag as now. On touch, an up or down swipe still scrolls the page, and the wheel always scrolls.
+- **Without dragging:** two turn keys beside Pause, and the arrow keys while one of them has focus.
+- Scrolling on towards the station eases the view back to where it started.
+- From the sides the camera sees new edges of the model. Each extreme is checked for bare ground.
+
+### 17.5 Places to zoom in
+
+The Crossing · HIMAONE · Hinata Station · the red tower · Mount Fuji · Interfaces · Design systems · Motion
+
+- A small round marker with its name sits on each place. It is an HTML button, so keyboard and screen readers have it.
+- Pressing it flies the camera there. A card gives the name and one true line, with **Back to the city**; Esc does the same.
+- One place at a time. Markers hide while the camera is close, under the clouds, and once the ride has begun.
+- Markers that would cover each other, the name obi or the keys are dropped to a list under a **Places** key. On phones only that list is used.
+- With reduced motion the view changes at once, without the flight.
+
+### 17.6 Clouds
+
+- Each cloud is painted to a canvas when the page opens: overlapping soft puffs, a lit top, a cool blue-grey belly, a ragged soft edge. Three or four shapes are enough for all eleven.
+- They move and lift exactly as now, with transforms only.
+- No images to download. Painting takes under 50 ms, and until it is done the plain blue sky shows.
+- The `A-00 街` band comes off the cloud. It stays on the name obi.
+
+### 17.7 Limits and order
+
+| Thing            | Limit                                    |
+| ---------------- | ---------------------------------------- |
+| Draw calls       | No more than today (26 in the city view) |
+| Triangles        | Within 2% of today                       |
+| Extra JavaScript | Under 6 KB compressed                    |
+| Layout shift     | 0                                        |
+
+Order: collisions and trains, then free view, then places, then clouds.
+
+### 17.8 As built
+
+- **Places** opens at the top left, clear of the header and the chapter dots. It is there on every screen; the markers appear from 768px up, wherever they don't cover each other.
+- **Buttons** sit above the name obi below 1360px, because the two turn keys made the panel wider.
+- **Footbridges** stop at the island's kerb and a short ramp takes the step.
+- **Checked:** 26 draw calls and 346,850 triangles in the opening view. `e2e/city-model.spec.ts` now covers letters, their stays and the bridge ends.
+- **Not checked:** real phones, Safari, Firefox, and frame speed.
+
+### 17.9 After seeing it
+
+Aditya looked at the built version and changed four things.
+
+| What       | Now                                                                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Collisions | No tree, lamp or building at either end of a footbridge, and a way through off the south one. The letters have no back stays                           |
+| Free view  | 24° each way and -4° to +16° of tilt, so the camera never sees the bare side of town. No Left and Right keys, and no arrow keys                        |
+| Places     | No name markers. Pointing at or tabbing to a place draws its outline; pressing it flies there. The list shows only on touch screens and narrow windows |
+| Mount Fuji | Seen from beside the Shinkansen viaduct, with a train sent past while you look                                                                         |
+
+This replaces the wider view, the turn keys and the markers of 17.4 and 17.5.
+
+### 17.10 Hide, zoom and tilt
+
+- **Hide** puts away everything in the hero but the header: the name obi, keys, places, their outlines, the camera buttons and the chapter dots. **Show** brings them back, and so does scrolling on.
+- **Zoom** has a small range, about 20% closer to 14% further.
+- **Tilt** goes up by 16°, and down to a view behind the front railway, with HIMAONE and Fuji beyond it. Reaching it sends two trains in from off the picture.
+- Both are in a **Camera** menu that opens upward from the keys, beside **Pause** and **Hide**. Dragging up or down still tilts. The mouse wheel still scrolls the page.
+
+### 17.11 Work: the shelf stays until the machines are built
+
+While the 3D machines were being built the section had no layout, and a reader who arrived early saw a bare list of pictures. It now keeps the no-3D shelf until the machines are ready, and returns to it if the build fails or the 3D context is lost.
