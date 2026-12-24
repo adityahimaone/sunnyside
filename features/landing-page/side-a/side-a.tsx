@@ -6,6 +6,7 @@ import { WORK_PROJECTS } from '@/data/projects'
 import type { DesignCase } from '@/features/case-library/cases'
 
 import { Bento } from '../bento/bento'
+import { Ending } from '../ending/ending'
 import { Arcade, Konbini } from '../machines/arcade'
 import { HIDDEN } from '../journey/stops'
 import { WORK_RUN } from '../machines/model/views'
@@ -22,8 +23,6 @@ import { Stretch } from '../obi/type/stretch'
 import { Atom, Sun as SunMark } from '../studio/doodles'
 import { ScriptWord } from '../studio/script-word'
 import { ABOUT_FACTS, PRINCIPLES } from '../studio/studio-data'
-import { BackCover } from './back-cover'
-import { Contact } from './contact'
 import { Names } from './names'
 import { Out } from './out'
 import { Platforms } from './platforms'
@@ -351,8 +350,7 @@ export function SideA({ cases }: { cases: readonly DesignCase[] }) {
       {HIDDEN.includes('showcase') ? null : <Studies />}
       <Work cases={cases} />
       <Skills />
-      <Contact />
-      <BackCover />
+      <Ending />
     </div>
   )
 }

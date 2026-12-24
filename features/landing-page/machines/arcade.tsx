@@ -140,16 +140,16 @@ export function Arcade({ cases }: { cases: readonly DesignCase[] }) {
     if (!area || !el || calm()) return
     let gone = false
     let asked = false
+    /** Back to the shelf, with the buttons back in their places on it. */
+    const shelve = () => {
+      for (const node of [...cds.current, ...handles.current, flap.current])
+        node?.removeAttribute('style')
+      setMode('flat')
+    }
     const build = async () => {
       const { mountArcade } = await import('./model/arcade')
       if (gone) return
       setMode('loading')
-      /** Back to the shelf, with the buttons back in their places on it. */
-      const shelve = () => {
-        for (const node of [...cds.current, ...handles.current, flap.current])
-          node?.removeAttribute('style')
-        setMode('flat')
-      }
       const made = await mountArcade(
         el,
         {
@@ -182,14 +182,24 @@ export function Arcade({ cases }: { cases: readonly DesignCase[] }) {
         console.warn('The machines could not be built', error)
         if (!gone) setMode('flat')
       })
+    // A phone holds one set of 3D at a time: out of reach, these are let go,
+    // and the shelf is up until they are built again.
+    const small = window.matchMedia('(max-width: 760px)').matches
     const near = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting || asked) return
-        asked = true
-        near.disconnect()
-        void start()
+        if (entry.isIntersecting) {
+          if (asked) return
+          asked = true
+          if (!small) near.disconnect()
+          void start()
+        } else if (small && machines.current) {
+          machines.current.dispose()
+          machines.current = null
+          asked = false
+          shelve()
+        }
       },
-      { rootMargin: '250% 0px' },
+      { rootMargin: small ? '150% 0px' : '250% 0px' },
     )
     near.observe(area)
     const seen = new IntersectionObserver(([entry]) =>

@@ -281,6 +281,8 @@ else if (kind == 12) {
   if (flatUp) {
     // Cream lids, with a few in the machines' own enamels.
     base = vPaint.a > 0.93 ? ${glsl(TOWN.tangerine)} : vPaint.a > 0.88 ? ${glsl(TOWN.butter)} : vPaint.a > 0.83 ? ${glsl(TOWN.mint)} : vPaint.a > 0.74 ? ${glsl(TOWN.cobalt)} : vPaint.a > 0.3 ? ${glsl(TOWN.paper)} : ${glsl(TOWN.paperLo)};
+    // Coloured roofs are poster paint.
+    if (vPaint.a > 0.74) base = max(vec3(0.0), mix(vec3(dot(base, vec3(0.3, 0.6, 0.1))), base, 1.13));
   } else {
     vec2 at = vCell;
     vec2 f = max(fwidth(at), vec2(1e-4));
@@ -303,12 +305,14 @@ else if (kind == 12) {
     float blind = step(0.62, hash1(who + 3.0)) * step(p.y, mix(hole.w, hole.y, 0.0)) * 0.55;
     // Ink windows in paper walls, paper windows in deep ones.
     bool deep = dot(base, vec3(0.3, 0.6, 0.1)) < 0.3;
-    vec3 pane = deep ? mix(${glsl(TOWN.paperLo)}, ${glsl(TOWN.sky)}, 0.35) : mix(${glsl(TOWN.slate)}, ${glsl(TOWN.slateHi)}, 0.3 + 0.3 * hash1(who + 1.0));
+    vec3 pane = deep ? mix(${glsl(TOWN.paperLo)}, ${glsl(TOWN.sky)}, 0.35) : mix(${glsl(TOWN.cobaltInk)}, ${glsl(TOWN.cobalt)}, 0.35 + 0.4 * hash1(vPaint.a * 37.0)) * (1.0 + 0.1 * hash1(id.y + vPaint.a * 91.0));
     // Blue walls get blue glass, so the town behind the name stays quiet.
     if (!deep && base.b > base.r * 1.45) pane = mix(pane, base, 0.5 * (1.0 - uDusk * 0.6));
     if (deep) pane *= 1.0 - uDusk * 0.82;
-    pane = mix(pane, ${glsl(TOWN.paperLo)} * (1.0 - uDusk * 0.5), blind * (deep ? 0.0 : 0.1)) * mix(0.7, 1.0, lintel);
-    float home = step(1.0 - (street ? 0.92 : sGlow), hash1(who * 7.0 + 0.31));
+    pane = mix(pane, ${glsl(TOWN.paperLo)} * (1.0 - uDusk * 0.5), blind * (deep ? 0.0 : 0.04)) * mix(0.86, 1.0, lintel);
+    // At night whole flats are lit, not single panes: two bays at a time.
+    float flat2 = hash2(floor(id / vec2(2.0, 1.0)) + vPaint.a * 219.0);
+    float home = street ? step(0.08, hash1(who * 7.0 + 0.31)) : step(1.0 - sGlow * 0.5, hash1(flat2 * 7.0 + 0.31));
     vec3 warm = mix(vec3(1.0, 0.66, 0.2), vec3(1.0, 0.8, 0.62), step(street ? 0.45 : 0.74, hash1(who + 5.0)));
     if (style < 0.5 && !street) {
       // Balconies: a solid front, a dark gap above it.
@@ -419,7 +423,7 @@ else if (kind == 12) {
 } else if (kind == 18) {
   // Painted from the two numbers in vCell: gully depth and height.
   float y = vCell.y;
-  vec3 haze = mix(${glsl('#a9c8ff')}, ${glsl(TOWN.cobalt)}, uDusk);
+  vec3 haze = mix(${glsl('#cdd6ea')}, ${glsl(TOWN.cobalt)}, uDusk);
   if (vCell.x < -0.5) {
     base = mix(base, haze, (1.0 - smoothstep(0.0, 0.7, y)) * 0.45);
   } else {
@@ -427,7 +431,7 @@ else if (kind == 12) {
     float soft = max(fwidth(y), 0.004);
     // Rock warms and pales towards the top; woods stand round the foot.
     vec3 rock = mix(${glsl(TOWN.cobaltInk)}, ${glsl(TOWN.cobalt)}, smoothstep(0.14, 0.45, y) * 0.5);
-    rock = mix(rock, ${glsl(TOWN.brick)}, smoothstep(0.34, 0.66, y) * 0.1);
+    rock = mix(rock, ${glsl(TOWN.brick)}, smoothstep(0.34, 0.66, y) * 0.02);
     rock *= 1.0 - g * 0.22;
     vec3 woods = mix(${glsl(TOWN.cobaltInk)}, ${glsl(TOWN.teal)}, 0.12);
     base = mix(rock, woods, 1.0 - smoothstep(-soft, soft, y - 0.11 - g * 0.11));
@@ -571,8 +575,10 @@ export function createSurface(
         '#include <aomap_fragment>',
         `float open = occlusion(vW, wn);
         open = mix(open, 1.0, 0.06);
-        // Shade on paper is violet, and never dirty.
-        reflectedLight.indirectDiffuse *= mix(vec3(0.6, 0.62, 0.78), vec3(1.1), open);
+        // Shade is the page's royal, and navy where two walls meet.
+        reflectedLight.indirectDiffuse *= kind == 15 ? mix(vec3(0.6, 0.62, 0.78), vec3(1.1), open) : mix(vec3(0.34, 0.42, 0.72), vec3(1.08, 1.06, 1.02), open);
+        float sunlit = clamp(dot(reflectedLight.directDiffuse, vec3(0.4)) / max(0.02, dot(diffuseColor.rgb, vec3(0.33))) * 1.5, 0.0, 1.0);
+        if (kind != 15) reflectedLight.indirectDiffuse *= mix(vec3(0.42, 0.55, 1.0), vec3(1.0), max(sunlit, uDusk * 0.6));
         reflectedLight.indirectSpecular *= kind == 14 ? waterOpen : kind == 4 || glassy > 0.5 ? 0.55 + 0.45 * open : smoothstep(0.0, 0.75, open);
         reflectedLight.directDiffuse *= 0.72 + 0.28 * smoothstep(0.1, 0.7, open);
         vec3 spill = texture(uGlow, (vW + wn * 0.9 - uMin) / uSize).rgb;

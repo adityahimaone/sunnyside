@@ -28,6 +28,17 @@ Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md))
 
 - **Spot**: One of eight places in Hinata the camera can fly to, pressed where it stands, with an outline on hover or focus. Built 2026-12-24. _Avoid_: hotspot, pin, landmark.
 
+The end of the page ([plan, section 19](../plan.md#19-the-second-ending-postbox-and-paper-sunrise)):
+
+- **Ending**: The one pinned scene that holds both Contact and the footer. _Avoid_: outro, finale.
+- **Postbox**: The round Japanese postbox in Contact. _Avoid_: machine, mailbox, HIMA POST.
+- **Postcard**: The form in Contact, written on directly. _Avoid_: slip, ticket.
+- **Lift**: The pink sleeve going up like a sheet to show the morning under it. The only place on the page where a sleeve leaves upwards on its own.
+- **Paper Sunrise**: The painted Hinata behind the footer's name. _Avoid_: city (that is the hero's 3D one), backdrop.
+- **Letter Train**: The Shinkansen that carries the visitor's envelope through the Paper Sunrise.
+
+- **Meadow**: The 3D grass the footer's name stands in. _Avoid_: lawn, ground.
+
 ## Interactive Stage & Chapter Terms
 
 - **Backdrop Wordmark**: The single-stroke SVG marker script (`"himaone"`) rendered behind the hero stage (`HeroCity`). Draws in during the `writing` phase (`0–1.0s`), parts horizontally during `dropping`/`compact`, and settles behind the 3D miniature.

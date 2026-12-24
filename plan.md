@@ -4,11 +4,17 @@
 
 Second version, 24 December 2026, with Aditya. **Steps 1 to 8 are built** and on the real page. The old sections were approved for removal and are gone. Left of step 9: real phones, Safari and Firefox. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order.
 
+**One light:** a warmer, calmer hero, and a footer that is painted and has real grass. **Built**: see [section 20](#20-one-light-a-warmer-hero-and-a-living-footer).
+
+**The ending on the page:** a postbox, a postcard and a paper sunrise. **Built**: see [section 19](#19-the-second-ending-postbox-and-paper-sunrise).
+
+**Before it:** HIMA POST and Capsule morning, built and then replaced the same day: [section 18](#18-the-ending-hima-post-and-capsule-morning), kept for its reasoning and in the git history.
+
 **New, 24 December 2026: the hero joins the record.** The city keeps its shape and takes the machines' paint; the obi goes on your name, the buttons and the board around it. **Built**: see [section 16](#16-the-hero-joins-the-record--街).
 
 ![Theme board](./design/obi/theme-board.webp)
 
-**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls) · [16 The hero](#16-the-hero-joins-the-record--街) · [17 Looking around](#17-the-city-you-can-look-around)
+**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls) · [16 The hero](#16-the-hero-joins-the-record--街) · [17 Looking around](#17-the-city-you-can-look-around) · [18 The ending](#18-the-ending-hima-post-and-capsule-morning) · [19 The second ending](#19-the-second-ending-postbox-and-paper-sunrise) · [20 One light](#20-one-light-a-warmer-hero-and-a-living-footer)
 
 ---
 
@@ -325,46 +331,13 @@ Random with no repeats inside each series. A **collection card** lists all 27 as
 
 ## 9. Contact · 便り
 
-**One object: a postcard.** The emptiest sleeve on the page: flat pink, huge words, one card.
-
-1. 便り, _a letter_, becomes the obi while the sleeve slides up. This sleeve is not pinned.
-2. **Bring me the hard part.** Set as wide as the screen. _hard part_ is heavier than the rest: it drops, lands, and the line above it jumps.
-3. A real Japanese postcard slides over the words and stops: portrait, 100 × 148 mm, red boxes for the postcode, vertical guide lines. The sun is its stamp. The message is already started with the CDs and capsules you took.
-
-- **Email me** and **Copy email** stay the two actions. Copying thumps a postmark over the stamp: **ペタッ**.
-- The reply promise stays in your words: _usually within a day or two_.
-- Socials and résumé are one line of plain links.
-
-**Removed:** the postbox, can, counter, airmail border and radio.
+Now in [section 19](#19-the-second-ending-postbox-and-paper-sunrise).
 
 ---
 
 ## 10. Back cover · 朝
 
-The last sleeve is turned over, so you see **the back of the record**. Cobalt, as you like it, with everything redrawn.
-
-```text
- ┌────┬────────────────────────────────────────────────┐
- │ 朝 │  Side A                          ☀ rising      │
- │    │  1  About ............ 18:10     behind the    │
- │    │  2  Show & tell ...... 20:30     record        │
- │    │  3  Work ............. 00:00                   │
- │    │  4  Skills ........... 02:00   ◜  record ◝     │
- │    │  5  Contact .......... 04:50   ◟ half out ◞    │
- │    │                                                │
- │    │  h i m a o n e   (marker script, full width)   │
- │ ≋≋ │  credits · email · socials · Jakarta GMT+7     │
- └────┴────────────────────────────────────────────────┘
-                 ( Play side A again ↺ )
-```
-
-- **It opens like the others:** 朝, morning, fills the screen and becomes the last obi.
-- **The tracklist is the site map**, with real links.
-- **A record slides half out** of the sleeve as you arrive. Its label is the sun, so this is the sunrise.
-- **What you took** is stuck on as die-cut stickers beside the usual ones, and they can still be dragged.
-- **Play side A again** closes the clouds and returns to the morning city.
-- Kept from the footer you like, because it is Sunnyside itself: the cobalt field, the marker wordmark and the draggable stickers.
-- **Removed:** the separate morning strip, so there is nothing between Contact and the footer.
+Now in [section 19](#19-the-second-ending-postbox-and-paper-sunrise).
 
 ---
 
@@ -396,8 +369,7 @@ features/landing-page/
   machines/  Work: logic, SVG fallback, pop-ups, backdrop
     model/   3D: disc machine, capsule machine, light, camera
   bento/     Skills
-  letter/    Contact
-  back-cover/ Footer
+  ending/    Contact and the footer, one scene (section 19)
 ```
 
 ### Motion
@@ -646,3 +618,557 @@ This replaces the wider view, the turn keys and the markers of 17.4 and 17.5.
 ### 17.11 Work: the shelf stays until the machines are built
 
 While the 3D machines were being built the section had no layout, and a reader who arrived early saw a bare list of pictures. It now keeps the no-3D shelf until the machines are ready, and returns to it if the build fails or the 3D context is lost.
+
+---
+
+## 18. The ending: HIMA POST and Capsule morning
+
+> **One idea:** at night you post a hard part. In the morning it comes back solved.
+
+**Status:** built, then **replaced by [section 19](#19-the-second-ending-postbox-and-paper-sunrise)** on 24 December 2026. The scene, the lift, the pile's physics and the flat fallbacks live on there; HIMA POST and the hard parts do not.
+
+![Storyboard of the ending in four frames: pick a hard part, weigh it and write, the pink sleeve lifts and a parcel falls, and it lands solved among 3D letters](./design/ending/storyboard.webp)
+
+### 18.1 What was decided
+
+| Topic           | Decision                                                                                                       | Turned down                                  |
+| --------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Contact         | **HIMA POST**, a third machine. You pick a 3D hard part, weigh it, write, and post it                          | Postbox and desk; phone booth                |
+| Sending         | Opens the visitor's own email app, with everything filled in                                                   | A form that sends from the page              |
+| Footer          | **Capsule morning**: `himaone` as thick 3D letters, with capsules and CDs piling up in, behind and before them | Sections on a turning record; a shop shutter |
+| Between the two | The pink sleeve lifts like a sheet, the parcel falls out, and it lands solved                                  | Sheet only; stacking as today                |
+
+### 18.2 What is wrong today
+
+Work is a place: two machines you use, with type behind them. Then Contact is a flat card, and the footer is a list beside a small drawing of a record. After its peak the page only gets quieter, and the last thing a visitor does is read an email address.
+
+### 18.3 What the footers taught us
+
+About 170 footers on [footer.design](https://www.footer.design/) were looked through on 24 December 2026, and eight of the sites were opened and scrolled. As before, we take the principle and never the look.
+
+| Site                                         | What it does                                                            | What we take                                                  |
+| -------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Turion Space](https://www.turionspace.com/) | 3D rocks and a satellite float in front of and behind a giant name      | **Objects pass through the letters**, so type has a depth     |
+| [Playfolly](https://playfolly.com/)          | Giant words are the floor that the photographed scene stands on         | **The name is a place**, not a caption                        |
+| [Chaosmos](https://chaosmos.studio/)         | A pile of balls along the bottom edge; two of the letters are balls too | **An ending you can play with**, made of the page's own parts |
+| [Yu-Hsin Lin](https://www.yuhsinlin.com/)    | The page lifts like a sheet and shows a wall of visitors' drawings      | **The lift**, and something of the visitor stays              |
+| [Kasturi](https://www.kasturi.design/)       | The whole footer is one object, a matchbox                              | **One idea**, with the links set quietly round it             |
+
+Most of the others are columns of links over a cropped giant name. We keep the giant name, and give it something to do.
+
+### 18.4 How it runs
+
+One pinned scene for both sleeves, 5.2 screens long. Contact and the footer take 5.5 today.
+
+| Screens   | Time  | What happens                                                                                                    | Feel  |
+| --------- | ----- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| 0.0 – 0.5 | 04:50 | 便り fills the pink sleeve and becomes its obi                                                                  | Quiet |
+| 0.5 – 1.1 |       | _Bring me the_ is set. **hard part.** drops, lands on HIMA POST, and the machine squats and springs back        | ●●    |
+| 1.1 – 2.6 |       | **The counter.** Pick, weigh, write, post. Nothing moves on its own while someone writes                        | ●●●   |
+| 2.6 – 3.4 | 05:10 | **The lift.** The pink sleeve goes up. Under it: cobalt, and 朝 as big as the screen. The parcel falls          | ●●●●  |
+| 3.4 – 4.0 | 05:30 | It lands, bursts, and is solved. 朝 is knocked into its obi. Capsules pour in, the sun comes up behind the name | ●●●●● |
+| 4.0 – 5.2 |       | **Morning.** The pile settles. Play with it, or leave by a link                                                 | ●●    |
+
+Work stays the peak for _looking_. This is the peak for _doing_. The calm that Contact used to give moves to the writing, where the page waits for you.
+
+### 18.5 HIMA POST
+
+A Japanese post counter, made by the same factory as HIMA DISC and HIMA CAPSULE.
+
+| Part        | What it is                                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------------------------- |
+| Body        | Mint enamel, 1.5 m wide and 1.15 m high, corners like HIMA DISC's. Mint is the colour of this sleeve's obi |
+| Header      | Butter strip: sun, `HIMA POST`, 便り, and the Ray pattern                                                  |
+| Scale       | A cream platter that sinks and wobbles, over a round dial with a tangerine needle                          |
+| Slot        | A cream hatch with a dark mouth. `Put it in here`                                                          |
+| Printer     | Pushes out the slip. The paper is 3D for its first moments, then becomes the real form                     |
+| Counter top | Where the four hard parts sit, two on each side                                                            |
+
+It has no 〒 sign, no red and nothing else that belongs to Japan's real post. Before modelling, real counter scales and kiosks are looked at for proportion.
+
+**The four hard parts** are the four things already listed on today's card, as toys. Each has a second form for the morning.
+
+| Hard part           | At night                    | In the morning                              | Dial says | Subject of the email           |
+| ------------------- | --------------------------- | ------------------------------------------- | --------- | ------------------------------ |
+| **Messy data**      | A tangled tangerine cable   | A neat coil, tied with a butter band        | `knotty`  | The hard part: messy data      |
+| **A design system** | Three blocks that don't fit | One solid cube, every face lined up         | `awkward` | The hard part: a design system |
+| **Motion**          | A bent, wobbling spring     | A straight spring that bounces when touched | `shaky`   | The hard part: motion          |
+| **A rescue**        | A cracked cream cube        | The same cube, its cracks filled with gold  | `heavy`   | The hard part: a rescue        |
+
+The mended cube is [kintsugi](https://en.wikipedia.org/wiki/Kintsugi), repairing with gold so the break stays visible. It is the truest picture of a frontend rescue we could ask for, and the default when nobody chooses.
+
+There is a fifth way: **Just say hi**, a plain button. It posts an envelope, which lands as a paper crane.
+
+**Using it**
+
+1. Point at a hard part and it lifts and turns; its name shows. Press it, or drag it onto the scale.
+2. It hops over and lands: the platter dips, the needle swings and settles, the sound word is **ドサッ**. About 0.9 s.
+3. The printer pushes out a slip, and the camera moves half a step closer.
+4. The slip is a real form: what the hard part is, an optional name, a message, **Post it** and **Copy**. The message starts with what you took from the machines, as now.
+5. **Post it** opens the email app at once. Behind it the hard part drops into the slot and the sun stamps the slip: **ペタッ**.
+6. Back on the page, the slip says _Ready in your email app. I read every email and usually reply within a day or two._ It never says _sent_, because the page cannot know that.
+
+- **Copy** puts the subject and message on the clipboard, for people without an email app. The address itself stays on the counter as a plain link.
+- What is written stays in the browser and goes nowhere but into that email. It is kept until the page is closed, so nothing is lost by scrolling away.
+- GitHub, LinkedIn, X and the résumé are one line under the machine, for people who came only for those.
+
+### 18.6 The lift and the fall
+
+| Moment | What moves                                                                                                                                 |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0%     | The machine gives a clunk. A flap opens in its floor                                                                                       |
+| 10%    | The pink sleeve starts up, with its words, its obi and the machine on it. Its bottom edge is the sheet's edge, rounded, with a hard shadow |
+| 25%    | The parcel drops out, tumbling. It falls at its own speed, not the scroll's                                                                |
+| 60%    | It passes in front of 朝. The sun's glow starts at the bottom edge                                                                         |
+| 85%    | It lands. **ポン！** The box opens flat like a paper net, 朝 jumps, shrinks and snaps into the obi                                         |
+| 100%   | The solved part rolls to a stop against the letters. A round stamp, 済 (_done_), thumps beside it                                          |
+
+- **If nobody posted anything,** the machine drops the cracked cube by itself, so everyone gets the story.
+- **If something was chosen but not posted,** that is what falls.
+- **Scrolling back up** brings the sheet down again and the hard part is back on the counter. If it was posted, a 済 stamp marks its place.
+- The fall starts when the scroll crosses its mark and then plays by itself, once in each direction. Someone who scrolls past quickly finds the morning already settled.
+
+### 18.7 Capsule morning
+
+Six layers, 2D and 3D taking turns. This is where the fusion happens.
+
+| From back to front  | Made of     | What                                                                                                       |
+| ------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| 1 Sky               | CSS         | Cobalt, warming to tangerine along the bottom as the sun comes up                                          |
+| 2 Sun               | The one sun | Rises behind the name, 28% of the screen's height. It watches whatever is thrown                           |
+| 3 Back of the pile  | 3D          | Capsules and CDs behind the letters, seen through their loops                                              |
+| 4 **himaone**       | **3D**      | The marker script as a thick, glossy cream tube with cobalt shade                                          |
+| 5 Front of the pile | 3D          | Capsules against and before the letters, the solved part, what you took                                    |
+| 6 Links, stickers   | HTML        | One quiet line of links on ink, the obi, and the five die-cut stickers, stuck on the letters and draggable |
+
+- **The letters are drawn once and used three times.** The script is a single stroke, so the same line gives the 3D tube, the wall the capsules bounce off, and the 2D wordmark for screens without 3D.
+- **The pile** is the gachapon's own, with its solid colours, its clear halves and its CDs. The physics already runs there, is tested, and needs no library.
+- **Touch it.** Moving through pushes; dragging throws; a press on the ground makes everything hop. Capsules caught in the loop of the _h_, the _a_ or the _o_ stay there, which is the small game nobody is told about.
+- **What you took in Work** falls in last and larger, with its label. Pressing one opens its page. This replaces the taken stickers.
+- **The solved part** is the one thing with a glow. Point at it and it says the matching line from your own list, such as _Frontend refactors and bug fixes, backed by tests_.
+- **The links:** the sections, email, GitHub, LinkedIn, X, _Designed and built by Aditya Himawan, Jakarta_, and **Play side A again**. All real text on `#191a2e`, 44px high, never covered by the pile.
+- **Play side A again:** the capsules rise off the ground, the clouds close over them, and the city opens. The end is the way back to the start.
+
+The record, its jacket and the track list are gone. `Side A` stays as the obi's line.
+
+### 18.8 Rules for mixing 2D and 3D
+
+1. **Words you must read are HTML.** 3D may carry a name, never a sentence.
+2. **Something in 3D always touches something in 2D:** the title lands on the machine, the parcel knocks 朝 into its obi, the sun rises behind the letters, stickers sit on them.
+3. **One light.** The machines' warm key light also decides which way every 2D shadow falls.
+4. **Flat colour behind, soft shading in front.** No gradients on paper; the morning sky is the single exception.
+
+### 18.9 Phones, keyboard, reduced motion, no 3D
+
+| Who                    | What they get                                                                                                                                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Phones**             | The machine fills the width, hard parts in one row above it. The slip is a sheet from the bottom that leaves room for the keyboard. `hima` over `one`, 30 capsules. Tilting the phone is not used: it needs a permission |
+| **Keyboard**           | The four hard parts are a radio group with arrow keys, then the form, then the links. Nothing in the pile has to be touched: what you took is also a plain list                                                          |
+| **Screen readers**     | _Bring me the hard part_, a form with labels, and a footer with links. The canvas is hidden from them                                                                                                                    |
+| **Reduced motion**     | Two still scenes: the machine with the form open, and the finished morning with the solved part in place. No lift, no fall                                                                                               |
+| **No 3D, or it fails** | The machine and hard parts as flat drawings, the same working form, and the 2D wordmark over a drawn pile                                                                                                                |
+| **No JavaScript**      | The title, the email address and every link                                                                                                                                                                              |
+
+### 18.10 Engineering
+
+```text
+features/landing-page/
+  ending/
+    ending.tsx         one pinned scene, two sleeves, one canvas over both
+    counter.tsx        the radio group, the slip, posting and copying
+    morning.tsx        links, stickers, what you took, play again
+    letter.ts          subject and text from choice, message and haul (tested)
+    model/
+      ending.ts        mounts the stage, camera walk, the lift and the fall
+      post-machine.ts  HIMA POST
+      hard-parts.ts    four parts, two forms each
+      script-letters.ts  the stroke as a tube, and as a wall
+      morning-pile.ts  capsules, CDs, what you took
+  machines/model/      stage.ts and pile.ts are shared from here
+```
+
+- **One stage for both halves,** using the machines' `createStage`. The canvas lies over both sleeves; the machine rides up with the sheet because the camera follows the same number.
+- **The pile grows up:** `createPile` learns different sizes and walls that are lines. The walls are baked once into a small grid of distances, so 60 capsules against seven letters cost about the same as the gachapon does now. The gachapon must behave exactly as before, and its test proves it.
+- **Sleeping.** When the pile is still, nothing is drawn.
+- **Memory.** This is the third 3D scene on the page. On phones the Work machines are let go when the ending is built, and come back when scrolled to; their shelf already covers that moment.
+- **Never half-built.** Until the scene is ready its flat version is on show. Work taught us that one.
+- **Email length.** Some email apps cut long links, so a message is limited to 600 characters, with a counter from 500 on.
+- **Font.** Only `ド` is new to the Japanese subset; it is needed for ドサッ.
+
+### 18.11 Limits
+
+| Thing                               | Limit                                                                            |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| Triangles a frame, shadows included | 110,000, the same as both machines                                               |
+| Draw calls                          | 25                                                                               |
+| Capsules and CDs                    | 60 on desktop, 30 on phones                                                      |
+| Physics                             | Under 2 ms a frame on a mid-range phone, and asleep within 4 s of the last touch |
+| Extra JavaScript                    | 28 KB compressed, loaded 2.5 screens before it is needed                         |
+| Press _Post it_ to the email app    | At once. No animation comes first                                                |
+| Layout shift                        | 0                                                                                |
+| Late frames while scrolling         | No worse than Work in the same run                                               |
+
+**Tests:** the subject and text for every hard part, with and without a haul · pick, write, copy and post from the keyboard · nothing written is lost by scrolling away and back · the parcel falls once in each direction · no capsule passes through a letter or covers a link · `mailto` stays under 2,000 characters · nothing overflows at 320, 390, 820 and 1440px · the flat version works with WebGL off.
+
+### 18.12 Build order
+
+| #   | Step                                                                                                     | What you see                          |
+| --- | -------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 1   | **Flat first:** the scene, the lift, the form and the footer links on the real page, with plain drawings | The whole ending, working, with no 3D |
+| 2   | **HIMA POST** with one hard part you can weigh and post                                                  | Is this the third machine?            |
+| 3   | All four hard parts, both forms, and the slip                                                            | Contact finished                      |
+| 4   | **The letters and the pile**                                                                             | Is this the morning?                  |
+| 5   | The fall, the burst, the solved part, what you took, sounds                                              | The two halves joined                 |
+| 6   | Phones, reduced motion, speed, tests; the old card, record and their styles removed                      | Ready                                 |
+
+**Bold** steps are worth a look before going on. Say so if you would rather have it built straight through.
+
+### 18.13 Risks
+
+| Risk                                   | Answer                                                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Play gets in the way of writing to you | The email link, **Copy** and **Just say hi** are visible before anything is picked. The form needs one press |
+| "Solved" reads as a promise            | It is only ever a toy with a stamp. No text claims that anything of theirs was solved                        |
+| Two peaks close together tire people   | Skills lies between them, and the counter holds still while you write                                        |
+| The pile hides the name                | Capsules are lower than half the letters' height, and the front row stays below the _o_                      |
+| Email app doesn't open                 | The slip keeps the text, and **Copy** is beside it                                                           |
+| It feels like a fourth style           | Same stage, light, paint and labels as the two machines. Step 2 settles it                                   |
+| 便り, ドサッ, 済 used wrongly          | On the list for the native reader                                                                            |
+
+### 18.14 Your calls
+
+| #   | Question                                     | Default                                |
+| --- | -------------------------------------------- | -------------------------------------- |
+| 1   | The names of the four hard parts             | As in 18.5                             |
+| 2   | The gap in the numbering, A-01, A-03, A-04 … | Stays while Show & tell is only hidden |
+| 3   | Sounds                                       | Off until switched on, as in Work      |
+
+### 18.15 As built
+
+| Planned                                        | Built                                                                                                      |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| One canvas over both halves                    | Two, one in each half. The machine then rides up on the sheet by itself, and only the half in view draws   |
+| Dragging a hard part onto the scale            | Pressing it. The hop to the scale does the same job, and works the same for everybody                      |
+| Sound word ドサッ                              | ガタン！, which the site already has. `ド` is not in the font subset, and the full font is not in the repo |
+| _Just say hi_ lands as a crane                 | It does                                                                                                    |
+| The capsules rise before **Play side A again** | The clouds close over them, as before                                                                      |
+| 5.2 screens                                    | 5.5: 4.5 of play and one to be seen on                                                                     |
+| `himaone` exactly as the marker script has it  | The _a_ is closed at the top. At this thickness the open one reads as a _u_                                |
+| Phones let the Work machines go                | They do, once Work is 1.5 screens away                                                                     |
+
+- **Measured** at 1440 × 900: 92,402 triangles and 24 draw calls in the morning, 37,718 and 18 at the counter. Nothing is drawn once the pile lies still.
+- **Found on the way:** with reduced motion, every section title on the page was measured at the wrong size and ran off small screens. Fixed for all of them, with a test.
+- **Tests:** `tests/ending.test.ts` for the letter and the pile, `e2e/ending.spec.ts` for the rest.
+- **Not checked:** real phones, Safari, Firefox, and a real email app.
+
+---
+
+## 19. The second ending: postbox and paper sunrise
+
+> **One idea:** you post a card at night. In the morning it leaves on the Shinkansen.
+
+**Status:** built on 24 December 2026. What differs from the plan is in [19.13](#1913-as-built).
+
+![Storyboard of the second ending: write on a postcard beside a round postbox, it slides into the slot, the pink sheet lifts and the letter flies to the Shinkansen, and the train carries it behind the 3D name in front of paper Fuji and city](./design/ending/storyboard-2.webp)
+
+### 19.1 What was decided
+
+| Topic        | Decision                                                                               | Turned down                                  |
+| ------------ | -------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Device       | **A round Japanese postbox and a postcard.** You write on the card itself              | Retro computer; flip phone; public telephone |
+| Footer scene | **Layered paper sunrise:** Fuji, Hinata's skyline and the Shinkansen as flat cut paper | Woodblock print; a picture of the hero       |
+| Name         | `himaone` in 3D, as **one smooth piece**                                               | Today's joined tubes                         |
+| Capsules     | A small pile, about 20                                                                 | Only what was taken; none                    |
+| Hand-over    | **The message takes the train**                                                        | Diving through the screen; the sheet alone   |
+
+### 19.2 What was wrong
+
+- **HIMA POST had to be explained.** A scale, four strange toys, a dial and a printer: four rules to learn before you can say hello. A postbox and a postcard need none.
+- **The steps came before the words.** You chose a category before you could write. Now the card is open from the start.
+- **The name is seven tubes pushed together.** Up close there is a crease at each join, the curves have corners, and the page's paper grain lies on top like dust.
+- **The morning was an empty sky.** The page opens on a whole city and ended on a gradient.
+
+### 19.3 The night: a postbox and a postcard
+
+**The postbox** is the old round kind, in our tangerine enamel: domed cap with a knob, a wide brim, a hooded slot with a flap, a cream plate with 便り, a collection door, and a flared foot. About 1.35 m, a little stout, like the other machines. It has no 〒 mark and no maker's plate. Photographs of real ones are looked at for proportion before modelling.
+
+**The postcard** is large, tilted 2.5°, and lies in front of the box:
+
+| Left half                                                   | Right half                                                                       |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| _Hi Aditya,_ is printed. You write under it, on ruled lines | Seven postcode boxes, the **sun as the stamp**, your name, **Post it**, **Copy** |
+
+- It is a real form in HTML, so typing, spelling help, screen readers and phone keyboards all work.
+- Before anyone writes, a grey line suggests what to say: _What you're building, what's stuck, and by when._
+- What you took in Work is still written in for you: _I was looking at Kanon._
+- The subject is _Hello from your site_, or _The hard part: …_ with the first few words if they wrote any.
+- Under it, in one line: email, GitHub, LinkedIn, X, résumé.
+
+**It feels alive, quietly.** The flap lifts a little when the pointer comes near. The box leans towards the card as you type. The sun on the stamp watches the cursor, and blinks. Nothing else moves while someone writes.
+
+### 19.4 Posting it
+
+1. **Post it** opens the email app at once. Everything after that happens behind it.
+2. The stamp is cancelled: **ペタッ**.
+3. The HTML card is swapped for a 3D one with the same words on it, in the same place. It turns, shrinks and slides into the slot. The flap claps shut and the box gives a small hop.
+4. A note stays where the card was: _Ready in your email app. I usually reply within a day or two._ with **Write another**. As before, it never says _sent_.
+
+### 19.5 The message takes the train
+
+| Moment  | What happens                                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------------ |
+| Lift 0% | The collection door swings open. The sheet starts up                                                         |
+| 15%     | An envelope flutters out and falls past the edge of the sheet, on a path like a paper plane's                |
+| 40%     | Below: Hinata before sunrise. Windows are lit, the sky is violet, 朝 stands behind Fuji as big as the screen |
+| 70%     | The Shinkansen comes in from the left. The envelope lands on its roof with a small bounce                    |
+| 85%     | 朝 shrinks into its obi. The sun comes out from behind Fuji's shoulder; the windows go dark one by one       |
+| 100%    | The name rises from the ground, one letter after another, as the train passes behind it. The pile rolls in   |
+
+- **Nothing written:** the train is simply on time, without the envelope.
+- **Written but not posted:** the card stays on the pink sheet and nothing is lost. The train goes without it.
+- After that a train passes about every 14 seconds, from alternate sides. The one with the envelope comes back every third time.
+- Both directions of scroll work, and someone who jumps to the end finds the finished morning.
+
+### 19.6 The paper sunrise
+
+Cut paper in ink outline with hard shadows, the same hand as the sheets and stickers. It is the hero's own city, seen from the ground:
+
+| From back to front | Drawn from the hero                                                                                           | Moves                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 1 Sky and sun      | The hero's hours: from its night, through its sunset, to its day                                              | The sun rises and watches the pointer |
+| 2 Fuji             | The same flat crater, concave flanks and snow running down in fingers                                         | 2% of the scroll                      |
+| 3 Hills and clouds | Mint fields, two paper clouds                                                                                 | 4%; the clouds drift                  |
+| 4 Skyline          | Tall cobalt towers left, the red lookout tower right, and the three signs: Interfaces, Design systems, Motion | 7%; windows go dark one by one        |
+| 5 Viaduct, train   | The Shinkansen in its real livery here: cream, pink line, cobalt windows                                      | 10%; the train crosses in 5 s         |
+| 6 Ground           | The mint quay the name stands on                                                                              | 12%                                   |
+| 7 **The name**     | 3D                                                                                                            | Turns a few degrees with the pointer  |
+| 8 Pile, stickers   | 3D, and HTML                                                                                                  | Yours to throw                        |
+
+- The city is the hero's, but the giant letters on its island are missing: here they are the 3D name.
+- The skyline dips in the middle, so Fuji stays whole above the name, and the train can be seen through the loops of the _h_, _a_, _o_ and _e_.
+- The three signs are pictures, not links.
+- Pressing the train makes it sound its horn, if sound is on.
+
+### 19.7 A smooth name
+
+- **One surface.** The strokes are blended before the shape is made, so where two meet they flow into each other like poured enamel. No creases, no caps, no visible corners.
+- **How:** the script is flat, so the distance to it is worked out once in 2D with soft joins. The thickness follows from that distance, and one closed mesh is wrapped round it. The capsules keep bouncing off the same line.
+- **Finish:** cream enamel with a clear coat and a soft long highlight, like HIMA DISC. A faint tangerine light from the sun's side.
+- **No grain on it.** The page's paper grain is lifted here, as it already is over the hero's city.
+- **Smooth in time too:** the letters rise one after another with a small overshoot, and turn at most 4° after the pointer.
+- On phones: `hima` over `one`, as now.
+
+**The pile:** 20 capsules and CDs, 10 on phones, in two heaps at the far left and far right. Never higher than a third of the _m_. What was taken in Work is among them, larger, and still links.
+
+**Stickers:** the same five, stuck on letters and never on the sun or Fuji.
+
+### 19.8 Phones, keyboard, reduced motion, no 3D
+
+| Who                | What they get                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Phones**         | The card upright and full width, with the box looking over its top edge. Writing hides everything but the card. The skyline keeps the towers, Fuji and the red tower |
+| **Keyboard**       | Message, name, Post it, Copy, links. Nothing else to pass through                                                                                                    |
+| **Screen readers** | A form called _Write to Aditya_, and the footer. The scene is one hidden picture                                                                                     |
+| **Reduced motion** | Box and card, then the finished morning with the train standing still                                                                                                |
+| **No 3D**          | A drawn postbox, the same card, the same paper city, and the flat wordmark. Almost nothing is lost                                                                   |
+
+### 19.9 What goes, what stays
+
+| Goes                                         | Stays                                                                |
+| -------------------------------------------- | -------------------------------------------------------------------- |
+| HIMA POST, the scale, the dial, the printer  | The one pinned scene, the lift, both 3D canvases and their fallbacks |
+| The four hard parts, night and morning       | The letter's text and email link, with their tests                   |
+| The parcel, the solved part and its 済 stamp | The pile's physics, the name as its wall, the thrown capsules        |
+| The big flat sun over an empty sky           | Footer links, stickers, **Play side A again**                        |
+
+### 19.10 Engineering
+
+```text
+features/landing-page/ending/
+  ending.tsx             the scene, as now
+  postcard.tsx           the form on the card, and the note after it
+  letter.ts              one letter instead of five
+  sunrise/
+    sunrise.tsx          the layers and their scroll
+    layers.tsx           Fuji, hills, skyline, viaduct, train: drawn from data
+    train.ts             when trains run, and whether one carries the letter (tested)
+  model/
+    postbox.ts           box, card and envelope
+    smooth-letters.ts    strokes to one soft surface (tested)
+    morning.ts           name and pile
+```
+
+- **The city is data,** a list of buildings, so windows can go dark one by one and phones can leave some out.
+- **Layers move with transforms only.** The train is one group on one CSS animation, paused off screen.
+- **The envelope changes hands once:** 3D while it falls, drawn once it is on the roof. The swap happens at the bounce.
+- **The letter surface is built in the browser** in under 80 ms, in pieces, before anyone sees it. If that is missed on a phone it is made at build time instead.
+
+| Thing                         | Limit                                   |
+| ----------------------------- | --------------------------------------- |
+| Paper city                    | 14 KB compressed, under 900 shapes      |
+| Triangles, postbox / morning  | 40,000 / 80,000 (37,718 / 92,402 today) |
+| Draw calls, postbox / morning | 14 / 16 (18 / 24 today)                 |
+| JavaScript                    | Smaller than today's ending             |
+| Late frames while scrolling   | Under 2% (1.3% today)                   |
+| Layout shift                  | 0                                       |
+
+**Tests:** write, post and copy from the keyboard · the draft survives scrolling away · subject and text with and without a haul · the letter is on the train only when posted · every sticker and the pile stay off Fuji's peak · the surface is closed and has no sharp edge inside a join · links in reach at 320, 390, 820 and 1440px · flat version with WebGL off · reduced motion.
+
+### 19.11 Build order
+
+| #   | Step                                                                        | What you see              |
+| --- | --------------------------------------------------------------------------- | ------------------------- |
+| 1   | **The paper sunrise**, with sun, windows and trains, behind today's letters | Is this Hinata in paper?  |
+| 2   | **The smooth name** and the small pile                                      | Is it smooth?             |
+| 3   | The postcard as a form, with a drawn box                                    | Contact works, with no 3D |
+| 4   | **The postbox** in 3D, and posting the card                                 | Is this the postbox?      |
+| 5   | The envelope, the lift and the train as one move                            | The two halves joined     |
+| 6   | Phones, reduced motion, speed, tests; HIMA POST and its parts removed       | Ready                     |
+
+### 19.12 Risks
+
+| Risk                                              | Answer                                                                       |
+| ------------------------------------------------- | ---------------------------------------------------------------------------- |
+| A busy city behind the name makes it hard to read | Low buildings behind it, a plain mint ground, and only the train moves there |
+| Orange box on pink is too loud                    | Ink-dark shadow side and a cream plate. If it still shouts, it takes butter  |
+| Fuji and city look like a second hero             | Flat, from the ground, at sunrise. The hero is solid, from the air, at noon  |
+| Card swap from HTML to 3D is seen                 | Same size, place and tilt, swapped at the moment of the stamp                |
+| Soft joins close the small holes in _e_ and _a_   | Blending gets weaker where a hole is narrow. A test counts the holes         |
+| 便り on a postbox                                 | On the list for the native reader                                            |
+
+### 19.13 As built
+
+| Planned                                       | Built                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| The envelope is 3D while it falls, then drawn | Drawn all the way, tumbling in perspective. It belongs to the train from the start, so it always lands on its roof |
+| Letters rise one after another                | They do, as one wave through the single surface                                                                    |
+| The sun on the stamp watches the cursor       | The stamp's sun keeps still. The big one in the morning watches                                                    |
+| The train sounds a horn                       | It plays the site's own chime, when sound is on                                                                    |
+| 朝 stands behind Fuji                         | It does, and lands in its obi before the sun is up                                                                 |
+| Very small phones                             | No room for the box: the card is there alone, and the drawn flight stands in for the 3D one                        |
+
+- **Measured** at 1440 × 900: 30,474 triangles and 8 draw calls at the postbox, 78,426 and 11 in the morning (37,718 / 18 and 92,402 / 24 before).
+- **The name** is one closed surface, made in the browser in short slices so the page keeps moving. `tests/smooth-letters.test.ts` proves it is closed, keeps its holes and has no crease beyond a pixel or two in the tightest corners.
+- **Tests:** `tests/ending.test.ts`, `tests/smooth-letters.test.ts`, `e2e/ending.spec.ts`.
+- **Not checked:** real phones, Safari, Firefox, a real email app, and the native reader for 便り on a postbox.
+
+---
+
+## 20. One light: a warmer hero and a living footer
+
+> **One idea:** the page opens on a warm day and closes at sunrise, in the same air.
+
+**Status:** built on 24 December 2026. What was measured is in [20.8](#208-as-built).
+
+### 20.1 What was decided
+
+| Topic            | Decision                                                                                                   | Turned down                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Hero colours     | Aditya's colour notes, as targets **measured on the screen**, not as paint values                          |                                         |
+| Tower, billboard | Kept exactly as they look now, with the HIMAONE letters. Only roofs and small signs get 10 to 15% stronger | Boosting them too                       |
+| Footer look      | **Soft painted, no outlines:** light side, shadow side, haze with distance. Still SVG and CSS              | Paper with more depth; a rendered image |
+| Under the name   | **A living meadow** of 3D grass                                                                            | Wet stone; meadow with a river          |
+| Reach            | Hero and footer share the new colours. The page between keeps its cobalt and mint                          | Hero only                               |
+
+### 20.2 The hero, measured
+
+Read from the running city at 1440 × 900 on 24 December. The lens grades every colour, so paint is adjusted until the **screen** shows the target.
+
+| What                   | On screen now              | Target                                           | How                                                          |
+| ---------------------- | -------------------------- | ------------------------------------------------ | ------------------------------------------------------------ |
+| Lit walls, day         | `#f9f1e9`, `#f5e9dc`       | `#F7ECD3`                                        | Warmer paper, warmer key light                               |
+| Sky, day               | `#6c8ceb` to `#89a7f2`     | `#A8C4EA` at the top to `#F6E3C2` at the horizon | New sky stops and fog                                        |
+| Windows                | `#656ba8`                  | `#3552D8`, slightly deeper                       | Glass goes from slate to royal                               |
+| Shadow sides           | `#cac3ca`, violet grey     | `#232A4A` at the deepest, royal in between       | Ambient shade from violet to royal, more contrast            |
+| Grass, trees           | neon green, near `#4fd07a` | `#7FC98A` to `#A8C8B0`                           | Sage paint for lawns, hills and crowns                       |
+| Roofs, small signs     |                            | 10 to 15% more saturation                        | Paint                                                        |
+| Sky, night             | `#3145c0` to `#7d86d4`     | `#2E4AD8` to `#3D5BE0`                           | New night stops                                              |
+| Buildings, night       | `#7577ab`, `#767bb3`       | `#232A4A`                                        | Less fill light, darker paint after dusk, lit windows butter |
+| Billboard, tower, name | measured before and after  | **The same**, within ΔE 3                        | Paint corrected against the new light                        |
+
+**Two notes that pull on the same surface,** and how they are read: windows and soft shade are royal; navy is only for the deepest third, where a wall turns away from the sun or two walls meet.
+
+**Calmer walls.** The speckle comes from windows switching between light and dark. They become one tone per building by day, with a slight change floor by floor, and only one in five is lit at night, in groups. Edges get a soft fade at a distance.
+
+**It follows everywhere the city is seen:** the opening clouds' sky, the water (royal, not violet), the hour the scroll reaches at the station, both still images, and Sunset, which becomes a step warmer than the new Day so the two stay different.
+
+### 20.3 The footer, painted
+
+Outlines and hard paper shadows go. Everything keeps its place and shape, so it is still Hinata and still the hero's Fuji.
+
+| Layer        | Painted how                                                                                                          |
+| ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Sky          | `#A8C4EA` to `#F6E3C2`, a wide soft glow round the sun, thin high clouds with lit edges                              |
+| Sun          | The same face, with a soft halo. It keeps its rays: it is the page's character                                       |
+| Fuji         | Ridges and gullies in four tones, a lit east flank, blue shade in the snow, its foot lost in haze                    |
+| Hills        | Three ranges of sage, each paler and warmer than the one before                                                      |
+| Far town     | Silhouettes in haze, no detail                                                                                       |
+| Skyline      | Every building gets a lit front and a royal side, a soft fall-off to the ground, glass that carries the sky          |
+| Signs, tower | The same three signs and vermilion tower, now with a lit and a shaded edge                                           |
+| Train        | Rounded by light: bright roof line, dark glass band, a highlight that slides along as it moves, a shadow on the deck |
+| Trees        | Clumps with a light and a dark side, in sage, a few in cherry                                                        |
+| Mist         | Two soft bands between the layers, drifting. This does more for depth than any detail                                |
+
+At night the same picture turns navy, with lit windows and a glow round each group. The windows still go dark one by one.
+
+### 20.4 The meadow
+
+- **A gentle rise** under the name instead of a flat strip, painted sage from `#7FC98A` to `#A8C8B0`, warmer where the sun reaches.
+- **Grass in 3D,** thick round the feet of the letters and thin at the front, so the name stands **in** it. Each blade is darker at its root and catches light at its tip.
+- **It moves.** Wind crosses in slow waves from the left. It parts under the pointer and stands up again. Capsules press it down where they lie and leave a short trail when thrown.
+- **Small things:** white and butter flowers, some clover, and two butterflies that move on when the pointer comes near.
+- **No seam:** the painted hills behind end in the same green, light and haze, with painted tufts along the join.
+- **The letters belong there:** soft shade where they meet the grass, a little green reflected in the lowest part of the enamel, and the warm sun on the upper right edges.
+
+### 20.5 Still lightweight
+
+| Thing                           | Limit                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| Footer picture                  | 20 KB compressed (7.7 KB today), no image files, no live blur filters           |
+| Grass                           | One draw call. 6,000 blades on desktop, 2,000 on phones, 3 triangles each       |
+| Triangles / draw calls, morning | 100,000 / 14 (78,426 / 11 today)                                                |
+| Moving grass                    | Only while the footer is in view; it comes to rest after 20 s without a pointer |
+| Hero triangles and draw calls   | Unchanged. This is colour, not shape                                            |
+| Late frames                     | Under 2% (about 1% today)                                                       |
+
+Reduced motion: grass stands still, mist and butterflies are left out. No 3D: the painted meadow is drawn in SVG, with the flat name on it.
+
+### 20.6 Build order
+
+| #   | Step                                                                        | What you see               |
+| --- | --------------------------------------------------------------------------- | -------------------------- |
+| 1   | A small script that reads the screen and compares it with the table in 20.2 | Numbers, before and after  |
+| 2   | **Hero by day,** then Sunset and Night, then clouds and still images        | The new light              |
+| 3   | **Footer painted:** sky, Fuji, hills, haze, skyline, train                  | Is it a place now?         |
+| 4   | **The meadow**                                                              | The name standing in grass |
+| 5   | Phones, reduced motion, no 3D, speed, tests                                 | Ready                      |
+
+### 20.7 Risks
+
+| Risk                                              | Answer                                                                                                 |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Cream walls disappear into a peach horizon        | The skyline gets royal shade sides and the haze stays behind it. Checked at the top edge of the towers |
+| Cream letters disappear against cream walls       | Buildings behind HIMAONE stay pale blue, as they are now                                               |
+| Day and Sunset look the same                      | Day keeps a blue top; Sunset loses it                                                                  |
+| Painted footer no longer fits stickers and sheets | Stickers, obi and link bar keep their ink edge. Only the view behind is painted, as in the hero        |
+| Grass flickers or looks like noise                | Blades are wide and few, lit softly, and fade into the painted ground with distance                    |
+| Grass is too much for a phone                     | Fewer blades first; if a phone is still slow after a second, the grass stops moving                    |
+
+### 20.8 As built
+
+Measured on screen at 1440 × 900, the same spots before and after:
+
+| What                     | Before                 | After                  | Target                 |
+| ------------------------ | ---------------------- | ---------------------- | ---------------------- |
+| Lit wall, day            | `#f7ebde`              | `#f7e9ce`              | `#F7ECD3`              |
+| Sky, day, top            | `#6d8deb`              | `#a9c3e9`              | `#A8C4EA`              |
+| Sky, day, over the hills | `#8cacf2`              | `#ecdfcc`              | `#F6E3C2`              |
+| Sky, night               | `#3346c2` to `#465adb` | `#3050de` to `#4260ea` | `#2E4AD8` to `#3D5BE0` |
+| Building, night          | `#747ab1`              | `#2f3962`              | `#232A4A`              |
+| HIMAONE, day             | `#f9f1eb`              | `#f8f0e6`              | the same               |
+| INTERFACES frame, day    | `#fd8c46`              | `#fd8941`              | the same               |
+
+- **The footer picture** is 11 KB compressed, with no image files. The clouds are the ones the page opens with.
+- **The meadow:** 6,000 blades on desktop, 2,800 on narrow screens, in one draw. The whole morning is about 100,000 triangles and 15 draw calls.
+- **It rests** after 22 seconds without a pointer, and at once on a screen that cannot keep up.
+- **Not checked:** real phones, Safari, Firefox.

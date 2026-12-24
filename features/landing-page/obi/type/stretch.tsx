@@ -42,9 +42,14 @@ function Setting({
     }
     fit()
     void document.fonts.ready.then(fit)
+    // A font can be asked for later than that, and it is wider.
+    document.fonts.addEventListener('loadingdone', fit)
     const size = new ResizeObserver(fit)
     size.observe(el.parentElement!)
-    return () => size.disconnect()
+    return () => {
+      size.disconnect()
+      document.fonts.removeEventListener('loadingdone', fit)
+    }
   }, [lines, most])
 
   useBeat((t) => {

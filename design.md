@@ -85,14 +85,7 @@ are the enamels of HIMA DISC and HIMA CAPSULE, in their satin finish. The
 light is near white and set so paint shows close to its real value; the blue sky
 you see does not tint the buildings.
 
-| Role               | Where                                    | Colour                                          |
-| ------------------ | ---------------------------------------- | ----------------------------------------------- |
-| Paper              | Most walls and roofs, HIMAONE, station   | `#fffaf1`, `#f3ecdf`, `#e9dfcf`                 |
-| Cobalt field       | Sea (the cutting mat), mountain, sky     | `#3d53d6`, `#2c3cae`, opening to `#a9c8ff`      |
-| Small, loud things | Rooftop plant, tower, bridges, signs     | `#ff6a2b`, `#ffd23f`, `#ffb6e1`                 |
-| Green              | Lawns and trees; mint on a few buildings | `#58c474`, `#48bd99`, `#2b9e7c`, `#b7e4c7`      |
-| Road               | Streets                                  | `#b4c3f2`, a pale cobalt                        |
-| Ink                | Lettering, sign faces, thin parts        | `#191a2e`, `#34385e`. Never on a roof or a road |
+The colours are in [One light](#one-light), as they look on screen; `paper-town.ts` holds the paint that gives them.
 
 The hour is the reader's to choose: Day, Sunset or Night, from the control beside
 the pause button. Until they pick one, the scroll takes the day to sunset. Night
@@ -210,14 +203,14 @@ A pattern fills a band, a foot or a cloth. Never a whole background, and never b
 
 ### Sleeves: one ground and one obi each
 
-| Section             | Ground           | Text  | Obi and pattern     | Word |
-| ------------------- | ---------------- | ----- | ------------------- | ---- |
-| A-01 About          | Paper `#f3ecdf`  | Ink   | Cobalt, Sun wave    | 人   |
-| A-02 Show & tell    | Night `#1d2258`  | Cream | Tangerine, Ray      | 試作 |
-| A-03 Work           | Cobalt `#3d53d6` | Cream | Butter, Ring        | 作品 |
-| A-04 Skills         | Butter `#ffd23f` | Ink   | Cobalt, Check       | 弁当 |
-| A-05 Contact        | Pink `#ffb6e1`   | Ink   | Mint, Ray           | 便り |
-| Back cover (footer) | Cobalt `#3d53d6` | Cream | Tangerine, Sun wave | 朝   |
+| Section               | Ground           | Text  | Obi and pattern     | Word |
+| --------------------- | ---------------- | ----- | ------------------- | ---- |
+| A-01 About            | Paper `#f3ecdf`  | Ink   | Cobalt, Sun wave    | 人   |
+| A-02 Show & tell      | Night `#1d2258`  | Cream | Tangerine, Ray      | 試作 |
+| A-03 Work             | Cobalt `#3d53d6` | Cream | Butter, Ring        | 作品 |
+| A-04 Skills           | Butter `#ffd23f` | Ink   | Cobalt, Check       | 弁当 |
+| A-05 Contact          | Pink `#ffb6e1`   | Ink   | Mint, Ray           | 便り |
+| A-06 Morning (footer) | Sunrise sky      | Cream | Tangerine, Sun wave | 朝   |
 
 "One loud field at a time" still holds: a sleeve has one ground, and only one sleeve is being read.
 
@@ -252,6 +245,37 @@ Things are drawn from the real one: its parts, proportions and order of use. The
 | Proportions come from the real object and are written in millimetres                                                  | It reads as real even in cobalt               |
 | Our own brands only: HIMA MART, HIMA DISC, HIMA CAPSULE                                                               | No real shop, maker or train line             |
 | No invented facts printed on objects. A price is the project's year                                                   | Everything on the page is true                |
+
+### The ending
+
+> Built 24 December 2026. The full plan is [`plan.md`, section 19](./plan.md#19-the-second-ending-postbox-and-paper-sunrise).
+
+![Storyboard of the ending](./design/ending/storyboard-2.webp)
+
+- **Familiar first.** An object someone has to use must be one they know: a postbox and a postcard. Invented machines are for browsing, not for forms.
+- **Postbox:** the round Japanese kind in tangerine enamel, cream plate with 便り. No 〒.
+- **himaone** is one smooth poured piece, with no creases where strokes meet and no grain on it.
+- **Painted sunrise:** Hinata in soft light, without outlines: a lit side, a shaded side, and haze with distance. Fuji, towers, signs and the Shinkansen keep the shapes they have in the hero.
+- **2D stands behind, 3D in front.** Only the train moves behind the name.
+
+### One light
+
+> Built 24 December 2026. The full plan is [`plan.md`, section 20](./plan.md#20-one-light-a-warmer-hero-and-a-living-footer).
+
+The hero and the footer share one set of colours, **as they look on screen**:
+
+| Role                       | Colour                                         |
+| -------------------------- | ---------------------------------------------- |
+| Lit walls                  | `#F7ECD3`                                      |
+| Day sky                    | `#A8C4EA` at the top, `#F6E3C2` at the horizon |
+| Glass and soft shade       | `#3552D8`                                      |
+| Deepest shade, night walls | `#232A4A`                                      |
+| Grass and trees            | `#7FC98A` to `#A8C8B0`                         |
+| Night sky                  | `#2E4AD8` to `#3D5BE0`                         |
+
+- **Never changed by a regrade:** the yellow billboard, the vermilion tower, the cream HIMAONE.
+- **Behind glass, painted; in the hand, inked.** The two views, hero and footer, have no outlines. Everything the reader uses (cards, bands, stickers, buttons) keeps its ink edge.
+- The footer's name stands in 3D grass, in the painted view.
 
 ### Type that plays
 

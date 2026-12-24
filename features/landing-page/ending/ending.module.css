@@ -1,0 +1,631 @@
+/* The end of the page: a pink night on a sheet, and the morning under it. */
+.ending {
+  position: relative;
+  margin-top: -100svh;
+}
+.outro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+.night,
+.morning {
+  position: absolute;
+  inset: 0;
+}
+.night[data-on='false'],
+.morning[data-on='false'] {
+  pointer-events: none;
+}
+
+/* ── Night: everything on it goes up with it ── */
+.night {
+  z-index: 2;
+  background: var(--ground);
+  color: var(--text);
+}
+.night[data-lifting='true'] {
+  will-change: translate;
+  border-bottom: 3px solid #191a2e;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 22px 0 rgb(25 26 46 / 24%);
+}
+.night .title {
+  justify-content: flex-start;
+  padding-top: clamp(64px, 11svh, 108px);
+  padding-bottom: 0;
+}
+/* The box stands beside the words, not on them. */
+@media (min-width: 1000px) {
+  .night .title {
+    padding-right: 33%;
+  }
+}
+.counter {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 0 var(--band);
+  pointer-events: none;
+  /* How wide the drawn machine is. */
+  --w: min(76%, 88svh, 860px);
+}
+.counter > * {
+  pointer-events: auto;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+[data-built='live'] > .canvas {
+  opacity: 1;
+}
+
+/* The box, drawn, until it is built and where it cannot be. */
+.box {
+  position: absolute;
+  right: clamp(20px, 7.5vw, 130px);
+  bottom: clamp(20px, 4svh, 40px);
+  height: 74svh;
+  max-height: 760px;
+  overflow: visible;
+}
+.counter[data-built='live'] .box {
+  display: none;
+}
+.counter > .canvas {
+  z-index: 3;
+  pointer-events: none;
+}
+/* Behind the card, unless the card is in the air. */
+.counter:not([data-card='going']) > .canvas {
+  z-index: 0;
+}
+
+/* ── The card ── */
+.desk {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(70px, 10.5svh, 100px);
+  left: clamp(20px, 5vw, 84px);
+  width: min(600px, 50vw);
+}
+@media (max-width: 1100px) {
+  .desk {
+    width: min(560px, 66vw);
+  }
+}
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  height: clamp(288px, 41svh, 392px);
+  border: 2px solid #191a2e;
+  border-radius: 4px;
+  background: #fffaf1;
+  color: #191a2e;
+  box-shadow: 13px 16px 0 rgb(25 26 46 / 18%);
+  rotate: -2deg;
+  transition: rotate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Straight, once someone writes on it. */
+.card:focus-within {
+  rotate: 0deg;
+}
+.counter[data-card='going'][data-built='live'] .card {
+  visibility: hidden;
+}
+/* Drawn flat, it goes to the drawn box by itself. */
+.counter[data-card='going']:not([data-built='live']) .card {
+  animation: posted 0.5s cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
+}
+@keyframes posted {
+  to {
+    translate: 46vw -14svh;
+    scale: 0.16;
+    opacity: 0;
+  }
+}
+.write {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 18px 0 14px;
+  padding: 0 22px;
+  border-right: 1.5px solid #191a2e;
+}
+.write p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 30px;
+}
+.write textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  outline: 0;
+  /* The ruled lines go with the words. */
+  background: repeating-linear-gradient(
+      transparent 0 28.5px,
+      rgb(25 26 46 / 24%) 28.5px 30px
+    )
+    local;
+  color: #191a2e;
+  font:
+    500 17px/30px var(--font-geist),
+    system-ui;
+  resize: none;
+}
+.write textarea::placeholder,
+.address input::placeholder {
+  color: #63647c;
+  opacity: 1;
+}
+.write .hint {
+  padding-top: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.address {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 18px 16px;
+}
+.code {
+  display: flex;
+  gap: 3px;
+}
+.code i {
+  width: 15px;
+  height: 21px;
+  border: 1.5px solid #e8404e;
+}
+.code i:nth-child(4) {
+  margin-left: 6px;
+}
+.stamp {
+  position: relative;
+  width: clamp(62px, 10svh, 92px);
+  aspect-ratio: 1;
+  margin-top: 12px;
+  border: 1.5px dashed rgb(25 26 46 / 40%);
+}
+.stamp i {
+  position: absolute;
+  inset: -3px;
+}
+.address label {
+  display: grid;
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.address input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px solid #191a2e;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: #191a2e;
+  font:
+    500 17px var(--font-geist),
+    system-ui;
+}
+.address input:focus-visible,
+.write textarea:focus-visible {
+  outline: 3px solid #3d53d6;
+  outline-offset: 4px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.actions [data-loud] {
+  background: #3d53d6;
+  color: #fffaf1;
+  white-space: nowrap;
+}
+.actions svg {
+  width: 17px;
+  margin-left: 6px;
+}
+.copy {
+  min-width: 52px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.copy:focus-visible,
+.direct a:focus-visible {
+  outline: 3px solid #3d53d6;
+  outline-offset: 2px;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 520px;
+  padding: 24px 28px 26px 24px;
+  border: 2px solid #191a2e;
+  border-radius: 5px;
+  outline: 0;
+  background: #fffaf1;
+  color: #191a2e;
+  box-shadow: 11px 13px 0 rgb(25 26 46 / 18%);
+  animation: laid 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes laid {
+  from {
+    scale: 0.86;
+    opacity: 0;
+  }
+}
+.note > i {
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+.note h3 {
+  margin: 0 0 8px;
+  font:
+    800 25px/1.1 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.03em;
+}
+.note p {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+/* Everybody who came for one thing. */
+.direct {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(12px, 2.4svh, 26px);
+  left: clamp(20px, 5vw, 84px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(14px, 1.8vw, 26px);
+  margin: 0;
+  font-size: 15px;
+}
+.direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Morning ── */
+.morning {
+  z-index: 1;
+  overflow: hidden;
+  background: #2c3cae;
+  color: #fffaf1;
+}
+.field {
+  position: absolute;
+  /* In front of the giant word, which the band is not. */
+  z-index: 4;
+  inset: 0 0 64px var(--band);
+}
+.field > .canvas {
+  touch-action: pan-y;
+}
+.field[data-built='live'] > .canvas {
+  pointer-events: auto;
+  cursor: grab;
+}
+.field[data-built='live'] > .canvas:active {
+  cursor: grabbing;
+}
+.flat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.field[data-built='live'] .flat {
+  display: none;
+}
+.name {
+  position: absolute;
+  bottom: 4%;
+  left: 6%;
+  width: 88%;
+  height: 42%;
+  color: #fff6e8;
+  filter: drop-shadow(0 0 1px #191a2e) drop-shadow(0 0 1px #191a2e)
+    drop-shadow(7px 9px 0 rgb(25 26 46 / 45%));
+}
+.heap {
+  position: absolute;
+  bottom: 1.5%;
+  left: 0.5%;
+  width: clamp(96px, 13vw, 200px);
+}
+.heap + .heap {
+  right: 0.5%;
+  left: auto;
+  scale: -1 1;
+}
+/* The stickers stay on the letters. */
+.field > ul:not(.taken) {
+  inset: auto 9% 5%;
+  height: 36%;
+  pointer-events: none;
+  opacity: clamp(0, (var(--dawn, 0) - 0.9) * 10, 1);
+}
+.field > ul:not(.taken) > li {
+  pointer-events: auto;
+}
+
+.taken {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.taken li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.taken a {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 150px;
+  min-height: 44px;
+  padding: 0 10px;
+  translate: -50% -50%;
+  border-radius: 99px;
+  background: linear-gradient(#fffaf1, #fffaf1) center / 100% 28px no-repeat;
+  color: #191a2e;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: auto;
+}
+.morning:not([data-awake='true']) .taken {
+  visibility: hidden;
+}
+
+.foot {
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 0 var(--band);
+  display: flex;
+  align-items: center;
+  gap: 0 clamp(18px, 3vw, 46px);
+  height: 64px;
+  padding: 0 clamp(16px, 2vw, 30px);
+  background: #191a2e;
+  font-size: 14.5px;
+}
+.foot :is(nav, p) {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: 0;
+}
+.foot nav {
+  font-weight: 700;
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.foot :is(a, button):focus-visible,
+.taken a:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+}
+.foot p > span {
+  opacity: 0.82;
+}
+.again {
+  min-height: 44px;
+  margin-left: auto;
+  color: #ffd23f;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .foot p > span {
+    display: none;
+  }
+}
+/* ── Phones ── */
+@media (max-width: 760px) {
+  .night .title {
+    padding-top: 140px;
+  }
+  .box {
+    right: 6%;
+    bottom: 300px;
+    height: 330px;
+  }
+  .desk {
+    bottom: 104px;
+    left: 14px;
+    width: calc(100% - 28px);
+  }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    height: auto;
+    rotate: -1deg;
+  }
+  .write {
+    height: 188px;
+    margin: 12px 14px 0;
+    padding: 0;
+    border: 0;
+  }
+  .address {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 0 14px;
+    margin: 6px 14px 0;
+    padding: 8px 0 14px;
+    border-top: 1.5px solid #191a2e;
+  }
+  .code {
+    display: none;
+  }
+  .stamp {
+    width: 56px;
+    margin-top: 2px;
+  }
+  .address label {
+    margin-top: 0;
+  }
+  .address label > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .address input {
+    min-height: 46px;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  .direct {
+    bottom: 6px;
+    left: 0;
+    justify-content: center;
+    width: 100%;
+    padding: 0 12px;
+    gap: 0 18px;
+    font-size: 14px;
+  }
+  .note {
+    gap: 16px;
+    padding: 20px 18px;
+  }
+  .note > i {
+    width: 58px;
+    height: 58px;
+  }
+  .field {
+    bottom: 112px;
+  }
+  .foot {
+    flex-flow: row wrap;
+    align-content: center;
+    justify-content: space-between;
+    height: 112px;
+    gap: 0 14px;
+    font-size: 14px;
+  }
+  .foot p {
+    gap: 13px;
+  }
+  .foot nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .name {
+    bottom: 6%;
+    height: 26%;
+  }
+  .field > ul:not(.taken) {
+    inset: auto 11% 8%;
+    height: 46%;
+  }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .box,
+  .counter > .canvas {
+    display: none;
+  }
+  .night .title {
+    padding-top: 126px;
+  }
+  .desk {
+    bottom: 92px;
+  }
+  .write {
+    height: 118px;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .foot {
+    font-size: 12.5px;
+  }
+  .foot p {
+    gap: 9px;
+  }
+}
+
+/* ── Nothing plays: the card, then the morning, one after the other ── */
+@media (prefers-reduced-motion: reduce) {
+  .ending {
+    margin-top: -24px;
+  }
+  .ending > section[data-last] {
+    padding-bottom: 0;
+  }
+  .outro {
+    top: auto !important;
+    bottom: 100svh;
+  }
+  .night,
+  .morning {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+  }
+  .note {
+    animation: none;
+  }
+}
+@media (scripting: none) {
+  .night,
+  .morning {
+    position: relative;
+    min-height: 100svh;
+  }
+}

@@ -29,7 +29,7 @@ async function visit(page: Page, id: string, share = 0) {
 async function open(page: Page) {
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   // The openers are drawn once the page has taken over.
-  await page.waitForSelector('#outro [data-ready="true"]', {
+  await page.waitForSelector('#contact [data-ready="true"]', {
     state: 'attached',
   })
 }
@@ -42,7 +42,7 @@ test('the scenes are in story order', async ({ page }) => {
       (s) => s.id,
     ),
   )
-  expect(ids).toEqual(['home', 'about', 'work', 'skills', 'contact', 'outro'])
+  expect(ids).toEqual(['home', 'about', 'work', 'skills', 'contact'])
 })
 
 for (const motion of ['no-preference', 'reduce'] as const) {

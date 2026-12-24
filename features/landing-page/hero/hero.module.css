@@ -38,7 +38,7 @@
   height: 100vh;
   height: 100svh;
   overflow: clip;
-  background: linear-gradient(#3d53d6, #a9c8ff);
+  background: linear-gradient(#86ace8, #b4ccee 45%, #f3ecde 72%, #f8e0b6);
 }
 
 .view,
@@ -543,7 +543,7 @@
 .haze {
   position: absolute;
   inset: 0;
-  background: linear-gradient(#3d53d6, #a9c8ff);
+  background: linear-gradient(#86ace8, #b4ccee 45%, #f3ecde 72%, #f8e0b6);
 }
 
 .cloud {

@@ -171,7 +171,10 @@ test('a phone picks a place from the list', async ({ browser }) => {
 test('hide leaves only the header and the way back', async ({ page }) => {
   await page.goto('/')
   const hide = page.getByRole('button', { name: 'Hide', exact: true })
-  await hide.click()
+  // By key: a test's click scrolls first, smoothly, and scrolling ends Hide.
+  await expect(hide).toBeEnabled()
+  await hide.focus()
+  await page.keyboard.press('Enter')
   await expect(page.getByRole('heading', { level: 1 })).toBeHidden()
   await expect(page.getByRole('group', { name: 'Time of day' })).toBeHidden()
   await expect(
