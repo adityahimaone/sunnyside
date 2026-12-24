@@ -11,7 +11,6 @@ import {
 import { useHaul } from '../night/haul'
 import { play } from '../night/sound'
 import { clamp } from '../obi/maths'
-import { Hanko } from '../obi/parts'
 import { Beat, Delay, Sleeve, useFrame } from '../obi/sleeve'
 import { SunPath } from '../obi/sun-path'
 import { SLEEVES } from '../obi/theme'
@@ -23,28 +22,32 @@ import { Out } from '../side-a/out'
 import { Stickers } from '../side-a/stickers'
 import { ScriptWord } from '../studio/script-word'
 import { CHAPTERS, CONTACT, SOCIALS } from '../studio/studio-data'
-import { Direct, Parts, Slip, type Draft } from './counter'
-import { PartDrawing, PileDrawing, PostDrawing } from './drawings'
-import { HARD_PARTS, partOf, type PartId } from './letter'
+import { PileDrawing, PostboxDrawing } from './drawings'
 import type { MorningScene } from './model/morning'
-import type { PostScene } from './model/post'
+import type { PostboxScene, Words } from './model/postbox'
+import { Direct, Note, Postcard, type Draft } from './postcard'
+import { Sky, Sunrise, type SunriseHandle } from './sunrise/sunrise'
 import styles from './ending.module.css'
 
 /* All in screens since the pink sleeve covered the page. */
-const RUN = 4.5
-/** The heavy words land on the machine here. */
-const LANDS = 0.8
-/** The machine comes up from below. */
+const RUN = 4.4
+/** The postbox and the card come up from below. */
 const RISE = [0.42, 0.76] as const
+/** The heavy words land here, and everything hops. */
+const LANDS = 0.8
+/** From here the sun is the stamp. */
+const STAMP = 0.95
 /** The pink sheet goes up. */
-const LIFT = [2.4, 3.3] as const
-/** The parcel drops out from under it, and is taken back below this. */
-const FALL = 2.82
-const AGAIN = 2.5
+const LIFT = [2.2, 3.1] as const
+/** The first train leaves, and the letter with it; below AGAIN it all rewinds. */
+const DEPART = 2.6
+const AGAIN = 2.3
 /** 朝 starts to land. */
-const WORD = 2.95
-/** Where to scroll to, to use the counter or read the morning. */
-const STOP = { night: 1.35, morning: 4.2 } as const
+const WORD = 2.75
+/** The name stands up. */
+const NAME = 3
+/** Where to scroll to, to write or to read the morning. */
+const STOP = { night: 1.35, morning: 4.1 } as const
 
 const TITLE = ['Bring me the', 'hard part.']
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -105,10 +108,12 @@ function Half({
   className,
   half,
   onPointerMove,
+  onPointerDown,
   children,
 }: {
   stop: number
   onPointerMove?: (event: React.PointerEvent) => void
+  onPointerDown?: (event: React.PointerEvent) => void
   className: string
   half: React.RefObject<HTMLDivElement | null>
   children: ReactNode
@@ -119,6 +124,7 @@ function Half({
       className={className}
       data-on="true"
       onPointerMove={onPointerMove}
+      onPointerDown={onPointerDown}
       onFocusCapture={(event) => {
         const el = half.current
         if (el?.dataset.on !== 'false' || calm()) return
@@ -140,48 +146,35 @@ function Half({
 
 function Scene() {
   const haul = useHaul()
-  const [part, setPart] = useState<PartId | null>(null)
-  const [open, setOpen] = useState(false)
-  const [posted, setPosted] = useState<PartId | null>(null)
+  /** Being written, in the air, or in the box. */
+  const [card, setCard] = useState<'open' | 'going' | 'gone'>('open')
   const [draft, setDraft] = useState<Draft>({ name: '', message: '' })
   const [word, say] = useSoundWord()
-  const [noted, setNoted] = useState(false)
   const night = useRef<HTMLDivElement>(null)
   const morning = useRef<HTMLDivElement>(null)
-  const machine = useRef<HTMLDivElement>(null)
-  const spots = useRef<(HTMLLabelElement | null)[]>([])
-  const tag = useRef<HTMLDivElement>(null)
-  const sun = useRef<SVGSVGElement>(null)
+  const counter = useRef<HTMLDivElement>(null)
+  const form = useRef<HTMLFormElement>(null)
+  const city = useRef<SunriseHandle>(null)
   const taken = useRef<(HTMLLIElement | null)[]>([])
-  const wanted = useRef<PartId | null>(null)
   const was = useRef(0)
   const awake = useRef(false)
+  const risen = useRef(false)
+  const light = useRef(0)
 
   const items = haul.items.slice(-6)
-  /** What falls: what was posted, or lies on the scale, or the cube. */
-  const falls = posted ?? part ?? 'rescue'
-  const now = useRef({ falls, items })
+  const posted = useRef(false)
+  const now = useRef({ items })
   useEffect(() => {
-    now.current = { falls, items }
+    now.current = { items }
   })
 
   const {
-    host: postHost,
-    scene: postScene,
-    built: postBuilt,
-  } = useScene<PostScene>(async (host, on) => {
-    const { mountPost } = await import('./model/post')
-    return mountPost(host, {
-      ...on,
-      moved: (rects) =>
-        rects.forEach((r, i) => {
-          const el = spots.current[i]
-          if (!el) return
-          el.style.transform = `translate(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px)`
-          el.style.width = `${r.w.toFixed(1)}px`
-          el.style.height = `${r.h.toFixed(1)}px`
-        }),
-    })
+    host: boxHost,
+    scene: boxScene,
+    built: boxBuilt,
+  } = useScene<PostboxScene>(async (host, on) => {
+    const { mountPostbox } = await import('./model/postbox')
+    return mountPostbox(host, on)
   })
   const {
     host: dawnHost,
@@ -191,35 +184,31 @@ function Scene() {
     const { mountMorning } = await import('./model/morning')
     return mountMorning(host, {
       ...on,
-      landed: () => {
-        play('thunk')
-        say('pop')
-      },
-      moved: (solved, things) => {
-        // Not there yet: out of sight, and out of the way of the Tab key.
-        const put = (el: HTMLElement | null, at: { x: number; y: number }) => {
+      moved: (things) =>
+        taken.current.forEach((el, i) => {
           if (!el) return
-          el.style.visibility = at.x < -900 ? 'hidden' : ''
-          el.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px)`
-        }
-        put(tag.current, solved)
-        taken.current.forEach((el, i) =>
-          put(el, things[i] ?? { x: -999, y: 0 }),
-        )
-      },
+          const { x, y } = things[i] ?? { x: -999, y: 0 }
+          // Not there yet: out of sight, and out of the way of the Tab key.
+          el.style.visibility = x < -900 ? 'hidden' : ''
+          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
+        }),
     })
   })
 
-  // Built late, or something else was posted: put the morning right.
+  // Built after the reader got there: put the morning right.
   useEffect(() => {
-    if (dawnBuilt === 'live' && awake.current)
-      dawnScene.current?.settle(now.current.falls, now.current.items)
+    if (dawnBuilt !== 'live') return
+    dawnScene.current?.light(light.current)
+    if (risen.current) dawnScene.current?.settle(now.current.items)
   }, [dawnBuilt, dawnScene])
+  // The sun has somewhere else to be.
   useEffect(() => {
-    postScene.current?.write(open)
-    // The small sun has a new place to be.
     window.dispatchEvent(new Event('sunny:wake'))
-  }, [open, postBuilt, postScene])
+  }, [card])
+  useEffect(
+    () => () => void document.documentElement.style.removeProperty('--grain'),
+    [],
+  )
 
   useFrame(({ screens }) => {
     const [a, b] = [night.current, morning.current]
@@ -231,80 +220,95 @@ function Scene() {
     a.dataset.on = String(still || lift < 0.35)
     a.dataset.lifting = String(lift > 0)
     b.dataset.on = String(still || lift > 0.65)
-    b.style.setProperty(
-      '--dawn',
-      still ? '1' : clamp((screens - FALL) / 0.9).toFixed(3),
-    )
-    postScene.current?.setLive(lift < 1)
-    dawnScene.current?.setLive(lift > 0)
-    if (machine.current && !still) {
-      const up = clamp((screens - RISE[0]) / (RISE[1] - RISE[0]))
-      machine.current.style.translate = `0 ${((1 - up) ** 3 * 74).toFixed(2)}svh`
-    }
-    // Down only: the words land on it once each time they fall.
-    if (was.current < LANDS && screens >= LANDS && screens < LANDS + 0.6)
-      postScene.current?.jolt()
+    const dawn = still ? 1 : clamp((screens - DEPART) / 0.95)
+    b.style.setProperty('--dawn', dawn.toFixed(3))
+    const up = still ? 1 : clamp((screens - LIFT[0]) / 1.05)
+    city.current?.at(1 - (1 - up) ** 2, dawn)
+    light.current = dawn
+    dawnScene.current?.light(dawn)
+    // Paper grain is for paper. On a glossy name it looks like dust.
+    const page = document.documentElement.style
+    if (lift > 0.5 && !still) page.setProperty('--grain', '0')
+    else if (was.current > LIFT[0] - 0.5) page.removeProperty('--grain')
 
-    const { falls, items } = now.current
-    if (!awake.current && screens >= FALL) {
+    boxScene.current?.setLive(lift < 1)
+    boxScene.current?.door(lift > 0 && posted.current ? 1 : 0)
+    dawnScene.current?.setLive(lift > 0)
+    city.current?.setLive(lift > 0)
+    if (counter.current && !still) {
+      const k = clamp((screens - RISE[0]) / (RISE[1] - RISE[0]))
+      counter.current.style.translate = `0 ${((1 - k) ** 3 * 84).toFixed(2)}svh`
+    }
+    a
+      .querySelector('[data-stamp]')
+      ?.toggleAttribute('data-sun-lead', still || screens > STAMP)
+    // Down only: the words land beside it once each time they fall.
+    if (was.current < LANDS && screens >= LANDS && screens < LANDS + 0.6)
+      boxScene.current?.jolt()
+
+    if (still) {
+      was.current = screens
+      return
+    }
+    const jumped = screens - was.current > 0.8
+    if (!awake.current && screens >= DEPART) {
       awake.current = true
-      b.dataset.awake = 'true'
-      // Someone who jumped here finds the morning as it is.
-      const jumped = was.current < LIFT[0] - 0.4 || screens > LIFT[1] + 0.5
-      if (jumped) dawnScene.current?.settle(falls, items)
-      else dawnScene.current?.fall(falls, items)
+      const exit = boxScene.current?.exit()
+      city.current?.depart(
+        posted.current,
+        jumped || !exit
+          ? null
+          : new DOMRect(
+              exit.x,
+              Math.max(-60, (1 - lift) * window.innerHeight - 90),
+            ),
+      )
     } else if (awake.current && screens < AGAIN) {
       awake.current = false
+      city.current?.close()
+    }
+    if (!risen.current && screens >= NAME) {
+      risen.current = true
+      b.dataset.awake = 'true'
+      // Someone who jumped here finds the morning as it is.
+      if (jumped) dawnScene.current?.settle(now.current.items)
+      else dawnScene.current?.rise(now.current.items)
+    } else if (risen.current && screens < WORD - 0.1) {
+      risen.current = false
       b.dataset.awake = 'false'
       dawnScene.current?.sleep()
     }
     was.current = screens
   })
 
-  /** The big sun looks where the hand is. */
-  const watch = (event: React.PointerEvent) => {
-    const el = sun.current
-    if (!el) return
-    const b = el.getBoundingClientRect()
-    const dx = event.clientX - b.left - b.width / 2
-    const dy = event.clientY - b.top - b.height / 2
-    const far = Math.max(1, Math.hypot(dx, dy))
-    const k = Math.min(1, far / 300) * 4
-    el.style.setProperty('--look-x', `${((dx / far) * k).toFixed(2)}px`)
-    el.style.setProperty('--look-y', `${((dy / far) * k).toFixed(2)}px`)
-  }
-
-  const pick = async (id: PartId) => {
-    wanted.current = id
-    setPart(id)
-    const scene = postScene.current
-    if (scene) {
-      if (id !== part) setOpen(false)
-      await scene.pick(id, partOf(id).dial)
-      if (wanted.current !== id) return
-    }
-    if (id !== part) {
-      play('thunk')
-      say('drop')
-    }
-    setOpen(true)
-  }
-  const back = () => {
-    const id = part
-    wanted.current = null
-    setOpen(false)
-    setPart(null)
-    postScene.current?.back()
-    const i = HARD_PARTS.findIndex((each) => each.id === id)
-    spots.current[Math.max(0, i)]
-      ?.querySelector('input')
-      ?.focus({ preventScroll: true })
-  }
-  const send = () => {
-    setPosted(part)
+  const send = async (words: Words) => {
+    const el = form.current
+    if (!el || card !== 'open') return
+    posted.current = true
     play('thunk')
     say('stamp')
-    void postScene.current?.post()
+    const from = el.getBoundingClientRect()
+    // The box round a tilted card is larger than the card.
+    const rect = new DOMRect(
+      from.x + (from.width - el.offsetWidth) / 2,
+      from.y + (from.height - el.offsetHeight) / 2,
+      el.offsetWidth,
+      el.offsetHeight,
+    )
+    setCard('going')
+    if (calm()) return setCard('gone')
+    if (boxScene.current && boxBuilt === 'live')
+      await boxScene.current.post(rect, -2, words)
+    else await new Promise((done) => setTimeout(done, 520))
+    play('thunk')
+    setCard('gone')
+  }
+  const again = () => {
+    setDraft({ ...draft, message: '' })
+    setCard('open')
+    requestAnimationFrame(() =>
+      form.current?.querySelector('textarea')?.focus({ preventScroll: true }),
+    )
   }
 
   return (
@@ -312,118 +316,72 @@ function Scene() {
       <Half half={night} stop={STOP.night} className={styles.night}>
         <Opener theme={SLEEVES.contact} />
         <Beat from={0} to={0.55} stay className={styles.title}>
-          <Stretch id="contact-title" lines={TITLE} drop={1} most={158} />
+          <Stretch id="contact-title" lines={TITLE} drop={1} most={118} />
         </Beat>
         <div
-          ref={machine}
+          ref={counter}
           className={styles.counter}
-          data-built={postBuilt}
-          data-writing={open}
+          data-built={boxBuilt}
+          data-card={card}
         >
-          <div className={styles.post}>
-            <PostDrawing dial={part ? partOf(part).dial : undefined} />
+          <PostboxDrawing className={styles.box} />
+          <div className={styles.desk}>
+            {card === 'gone' ? (
+              <Note onAgain={again} />
+            ) : (
+              <Postcard
+                ref={form}
+                flying={card === 'going'}
+                draft={draft}
+                onDraft={setDraft}
+                onKey={() => boxScene.current?.tap()}
+                onPost={(words) => void send(words)}
+                onStamp={() => say('stamp')}
+              />
+            )}
           </div>
-          <div ref={postHost} className={styles.canvas} aria-hidden="true" />
-          <Parts
-            value={part}
-            posted={posted}
-            live={postBuilt === 'live'}
-            spots={spots}
-            onPick={(id) => void pick(id)}
-            onLook={(id) => postScene.current?.look(id)}
-          />
-          <Direct onHello={() => void pick('hi')} />
+          {/* Over the card, so the card can fly; it lets every press through. */}
+          <div ref={boxHost} className={styles.canvas} aria-hidden="true" />
+          <Direct />
         </div>
-        {/* The small sun makes room for the slip on a phone. */}
-        {open && part && window.innerWidth <= 760 ? (
-          <i hidden data-sun="hidden" data-sun-lead />
-        ) : null}
-        {open && part ? (
-          <Slip
-            id={part}
-            posted={posted === part}
-            draft={draft}
-            onDraft={setDraft}
-            onPost={send}
-            onStamp={() => say('stamp')}
-            onBack={back}
-          />
-        ) : null}
       </Half>
+
       <Half
         half={morning}
         stop={STOP.morning}
         className={styles.morning}
-        onPointerMove={watch}
+        onPointerMove={(event) => city.current?.watch(event)}
+        onPointerDown={(event) => {
+          if (city.current?.hits(event.clientX, event.clientY)) play('chime')
+        }}
       >
-        <svg
-          ref={sun}
-          className={styles.sun}
-          viewBox="-60 -60 120 120"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <g className={styles.rays}>
-            {Array.from({ length: 14 }, (_, i) => (
-              <path
-                key={i}
-                d="M-5 -43L0 -58L5 -43Z"
-                transform={`rotate(${(i * 360) / 14})`}
-              />
-            ))}
-          </g>
-          <circle r="37" />
-          <g className={styles.eyes}>
-            <ellipse cx="-12" cy="-6" rx="3.6" ry="5.4" />
-            <ellipse cx="12" cy="-6" rx="3.6" ry="5.4" />
-          </g>
-          <path d="M-15 9Q0 24 15 9" />
-        </svg>
+        <Sky />
         <Delay by={WORD}>
           <Opener theme={SLEEVES.back} />
         </Delay>
         <div className={styles.field} data-built={dawnBuilt}>
+          <Sunrise handle={city} />
           <div className={styles.flat}>
             <ScriptWord text="himaone" className={styles.name} />
-            <span className={styles.solvedFlat}>
-              <PartDrawing id={falls} solved />
-            </span>
-            <PileDrawing />
+            <PileDrawing className={styles.heap} />
+            <PileDrawing className={styles.heap} />
           </div>
           <div ref={dawnHost} className={styles.canvas} aria-hidden="true" />
           <Stickers taken={dawnBuilt !== 'live'} />
-          {dawnBuilt === 'live' ? (
-            <>
-              <div ref={tag} className={styles.tag} data-open={noted}>
-                <button
-                  type="button"
-                  aria-expanded={noted}
-                  aria-label={`${partOf(falls).name}, in the morning`}
-                  onClick={() => {
-                    setNoted(!noted)
-                    dawnScene.current?.nudge()
+          {dawnBuilt === 'live' && items.length ? (
+            <ul className={styles.taken} aria-label="What you took">
+              {items.map((item, i) => (
+                <li
+                  key={item.id}
+                  ref={(node) => {
+                    taken.current[i] = node
                   }}
+                  style={{ '--tone': item.color } as CSSProperties}
                 >
-                  <Hanko />
-                </button>
-                <p hidden={!noted}>{partOf(falls).note}</p>
-              </div>
-              {items.length ? (
-                <ul className={styles.taken} aria-label="What you took">
-                  {items.map((item, i) => (
-                    <li
-                      key={item.id}
-                      ref={(node) => {
-                        taken.current[i] = node
-                      }}
-                      style={{ '--tone': item.color } as CSSProperties}
-                    >
-                      <Out href={item.href}>{item.title}</Out>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </>
+                  <Out href={item.href}>{item.title}</Out>
+                </li>
+              ))}
+            </ul>
           ) : null}
         </div>
         <footer className={styles.foot} role="contentinfo">
@@ -449,29 +407,25 @@ function Scene() {
           <NextDay className={styles.again} label="Play side A again" />
         </footer>
       </Half>
-
       {word}
       <SunPath
         stops={[
-          { at: 0, x: 0.88, y: 0.16, size: 84, form: 'face' },
           {
-            at: 1.2,
-            x: 0.9,
+            at: 0,
+            x: 0.6,
             y: 0.17,
-            tall: [0.84, 0.79],
-            size: 74,
+            tall: [0.82, 0.24],
+            size: 84,
             form: 'face',
           },
           {
-            at: LIFT[0],
-            x: 0.9,
+            at: 1,
+            x: 0.6,
             y: 0.17,
-            tall: [0.84, 0.79],
-            size: 74,
+            tall: [0.82, 0.24],
+            size: 84,
             form: 'face',
           },
-          { at: LIFT[0] + 0.45, x: 0.72, y: 1.12, size: 120, form: 'face' },
-          { at: LIFT[0] + 0.5, x: 0.72, y: 1.2, size: 120, form: 'hidden' },
         ]}
       />
     </>
@@ -479,9 +433,9 @@ function Scene() {
 }
 
 /**
- * The end of the page: Contact, and the morning under it. At night a hard part
- * is posted; the pink sleeve goes up like a sheet, and it lands solved. See
- * `plan.md`, section 18.
+ * The end of the page: Contact, and the morning under it. At night a card is
+ * posted; the pink sleeve goes up like a sheet, and the letter leaves on the
+ * first train. See `plan.md`, section 19.
  */
 export function Ending() {
   return (

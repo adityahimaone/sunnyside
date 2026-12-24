@@ -86,7 +86,7 @@ export function createStage(
 
   /* ── Time ── */
   const tweens = new Set<Tween>()
-  const parts: ((dt: number) => boolean)[] = []
+  const parts: ((dt: number) => boolean | 'calm')[] = []
   let ready = false
   let live = true
   let gone = false
@@ -144,7 +144,12 @@ export function createStage(
         t.done()
       } else busy = true
     }
-    for (const part of parts) if (part(dt)) busy = true
+    let calm = false
+    for (const part of parts) {
+      const moved = part(dt)
+      if (moved === 'calm') calm = true
+      else if (moved) busy = true
+    }
     const moving = frame(dt)
     if (moving || !ready) on.moved()
     if (busy || restless || !ready) renderer.shadowMap.needsUpdate = true
@@ -156,7 +161,7 @@ export function createStage(
       renderer.compile(scene, camera)
       on.ready()
     }
-    if (busy || moving) wake()
+    if (busy || moving || calm) wake()
     else last = 0
   }
   function wake() {
@@ -203,8 +208,11 @@ export function createStage(
     keep,
     toScreen,
     wake,
-    /** Run `part` every frame. It says whether it still moves. */
-    each: (part: (dt: number) => boolean) => void parts.push(part),
+    /**
+     * Run `part` every frame. It says whether it still moves; `calm` means it
+     * does, but the shadows can stay as they are.
+     */
+    each: (part: (dt: number) => boolean | 'calm') => void parts.push(part),
     play: (ms: number, step: (t: number) => void, wait = 0) =>
       new Promise<void>((done) => {
         tweens.add({ from: performance.now() + wait, ms, step, done })

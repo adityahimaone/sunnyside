@@ -24,12 +24,14 @@ async function open(page: Page, built: 'live' | 'flat' = 'live') {
   await at(page, 0.5)
   await page.waitForTimeout(400)
   await at(page, 1.35, 4)
-  await expect(page.locator('#contact fieldset')).toBeAttached()
-  await expect(
-    page.locator(`#contact [data-built="${built}"]`).first(),
-  ).toBeAttached({ timeout: 20_000 })
+  if (built === 'live')
+    await expect(page.locator('#contact [data-built="live"]')).toHaveCount(2, {
+      timeout: 20_000,
+    })
   await page.waitForTimeout(300)
 }
+const cardOf = (page: Page) =>
+  page.getByRole('form', { name: 'Write to Aditya' })
 /** The email link is caught, not followed. */
 const catchMail = (page: Page) =>
   page.evaluate(() => {
@@ -62,40 +64,33 @@ for (const [width, height] of [
   [1440, 860],
   [390, 844],
 ]) {
-  test(`pick, write and post at ${width}px`, async ({ page }) => {
+  test(`write a card and post it at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await open(page)
     await catchMail(page)
-    await page.getByRole('radio', { name: 'A design system' }).click()
-    const slip = page.getByRole('form', { name: /A design system/ })
-    await expect(slip).toBeVisible()
-    if (width < 760)
-      await expect(page.locator('[data-the-sun]')).toHaveAttribute(
-        'data-form',
-        'hidden',
-      )
-    await slip.getByLabel(/in the way/).fill('Forty buttons, all blue.')
-    await slip.getByLabel(/Your name/).fill('Sam')
-    await slip.getByRole('button', { name: 'Post it' }).click()
-    await expect(slip.getByRole('status')).toContainText('Ready in your email')
+    const card = cardOf(page)
+    await card.getByLabel('Your message').fill('Forty buttons, all blue.')
+    await card.getByLabel('From').fill('Sam')
+    await card.getByRole('button', { name: 'Post it' }).click()
     const mail = await page.evaluate(
       () => (window as unknown as { mail: string }).mail,
     )
     const url = new URL(mail)
     expect(url.searchParams.get('subject')).toBe(
-      'The hard part: a design system',
+      'The hard part: Forty buttons, all blue',
     )
     expect(url.searchParams.get('body')).toContain('Forty buttons, all blue.')
-    // And it comes back solved.
-    await at(page, 4.3, 14)
-    const solved = page.getByRole('button', {
-      name: 'A design system, in the morning',
-    })
-    await expect(solved).toBeVisible()
-    await solved.click()
-    await expect(page.locator('#contact')).toContainText(
-      'component libraries teams can maintain',
-    )
+    await expect(page.getByText('Ready in your email app.')).toBeVisible()
+    await expect(card).toHaveCount(0)
+    // It leaves on the first train.
+    await at(page, 4.1, 14)
+    await expect(
+      page.locator('#contact [data-on="true"] svg').first(),
+    ).toBeAttached()
+    await at(page, 1.35, 10)
+    await page.getByRole('button', { name: 'Write another' }).click()
+    await expect(card.getByLabel('Your message')).toHaveValue('')
+    await expect(card.getByLabel('Your message')).toBeFocused()
   })
 }
 
@@ -103,21 +98,18 @@ test('all of it from the keyboard, and nothing written is lost', async ({
   page,
 }) => {
   await open(page)
-  await page.getByRole('radio', { name: 'Messy data' }).focus()
-  await page.keyboard.press('Space')
-  const slip = page.getByRole('form', { name: /Messy data/ })
-  const box = slip.getByLabel(/in the way/)
-  await expect(box).toBeFocused()
+  await catchMail(page)
+  const box = cardOf(page).getByLabel('Your message')
+  await box.focus()
   await page.keyboard.type('Rows that lie.')
-  await page.keyboard.press('Escape')
-  await expect(slip).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: 'Messy data' })).toBeFocused()
-  await at(page, 4.3, 6)
+  await at(page, 4.1, 6)
   await at(page, 1.35, 6)
-  await page.getByRole('radio', { name: 'Motion' }).click()
-  await expect(
-    page.getByRole('form', { name: /Motion/ }).getByLabel(/in the way/),
-  ).toHaveValue('Rows that lie.')
+  await expect(box).toHaveValue('Rows that lie.')
+  await box.focus()
+  await page.keyboard.press('Tab')
+  await page.keyboard.type('Sam')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Ready in your email app.')).toBeVisible()
 })
 
 test('copy keeps the address, the subject and the words', async ({
@@ -128,27 +120,35 @@ test('copy keeps the address, the subject and the words', async ({
   })
   const page = await context.newPage()
   await open(page)
-  await page.getByRole('button', { name: 'Just say hi' }).click()
-  const slip = page.getByRole('form')
-  await slip.getByLabel('Your message').fill('Nice trains.')
-  await slip.getByRole('button', { name: 'Copy' }).click()
-  await expect(slip.getByRole('status')).toContainText('Copied')
+  const card = cardOf(page)
+  await card.getByLabel('Your message').fill('Nice trains.')
+  await card.getByRole('button', { name: 'Copy' }).click()
+  await expect(card.getByRole('status')).toContainText('Copied')
   const text = await page.evaluate(() => navigator.clipboard.readText())
   expect(text).toMatch(/@[\s\S]*Hi Aditya[\s\S]*Nice trains\./)
   await context.close()
 })
 
-test('the cube is there for someone who posts nothing, both ways', async ({
+test('trains run without a letter when nothing was posted', async ({
   page,
 }) => {
   await open(page)
-  const solved = page.getByRole('button', { name: 'A rescue, in the morning' })
-  await at(page, 4.3, 14)
-  await expect(solved).toBeVisible()
-  await at(page, 1.35, 10)
-  await expect(solved).toBeHidden()
-  await at(page, 4.3, 14)
-  await expect(solved).toBeVisible()
+  await at(page, 4.1, 14)
+  const train = page.locator('#contact [class*="train"]').first()
+  const x = async () => (await train.boundingBox())!.x
+  const from = await x()
+  await expect.poll(x).toBeGreaterThan(from + 100)
+  await expect(train.locator('[data-on]')).toHaveAttribute('data-on', 'false')
+})
+
+test('a morning found by jumping there is complete', async ({ page }) => {
+  await open(page)
+  await at(page, 4.2)
+  await page.waitForTimeout(600)
+  await page.locator('#contact canvas').nth(1).screenshot()
+  await expect(page.locator('#contact [data-awake="true"]')).toBeAttached()
+  await at(page, 1.35)
+  await expect(page.locator('#contact [data-awake="false"]')).toBeAttached()
 })
 
 for (const width of [320, 390, 820, 1440]) {
@@ -189,8 +189,11 @@ for (const width of [320, 390, 820, 1440]) {
 test('without WebGL everything still works, drawn flat', async ({ page }) => {
   await noWebgl(page)
   await open(page, 'flat')
-  await page.getByRole('radio', { name: 'Motion' }).click()
-  await expect(page.getByRole('form', { name: /Motion/ })).toBeVisible()
+  await catchMail(page)
+  const card = cardOf(page)
+  await card.getByLabel('Your message').fill('Hello')
+  await card.getByRole('button', { name: 'Post it' }).click()
+  await expect(page.getByText('Ready in your email app.')).toBeVisible()
   await at(page, 4.3, 6)
   await expect(
     page.getByRole('contentinfo').getByRole('link', { name: 'Email' }),
@@ -200,16 +203,12 @@ test('without WebGL everything still works, drawn flat', async ({ page }) => {
 test('with reduced motion both halves follow each other', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  const slip = page.getByRole('form', { name: /A rescue/ })
-  // The page may still be waking up: pressing again has to work.
-  await expect(async () => {
-    await page.getByRole('radio', { name: 'A rescue' }).click()
-    await expect(slip).toBeVisible({ timeout: 800 })
-  }).toPass()
+  const card = cardOf(page)
+  await card.getByLabel('Your message').fill('Hello')
   const foot = page.getByRole('contentinfo')
   await foot.scrollIntoViewIfNeeded()
   await expect(foot).toBeInViewport()
-  const [a, b] = [(await slip.boundingBox())!, (await foot.boundingBox())!]
+  const [a, b] = [(await card.boundingBox())!, (await foot.boundingBox())!]
   expect(a.y + a.height).toBeLessThan(b.y)
 })
 

@@ -77,7 +77,7 @@ for (const [width, height] of [
       page.locator('#slip-title, [role="dialog"] h2, dialog h2').first(),
     ).toBeVisible()
     await page.keyboard.press('Escape')
-    // What was taken starts the message on the slip.
+    // What was taken starts the message on the card.
     await page.evaluate(() =>
       window.scrollTo({
         top:
@@ -87,7 +87,6 @@ for (const [width, height] of [
         behavior: 'instant',
       }),
     )
-    await page.getByRole('button', { name: 'Just say hi' }).click()
     await expect(page.locator('#contact')).toContainText('I was looking at')
   })
 }

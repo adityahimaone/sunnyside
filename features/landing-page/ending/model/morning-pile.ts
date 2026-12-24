@@ -10,7 +10,14 @@ export type Wall = {
   /** How thick the stroke is, from its middle. */
   r: number
 }
-export type Room = { x: number; top: number; z0: number; z1: number }
+export type Room = {
+  x: number
+  top: number
+  z0: number
+  z1: number
+  /** How hard the ground leans outwards, so the pile keeps to both ends. */
+  lean?: number
+}
 
 const GRAVITY = 9.8
 const STEP = 1 / 120
@@ -59,7 +66,7 @@ export function createMorningPile(
   const at = new Float32Array(count * 3)
   const was = new Float32Array(count * 3)
   const turn = new Float32Array(count * 4)
-  /** 0 not here yet, 1 loose, 2 stands still and is only bumped into. */
+  /** 0 not here yet, 1 loose. */
   const state = new Uint8Array(count)
   const nearest = wall ? bakeWall(wall, room) : null
   let solid = Boolean(wall)
@@ -136,6 +143,7 @@ export function createMorningPile(
         was[n] = at[n]
         at[n] += v - (k === 1 ? GRAVITY * STEP * STEP : 0)
       }
+      if (room.lean) at[i * 3] += Math.sign(at[i * 3]) * room.lean * STEP * STEP
     }
     for (let pass = 0; pass < 5; pass++) {
       for (let i = 0; i < count; i++) {
@@ -151,8 +159,8 @@ export function createMorningPile(
           const d2 = dx * dx + dy * dy + dz * dz
           if (d2 >= need * need || d2 === 0) continue
           const d = Math.sqrt(d2)
-          const ha = state[i] === 2 || i === held ? 0 : 1
-          const hb = state[j] === 2 || j === held ? 0 : 1
+          const ha = i === held ? 0 : 1
+          const hb = j === held ? 0 : 1
           if (!ha && !hb) continue
           const push = (need - d) / d / (ha + hb)
           at[a] -= dx * push * ha
@@ -175,7 +183,10 @@ export function createMorningPile(
         at[n + 2] - was[n + 2],
       ]
       const fast = Math.hypot(dx, dy, dz)
-      if (fast < 0.0004) for (let k = 0; k < 3; k++) at[n + k] = was[n + k]
+      // On ground that leans nothing rests in the middle.
+      const resting =
+        fast < 0.0004 && !(room.lean && Math.abs(at[n]) < room.x * 0.6)
+      if (resting) for (let k = 0; k < 3; k++) at[n + k] = was[n + k]
       else roll(i, dx, dz)
       // Lying on something, a thing loses its way sideways.
       if (at[n + 1] < radii[i] * 1.05) {
@@ -214,13 +225,6 @@ export function createMorningPile(
       state[i] = 1
       at.set([x, y, z], i * 3)
       was.set([x + (random() - 0.5) * 0.012, y + 0.02, z], i * 3)
-      stir()
-    },
-    /** Something that stands there: the solved part. */
-    stand(i: number, x: number, y: number, z: number) {
-      state[i] = 2
-      at.set([x, y, z], i * 3)
-      was.set([x, y, z], i * 3)
       stir()
     },
     clear() {

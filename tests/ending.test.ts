@@ -1,9 +1,10 @@
 import {
-  HARD_PARTS,
   LONGEST,
+  subjectOf,
   writeLetter,
 } from '@/features/landing-page/ending/letter'
 import { createMorningPile } from '@/features/landing-page/ending/model/morning-pile'
+import { runAt } from '@/features/landing-page/ending/sunrise/train'
 import { EMPTY_HAUL, type Haul } from '@/features/landing-page/night/haul'
 
 const TO = 'mailto:someone@example.com'
@@ -20,37 +21,37 @@ const taken: Haul = {
 const bodyOf = (href: string) => new URL(href).searchParams.get('body')!
 
 describe('the letter', () => {
-  it.each(HARD_PARTS.map((part) => part.id))(
-    'names the hard part: %s',
-    (id) => {
-      const letter = writeLetter(TO, id, {
-        name: 'Sam',
-        message: 'Our tables are slow & sad.',
-        haul: EMPTY_HAUL,
-      })
-      expect(new URL(letter.href).searchParams.get('subject')).toBe(
-        HARD_PARTS.find((part) => part.id === id)!.subject,
-      )
-      expect(letter.text).toBe(
-        'Hi Aditya,\n\nOur tables are slow & sad.\n\nSam',
-      )
-      expect(bodyOf(letter.href).trim()).toBe(letter.text)
-      expect(letter.cut).toBe(false)
-    },
-  )
+  it('is exactly what was written, with a subject to find it by', () => {
+    const letter = writeLetter(TO, {
+      name: 'Sam',
+      message: 'Our tables are slow & sad.',
+      haul: EMPTY_HAUL,
+    })
+    expect(new URL(letter.href).searchParams.get('subject')).toBe(
+      'The hard part: Our tables are slow & sad',
+    )
+    expect(letter.text).toBe('Hi Aditya,\n\nOur tables are slow & sad.\n\nSam')
+    expect(bodyOf(letter.href).trim()).toBe(letter.text)
+    expect(letter.cut).toBe(false)
+  })
+
+  it('cuts a long subject between words', () => {
+    const subject = subjectOf(
+      'We have forty buttons and all of them are nearly the same blue',
+    )
+    expect(subject).toMatch(/^The hard part: We have forty buttons.*…$/)
+    expect(subject.length).toBeLessThan(66)
+    expect(subjectOf('  ')).toBe('Hello from your site')
+  })
 
   it('mentions what was taken, and leaves no holes when nothing is written', () => {
-    const { text } = writeLetter(TO, 'hi', {
-      name: '',
-      message: '',
-      haul: taken,
-    })
+    const { text } = writeLetter(TO, { name: '', message: '', haul: taken })
     expect(text).toBe('Hi Aditya,\n\nI was looking at Kanon and Huginn.')
   })
 
   it('keeps the link short in any script, and says so', () => {
     for (const letter of ['a', '難', '🙂']) {
-      const { href, text, cut } = writeLetter(TO, 'data', {
+      const { href, text, cut } = writeLetter(TO, {
         name: 'Sam',
         message: letter.repeat(LONGEST),
         haul: taken,
@@ -60,6 +61,21 @@ describe('the letter', () => {
       expect(text).toContain(letter.repeat(LONGEST))
       expect(cut).toBe(letter !== 'a')
     }
+  })
+})
+
+describe('the letter train', () => {
+  it('carries a letter only when there is one, first and then every third', () => {
+    const with_ = [0, 1, 2, 3, 4, 5, 6].map((n) => runAt(n, true).mail)
+    expect(with_).toEqual([true, false, false, true, false, false, true])
+    expect([0, 1, 2, 3].some((n) => runAt(n, false).mail)).toBe(false)
+  })
+  it('runs both ways in turn', () => {
+    expect([0, 1, 2].map((n) => runAt(n, false).from)).toEqual([
+      'west',
+      'east',
+      'west',
+    ])
   })
 })
 
@@ -76,8 +92,7 @@ describe('the morning pile', () => {
   const radii = Array.from({ length: 60 }, (_, i) => (i % 5 ? 0.09 : 0.075))
   const poured = () => {
     const pile = createMorningPile(radii, room, wall)
-    pile.stand(0, 0.2, 0.09, 0.3)
-    for (let i = 1; i < radii.length; i++)
+    for (let i = 0; i < radii.length; i++)
       pile.drop(i, ((i * 0.37) % 3.2) - 1.6, 1.3 + i * 0.05, (i % 3) * 0.1)
     pile.settle()
     return pile
@@ -87,7 +102,7 @@ describe('the morning pile', () => {
     for (let i = 0; i < radii.length; i++) {
       const [x, y, z] = pile.at.subarray(i * 3, i * 3 + 3)
       worst = Math.max(worst, radii[i] - y, Math.abs(x) + radii[i] - room.x)
-      for (let n = 0; i && n < line.length; n += 2)
+      for (let n = 0; n < line.length; n += 2)
         worst = Math.max(
           worst,
           radii[i] + wall.r - Math.hypot(x - line[n], y - line[n + 1], z),
@@ -116,12 +131,17 @@ describe('the morning pile', () => {
     expect(wrong(pile)).toBeLessThan(0.03)
   })
 
-  it('never moves what stands there', () => {
-    const pile = poured()
-    pile.knock(0.2, 2)
-    for (let i = 0; i < 60; i++) pile.step(1 / 60)
-    expect([...pile.at.subarray(0, 3)].map((v) => +v.toFixed(3))).toEqual([
-      0.2, 0.09, 0.3,
-    ])
+  it('keeps to both ends where the ground leans', () => {
+    const pile = createMorningPile(
+      radii.slice(0, 20),
+      { ...room, lean: 1.1 },
+      null,
+    )
+    for (let i = 0; i < 20; i++)
+      pile.drop(i, (i % 2 ? 1 : -1) * (0.5 + (i % 5) * 0.2), 0.6 + i * 0.1, 0)
+    pile.settle()
+    const out = Array.from({ length: 20 }, (_, i) => Math.abs(pile.at[i * 3]))
+    expect(Math.min(...out)).toBeGreaterThan(0.3)
+    expect(out.reduce((a, b) => a + b) / 20).toBeGreaterThan(1)
   })
 })

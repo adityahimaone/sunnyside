@@ -52,51 +52,6 @@ export function strokes(settings: readonly Setting[], r: number) {
   return lines
 }
 
-/**
- * Where the pen turns back on itself a tube would pinch shut, so it is cut
- * there and the round ends make the corner.
- */
-function runs(line: readonly THREE.Vector2[]) {
-  const out: THREE.Vector2[][] = [[]]
-  const [a, b] = [new THREE.Vector2(), new THREE.Vector2()]
-  line.forEach((p, i) => {
-    const now = out.at(-1)!
-    if (now.length && now.at(-1)!.distanceTo(p) < 1e-4) return
-    now.push(p)
-    const next = line[i + 1]
-    if (now.length < 2 || !next) return
-    a.subVectors(p, now.at(-2)!)
-    b.subVectors(next, p)
-    if (b.length() > 1e-4 && Math.abs(a.angleTo(b)) > 0.75) out.push([p])
-  })
-  return out
-}
-
-/** Thick round strokes, closed at both ends. */
-export function lettering(lines: readonly THREE.Vector2[][], r: number) {
-  const parts: THREE.BufferGeometry[] = []
-  const cap = (p: THREE.Vector2) =>
-    parts.push(new THREE.SphereGeometry(r, 14, 10).translate(p.x, p.y, 0))
-  for (const line of lines)
-    for (const run of runs(line)) {
-      cap(run[0])
-      if (run.length < 2) continue
-      cap(run.at(-1)!)
-      const at = run.map((p) => new THREE.Vector3(p.x, p.y, 0))
-      parts.push(
-        new THREE.TubeGeometry(
-          at.length > 2
-            ? new THREE.CatmullRomCurve3(at)
-            : new THREE.LineCurve3(at[0], at[1]),
-          Math.max(1, at.length),
-          r,
-          14,
-        ),
-      )
-    }
-  return parts
-}
-
 /** The same strokes as points close together. */
 export const wallOf = (lines: readonly THREE.Vector2[][]) =>
   new Float32Array(lines.flatMap((line) => line.flatMap((p) => [p.x, p.y])))

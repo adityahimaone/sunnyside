@@ -4,15 +4,17 @@
 
 Second version, 24 December 2026, with Aditya. **Steps 1 to 8 are built** and on the real page. The old sections were approved for removal and are gone. Left of step 9: real phones, Safari and Firefox. The look is defined in [`design.md`](./design.md#side-a-obi--the-landing-page-below-the-hero); this file says what each section becomes and in what order.
 
-**Next: a second ending.** A postbox, a postcard and a paper sunrise. Agreed and **not built yet**: see [section 19](#19-the-second-ending-postbox-and-paper-sunrise).
+**One light:** a warmer, calmer hero, and a footer that is painted and has real grass. **Built**: see [section 20](#20-one-light-a-warmer-hero-and-a-living-footer).
 
-**On the page now:** Contact becomes HIMA POST, a third machine, and the footer becomes a 3D morning. **Built**: see [section 18](#18-the-ending-hima-post-and-capsule-morning).
+**The ending on the page:** a postbox, a postcard and a paper sunrise. **Built**: see [section 19](#19-the-second-ending-postbox-and-paper-sunrise).
+
+**Before it:** HIMA POST and Capsule morning, built and then replaced the same day: [section 18](#18-the-ending-hima-post-and-capsule-morning), kept for its reasoning and in the git history.
 
 **New, 24 December 2026: the hero joins the record.** The city keeps its shape and takes the machines' paint; the obi goes on your name, the buttons and the board around it. **Built**: see [section 16](#16-the-hero-joins-the-record--街).
 
 ![Theme board](./design/obi/theme-board.webp)
 
-**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls) · [16 The hero](#16-the-hero-joins-the-record--街) · [17 Looking around](#17-the-city-you-can-look-around) · [18 The ending](#18-the-ending-hima-post-and-capsule-morning) · [19 The second ending](#19-the-second-ending-postbox-and-paper-sunrise)
+**Contents:** [1 Decisions](#1-decisions) · [2 Research](#2-what-the-research-changed) · [3 Rhythm](#3-the-rhythm-of-the-page) · [4 Movement](#4-how-it-moves) · [5 About](#5-about--人) · [6 Show & tell](#6-show--tell--試作) · [7 Work](#7-work--作品) · [8 Skills](#8-skills--弁当) · [9 Contact](#9-contact--便り) · [10 Back cover](#10-back-cover--朝) · [11 Everyone](#11-phones-keyboard-reduced-motion) · [12 Engineering](#12-engineering) · [13 Build order](#13-build-order) · [14 Risks](#14-risks) · [15 Your calls](#15-your-calls) · [16 The hero](#16-the-hero-joins-the-record--街) · [17 Looking around](#17-the-city-you-can-look-around) · [18 The ending](#18-the-ending-hima-post-and-capsule-morning) · [19 The second ending](#19-the-second-ending-postbox-and-paper-sunrise) · [20 One light](#20-one-light-a-warmer-hero-and-a-living-footer)
 
 ---
 
@@ -329,13 +331,13 @@ Random with no repeats inside each series. A **collection card** lists all 27 as
 
 ## 9. Contact · 便り
 
-Replaced by HIMA POST: [section 18](#18-the-ending-hima-post-and-capsule-morning).
+Now in [section 19](#19-the-second-ending-postbox-and-paper-sunrise).
 
 ---
 
 ## 10. Back cover · 朝
 
-Replaced by Capsule morning: [section 18](#18-the-ending-hima-post-and-capsule-morning).
+Now in [section 19](#19-the-second-ending-postbox-and-paper-sunrise).
 
 ---
 
@@ -367,7 +369,7 @@ features/landing-page/
   machines/  Work: logic, SVG fallback, pop-ups, backdrop
     model/   3D: disc machine, capsule machine, light, camera
   bento/     Skills
-  ending/    Contact and the footer, one scene (section 18)
+  ending/    Contact and the footer, one scene (section 19)
 ```
 
 ### Motion
@@ -623,7 +625,7 @@ While the 3D machines were being built the section had no layout, and a reader w
 
 > **One idea:** at night you post a hard part. In the morning it comes back solved.
 
-**Status:** built on 24 December 2026. It replaced sections 9 and 10; what differs from the plan is in [18.15](#1815-as-built).
+**Status:** built, then **replaced by [section 19](#19-the-second-ending-postbox-and-paper-sunrise)** on 24 December 2026. The scene, the lift, the pile's physics and the flat fallbacks live on there; HIMA POST and the hard parts do not.
 
 ![Storyboard of the ending in four frames: pick a hard part, weigh it and write, the pink sleeve lifts and a parcel falls, and it lands solved among 3D letters](./design/ending/storyboard.webp)
 
@@ -865,7 +867,7 @@ features/landing-page/
 
 > **One idea:** you post a card at night. In the morning it leaves on the Shinkansen.
 
-**Status:** agreed with Aditya on 24 December 2026. **Not built.** When it ships it replaces the parts of section 18 listed in 19.9.
+**Status:** built on 24 December 2026. What differs from the plan is in [19.13](#1913-as-built).
 
 ![Storyboard of the second ending: write on a postcard beside a round postbox, it slides into the slot, the pink sheet lifts and the letter flies to the Shinkansen, and the train carries it behind the 3D name in front of paper Fuji and city](./design/ending/storyboard-2.webp)
 
@@ -1033,3 +1035,140 @@ features/landing-page/ending/
 | Card swap from HTML to 3D is seen                 | Same size, place and tilt, swapped at the moment of the stamp                |
 | Soft joins close the small holes in _e_ and _a_   | Blending gets weaker where a hole is narrow. A test counts the holes         |
 | 便り on a postbox                                 | On the list for the native reader                                            |
+
+### 19.13 As built
+
+| Planned                                       | Built                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| The envelope is 3D while it falls, then drawn | Drawn all the way, tumbling in perspective. It belongs to the train from the start, so it always lands on its roof |
+| Letters rise one after another                | They do, as one wave through the single surface                                                                    |
+| The sun on the stamp watches the cursor       | The stamp's sun keeps still. The big one in the morning watches                                                    |
+| The train sounds a horn                       | It plays the site's own chime, when sound is on                                                                    |
+| 朝 stands behind Fuji                         | It does, and lands in its obi before the sun is up                                                                 |
+| Very small phones                             | No room for the box: the card is there alone, and the drawn flight stands in for the 3D one                        |
+
+- **Measured** at 1440 × 900: 30,474 triangles and 8 draw calls at the postbox, 78,426 and 11 in the morning (37,718 / 18 and 92,402 / 24 before).
+- **The name** is one closed surface, made in the browser in short slices so the page keeps moving. `tests/smooth-letters.test.ts` proves it is closed, keeps its holes and has no crease beyond a pixel or two in the tightest corners.
+- **Tests:** `tests/ending.test.ts`, `tests/smooth-letters.test.ts`, `e2e/ending.spec.ts`.
+- **Not checked:** real phones, Safari, Firefox, a real email app, and the native reader for 便り on a postbox.
+
+---
+
+## 20. One light: a warmer hero and a living footer
+
+> **One idea:** the page opens on a warm day and closes at sunrise, in the same air.
+
+**Status:** built on 24 December 2026. What was measured is in [20.8](#208-as-built).
+
+### 20.1 What was decided
+
+| Topic            | Decision                                                                                                   | Turned down                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Hero colours     | Aditya's colour notes, as targets **measured on the screen**, not as paint values                          |                                         |
+| Tower, billboard | Kept exactly as they look now, with the HIMAONE letters. Only roofs and small signs get 10 to 15% stronger | Boosting them too                       |
+| Footer look      | **Soft painted, no outlines:** light side, shadow side, haze with distance. Still SVG and CSS              | Paper with more depth; a rendered image |
+| Under the name   | **A living meadow** of 3D grass                                                                            | Wet stone; meadow with a river          |
+| Reach            | Hero and footer share the new colours. The page between keeps its cobalt and mint                          | Hero only                               |
+
+### 20.2 The hero, measured
+
+Read from the running city at 1440 × 900 on 24 December. The lens grades every colour, so paint is adjusted until the **screen** shows the target.
+
+| What                   | On screen now              | Target                                           | How                                                          |
+| ---------------------- | -------------------------- | ------------------------------------------------ | ------------------------------------------------------------ |
+| Lit walls, day         | `#f9f1e9`, `#f5e9dc`       | `#F7ECD3`                                        | Warmer paper, warmer key light                               |
+| Sky, day               | `#6c8ceb` to `#89a7f2`     | `#A8C4EA` at the top to `#F6E3C2` at the horizon | New sky stops and fog                                        |
+| Windows                | `#656ba8`                  | `#3552D8`, slightly deeper                       | Glass goes from slate to royal                               |
+| Shadow sides           | `#cac3ca`, violet grey     | `#232A4A` at the deepest, royal in between       | Ambient shade from violet to royal, more contrast            |
+| Grass, trees           | neon green, near `#4fd07a` | `#7FC98A` to `#A8C8B0`                           | Sage paint for lawns, hills and crowns                       |
+| Roofs, small signs     |                            | 10 to 15% more saturation                        | Paint                                                        |
+| Sky, night             | `#3145c0` to `#7d86d4`     | `#2E4AD8` to `#3D5BE0`                           | New night stops                                              |
+| Buildings, night       | `#7577ab`, `#767bb3`       | `#232A4A`                                        | Less fill light, darker paint after dusk, lit windows butter |
+| Billboard, tower, name | measured before and after  | **The same**, within ΔE 3                        | Paint corrected against the new light                        |
+
+**Two notes that pull on the same surface,** and how they are read: windows and soft shade are royal; navy is only for the deepest third, where a wall turns away from the sun or two walls meet.
+
+**Calmer walls.** The speckle comes from windows switching between light and dark. They become one tone per building by day, with a slight change floor by floor, and only one in five is lit at night, in groups. Edges get a soft fade at a distance.
+
+**It follows everywhere the city is seen:** the opening clouds' sky, the water (royal, not violet), the hour the scroll reaches at the station, both still images, and Sunset, which becomes a step warmer than the new Day so the two stay different.
+
+### 20.3 The footer, painted
+
+Outlines and hard paper shadows go. Everything keeps its place and shape, so it is still Hinata and still the hero's Fuji.
+
+| Layer        | Painted how                                                                                                          |
+| ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Sky          | `#A8C4EA` to `#F6E3C2`, a wide soft glow round the sun, thin high clouds with lit edges                              |
+| Sun          | The same face, with a soft halo. It keeps its rays: it is the page's character                                       |
+| Fuji         | Ridges and gullies in four tones, a lit east flank, blue shade in the snow, its foot lost in haze                    |
+| Hills        | Three ranges of sage, each paler and warmer than the one before                                                      |
+| Far town     | Silhouettes in haze, no detail                                                                                       |
+| Skyline      | Every building gets a lit front and a royal side, a soft fall-off to the ground, glass that carries the sky          |
+| Signs, tower | The same three signs and vermilion tower, now with a lit and a shaded edge                                           |
+| Train        | Rounded by light: bright roof line, dark glass band, a highlight that slides along as it moves, a shadow on the deck |
+| Trees        | Clumps with a light and a dark side, in sage, a few in cherry                                                        |
+| Mist         | Two soft bands between the layers, drifting. This does more for depth than any detail                                |
+
+At night the same picture turns navy, with lit windows and a glow round each group. The windows still go dark one by one.
+
+### 20.4 The meadow
+
+- **A gentle rise** under the name instead of a flat strip, painted sage from `#7FC98A` to `#A8C8B0`, warmer where the sun reaches.
+- **Grass in 3D,** thick round the feet of the letters and thin at the front, so the name stands **in** it. Each blade is darker at its root and catches light at its tip.
+- **It moves.** Wind crosses in slow waves from the left. It parts under the pointer and stands up again. Capsules press it down where they lie and leave a short trail when thrown.
+- **Small things:** white and butter flowers, some clover, and two butterflies that move on when the pointer comes near.
+- **No seam:** the painted hills behind end in the same green, light and haze, with painted tufts along the join.
+- **The letters belong there:** soft shade where they meet the grass, a little green reflected in the lowest part of the enamel, and the warm sun on the upper right edges.
+
+### 20.5 Still lightweight
+
+| Thing                           | Limit                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| Footer picture                  | 20 KB compressed (7.7 KB today), no image files, no live blur filters           |
+| Grass                           | One draw call. 6,000 blades on desktop, 2,000 on phones, 3 triangles each       |
+| Triangles / draw calls, morning | 100,000 / 14 (78,426 / 11 today)                                                |
+| Moving grass                    | Only while the footer is in view; it comes to rest after 20 s without a pointer |
+| Hero triangles and draw calls   | Unchanged. This is colour, not shape                                            |
+| Late frames                     | Under 2% (about 1% today)                                                       |
+
+Reduced motion: grass stands still, mist and butterflies are left out. No 3D: the painted meadow is drawn in SVG, with the flat name on it.
+
+### 20.6 Build order
+
+| #   | Step                                                                        | What you see               |
+| --- | --------------------------------------------------------------------------- | -------------------------- |
+| 1   | A small script that reads the screen and compares it with the table in 20.2 | Numbers, before and after  |
+| 2   | **Hero by day,** then Sunset and Night, then clouds and still images        | The new light              |
+| 3   | **Footer painted:** sky, Fuji, hills, haze, skyline, train                  | Is it a place now?         |
+| 4   | **The meadow**                                                              | The name standing in grass |
+| 5   | Phones, reduced motion, no 3D, speed, tests                                 | Ready                      |
+
+### 20.7 Risks
+
+| Risk                                              | Answer                                                                                                 |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Cream walls disappear into a peach horizon        | The skyline gets royal shade sides and the haze stays behind it. Checked at the top edge of the towers |
+| Cream letters disappear against cream walls       | Buildings behind HIMAONE stay pale blue, as they are now                                               |
+| Day and Sunset look the same                      | Day keeps a blue top; Sunset loses it                                                                  |
+| Painted footer no longer fits stickers and sheets | Stickers, obi and link bar keep their ink edge. Only the view behind is painted, as in the hero        |
+| Grass flickers or looks like noise                | Blades are wide and few, lit softly, and fade into the painted ground with distance                    |
+| Grass is too much for a phone                     | Fewer blades first; if a phone is still slow after a second, the grass stops moving                    |
+
+### 20.8 As built
+
+Measured on screen at 1440 × 900, the same spots before and after:
+
+| What                     | Before                 | After                  | Target                 |
+| ------------------------ | ---------------------- | ---------------------- | ---------------------- |
+| Lit wall, day            | `#f7ebde`              | `#f7e9ce`              | `#F7ECD3`              |
+| Sky, day, top            | `#6d8deb`              | `#a9c3e9`              | `#A8C4EA`              |
+| Sky, day, over the hills | `#8cacf2`              | `#ecdfcc`              | `#F6E3C2`              |
+| Sky, night               | `#3346c2` to `#465adb` | `#3050de` to `#4260ea` | `#2E4AD8` to `#3D5BE0` |
+| Building, night          | `#747ab1`              | `#2f3962`              | `#232A4A`              |
+| HIMAONE, day             | `#f9f1eb`              | `#f8f0e6`              | the same               |
+| INTERFACES frame, day    | `#fd8c46`              | `#fd8941`              | the same               |
+
+- **The footer picture** is 11 KB compressed, with no image files. The clouds are the ones the page opens with.
+- **The meadow:** 6,000 blades on desktop, 2,800 on narrow screens, in one draw. The whole morning is about 100,000 triangles and 15 draw calls.
+- **It rests** after 22 seconds without a pointer, and at once on a screen that cannot keep up.
+- **Not checked:** real phones, Safari, Firefox.

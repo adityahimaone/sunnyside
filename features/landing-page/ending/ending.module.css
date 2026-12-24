@@ -36,6 +36,12 @@
   padding-top: clamp(64px, 11svh, 108px);
   padding-bottom: 0;
 }
+/* The box stands beside the words, not on them. */
+@media (min-width: 1000px) {
+  .night .title {
+    padding-right: 33%;
+  }
+}
 .counter {
   position: absolute;
   z-index: 4;
@@ -63,127 +69,249 @@
   opacity: 1;
 }
 
-/* The machine drawn flat, until it is built and where it cannot be. */
-.post {
+/* The box, drawn, until it is built and where it cannot be. */
+.box {
   position: absolute;
-  bottom: clamp(92px, 13svh, 128px);
-  left: 50%;
-  width: var(--w);
-  translate: -50% 0;
-}
-.post svg {
-  display: block;
-  width: 100%;
+  right: clamp(20px, 7.5vw, 130px);
+  bottom: clamp(20px, 4svh, 40px);
+  height: 74svh;
+  max-height: 760px;
   overflow: visible;
 }
-.counter[data-built='live'] .post {
+.counter[data-built='live'] .box {
   display: none;
 }
-.counter:not([data-built='live'])[data-writing='true'] .post {
-  translate: calc(-50% - 170px) 0;
+.counter > .canvas {
+  z-index: 3;
+  pointer-events: none;
 }
-.counter:not([data-built='live'])[data-writing='true'] .parts {
-  translate: -170px 0;
+/* Behind the card, unless the card is in the air. */
+.counter:not([data-card='going']) > .canvas {
+  z-index: 0;
 }
 
-.parts {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.parts:not([data-live='true']) {
+/* ── The card ── */
+.desk {
   position: absolute;
-  bottom: clamp(92px, 13svh, 128px);
-  left: calc(50% - var(--w) * 0.49);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: calc(var(--w) * 0.52);
-  padding-bottom: clamp(8px, 1.6svh, 16px);
+  z-index: 1;
+  bottom: clamp(70px, 10.5svh, 100px);
+  left: clamp(20px, 5vw, 84px);
+  width: min(600px, 50vw);
 }
-.parts label {
+@media (max-width: 1100px) {
+  .desk {
+    width: min(560px, 66vw);
+  }
+}
+.card {
   position: relative;
   display: grid;
-  justify-items: center;
-  align-content: end;
-  cursor: pointer;
-}
-.parts[data-live='true'] label {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-.parts input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  z-index: 1;
-  cursor: pointer;
-}
-.art {
-  width: 78%;
-  transition:
-    translate 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
-    rotate 0.25s;
-}
-.art svg {
-  display: block;
-  overflow: visible;
-}
-.parts[data-live='true'] .art {
-  display: none;
-}
-.parts label:hover .art,
-.parts label[data-on='true'] .art {
-  translate: 0 -10px;
-  rotate: -6deg;
-}
-.partName {
-  margin-top: 6px;
-  padding: 3px 9px;
-  border: 1.5px solid transparent;
-  border-radius: 99px;
-  color: #191a2e;
-  font-size: clamp(11px, 1vw, 14.5px);
-  font-weight: 700;
-  line-height: 1.15;
-  text-align: center;
-}
-.parts label:hover .partName {
-  border-color: #191a2e;
+  grid-template-columns: 1.62fr 1fr;
+  height: clamp(288px, 41svh, 392px);
+  border: 2px solid #191a2e;
+  border-radius: 4px;
   background: #fffaf1;
+  color: #191a2e;
+  box-shadow: 13px 16px 0 rgb(25 26 46 / 18%);
+  rotate: -2deg;
+  transition: rotate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.parts label[data-on='true'] .partName {
-  border-color: #191a2e;
-  background: #ffd23f;
+/* Straight, once someone writes on it. */
+.card:focus-within {
+  rotate: 0deg;
 }
-.parts input:focus-visible ~ .partName {
+.counter[data-card='going'][data-built='live'] .card {
+  visibility: hidden;
+}
+/* Drawn flat, it goes to the drawn box by itself. */
+.counter[data-card='going']:not([data-built='live']) .card {
+  animation: posted 0.5s cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
+}
+@keyframes posted {
+  to {
+    translate: 46vw -14svh;
+    scale: 0.16;
+    opacity: 0;
+  }
+}
+.write {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 18px 0 14px;
+  padding: 0 22px;
+  border-right: 1.5px solid #191a2e;
+}
+.write p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 30px;
+}
+.write textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  outline: 0;
+  /* The ruled lines go with the words. */
+  background: repeating-linear-gradient(
+      transparent 0 28.5px,
+      rgb(25 26 46 / 24%) 28.5px 30px
+    )
+    local;
+  color: #191a2e;
+  font:
+    500 17px/30px var(--font-geist),
+    system-ui;
+  resize: none;
+}
+.write textarea::placeholder,
+.address input::placeholder {
+  color: #63647c;
+  opacity: 1;
+}
+.write .hint {
+  padding-top: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.address {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 18px 16px;
+}
+.code {
+  display: flex;
+  gap: 3px;
+}
+.code i {
+  width: 15px;
+  height: 21px;
+  border: 1.5px solid #e8404e;
+}
+.code i:nth-child(4) {
+  margin-left: 6px;
+}
+.stamp {
+  position: relative;
+  width: clamp(62px, 10svh, 92px);
+  aspect-ratio: 1;
+  margin-top: 12px;
+  border: 1.5px dashed rgb(25 26 46 / 40%);
+}
+.stamp i {
+  position: absolute;
+  inset: -3px;
+}
+.address label {
+  display: grid;
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.address input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px solid #191a2e;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: #191a2e;
+  font:
+    500 17px var(--font-geist),
+    system-ui;
+}
+.address input:focus-visible,
+.write textarea:focus-visible {
+  outline: 3px solid #3d53d6;
+  outline-offset: 4px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.actions [data-loud] {
+  background: #3d53d6;
+  color: #fffaf1;
+  white-space: nowrap;
+}
+.actions svg {
+  width: 17px;
+  margin-left: 6px;
+}
+.copy {
+  min-width: 52px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.copy:focus-visible,
+.direct a:focus-visible {
   outline: 3px solid #3d53d6;
   outline-offset: 2px;
 }
-.parts label > :global([lang='ja']) {
-  position: absolute;
-  right: -4px;
-  top: 34%;
-  scale: 0.62;
-  pointer-events: none;
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 520px;
+  padding: 24px 28px 26px 24px;
+  border: 2px solid #191a2e;
+  border-radius: 5px;
+  outline: 0;
+  background: #fffaf1;
+  color: #191a2e;
+  box-shadow: 11px 13px 0 rgb(25 26 46 / 18%);
+  animation: laid 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes laid {
+  from {
+    scale: 0.86;
+    opacity: 0;
+  }
+}
+.note > i {
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+.note h3 {
+  margin: 0 0 8px;
+  font:
+    800 25px/1.1 var(--font-syne),
+    system-ui;
+  letter-spacing: -0.03em;
+}
+.note p {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.5;
 }
 
 /* Everybody who came for one thing. */
 .direct {
   position: absolute;
-  right: 0;
-  bottom: clamp(18px, 3.4svh, 34px);
-  left: 0;
+  z-index: 1;
+  bottom: clamp(12px, 2.4svh, 26px);
+  left: clamp(20px, 5vw, 84px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0 clamp(14px, 2vw, 28px);
+  gap: 0 clamp(14px, 1.8vw, 26px);
   margin: 0;
-  padding: 0 clamp(18px, 5vw, 84px);
   font-size: 15px;
 }
 .direct a {
@@ -194,182 +322,13 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.direct a:focus-visible,
-.slip :is(button, textarea, input):focus-visible {
-  outline: 3px solid #3d53d6;
-  outline-offset: 2px;
-}
-
-/* On a phone the slip needs the room the words and the sun have. */
-@media (max-width: 760px) {
-  .night:has(.slip) .title {
-    visibility: hidden;
-  }
-}
-
-/* ── The slip ── */
-.slip {
-  position: absolute;
-  z-index: 6;
-  top: 50%;
-  right: clamp(18px, 7vw, 150px);
-  width: 350px;
-  max-height: calc(100svh - 130px);
-  overflow-y: auto;
-  border: 2px solid #191a2e;
-  border-radius: 4px;
-  background: #fffaf1;
-  color: #191a2e;
-  box-shadow: 13px 15px 0 rgb(25 26 46 / 20%);
-  translate: 0 -46%;
-  rotate: 1.6deg;
-  animation: printed 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-/* Straight, once someone writes on it. */
-.slip:focus-within {
-  rotate: 0deg;
-}
-@keyframes printed {
-  from {
-    clip-path: inset(0 0 100% 0);
-    translate: 0 -38%;
-  }
-  to {
-    clip-path: inset(0 -40px -40px 0);
-  }
-}
-.slip header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 44px;
-  padding-left: 18px;
-  border-bottom: 2px solid #191a2e;
-  background: #ff6a2b;
-  font:
-    500 13px var(--font-geist-mono),
-    monospace;
-}
-.slip header button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 42px;
-}
-.slip header svg {
-  width: 18px;
-}
-.slip h3 {
-  margin: 16px 18px 0;
-  font:
-    800 25px/1.1 var(--font-syne),
-    system-ui;
-  letter-spacing: -0.03em;
-}
-.slip p {
-  margin: 0;
-  padding: 0 18px;
-}
-.first {
-  margin-top: 8px !important;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.slip label {
-  display: grid;
-  gap: 5px;
-  margin: 13px 18px 0;
-  font-size: 13.5px;
-  font-weight: 700;
-}
-.slip label > span {
-  display: flex;
-  justify-content: space-between;
-}
-.slip label em {
-  font-style: normal;
-  font-weight: 500;
-}
-.slip :is(textarea, input) {
-  width: 100%;
-  padding: 9px 11px;
-  border: 1.5px solid #191a2e;
-  border-radius: 5px;
-  background: #fff;
-  color: #191a2e;
-  /* Smaller, and a phone zooms in on it. */
-  font:
-    500 16px/1.45 var(--font-geist),
-    system-ui;
-  resize: none;
-}
-.slip textarea {
-  min-height: 104px;
-}
-.slip ::placeholder {
-  color: #63647c;
-}
-.slip .actions {
-  display: flex;
-  gap: 14px;
-  margin-top: 16px;
-}
-.actions [data-loud] {
-  background: #3d53d6;
-  color: #fffaf1;
-}
-.actions svg {
-  width: 17px;
-  margin-left: 6px;
-}
-.slip .after {
-  min-height: 3em;
-  margin: 13px 0 14px;
-  font-size: 13.5px;
-  line-height: 1.45;
-}
 
 /* ── Morning ── */
 .morning {
   z-index: 1;
   overflow: hidden;
-  /* The one gradient on the page: a sky. */
-  background: linear-gradient(
-      transparent 52%,
-      rgb(255 122 60 / calc(var(--dawn, 0) * 78%)) 100%
-    ),
-    #3d53d6;
+  background: #2c3cae;
   color: #fffaf1;
-}
-.sun {
-  position: absolute;
-  bottom: 27%;
-  left: calc(var(--band) + (100% - var(--band)) * 0.4);
-  width: clamp(190px, 46svh, 460px);
-  translate: -50% calc((1 - var(--dawn, 0)) * 130%);
-  fill: none;
-  stroke: #191a2e;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-.sun circle {
-  fill: #ffd23f;
-}
-.rays {
-  fill: #ff6a2b;
-  stroke: none;
-  transform-origin: 0 0;
-  animation: turn 60s linear infinite;
-}
-.eyes {
-  fill: #191a2e;
-  stroke: none;
-  translate: var(--look-x, 0) var(--look-y, 0);
-}
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
 }
 .field {
   position: absolute;
@@ -391,36 +350,36 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 .field[data-built='live'] .flat {
   display: none;
 }
 .name {
   position: absolute;
-  right: 6%;
-  bottom: 9%;
+  bottom: 4%;
   left: 6%;
   width: 88%;
-  height: 46%;
-  filter: drop-shadow(8px 10px 0 rgb(25 26 46 / 55%));
+  height: 42%;
+  color: #fff6e8;
+  filter: drop-shadow(0 0 1px #191a2e) drop-shadow(0 0 1px #191a2e)
+    drop-shadow(7px 9px 0 rgb(25 26 46 / 45%));
 }
-.flat > svg:last-child {
+.heap {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: clamp(60px, 14svh, 130px);
+  bottom: 1.5%;
+  left: 0.5%;
+  width: clamp(96px, 13vw, 200px);
 }
-.solvedFlat {
-  position: absolute;
-  bottom: 7%;
-  left: 71%;
-  width: clamp(80px, 9vw, 130px);
+.heap + .heap {
+  right: 0.5%;
+  left: auto;
+  scale: -1 1;
 }
 /* The stickers stay on the letters. */
 .field > ul:not(.taken) {
-  inset: auto 7% 11%;
-  height: 42%;
+  inset: auto 9% 5%;
+  height: 36%;
   pointer-events: none;
   opacity: clamp(0, (var(--dawn, 0) - 0.9) * 10, 1);
 }
@@ -428,45 +387,6 @@
   pointer-events: auto;
 }
 
-.tag,
-.taken li {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-}
-.tag {
-  z-index: 3;
-}
-.tag button {
-  position: absolute;
-  bottom: 0;
-  left: -26px;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-}
-.tag button > * {
-  scale: 0.68;
-}
-.tag p {
-  position: absolute;
-  bottom: 60px;
-  left: -115px;
-  width: 230px;
-  margin: 0;
-  padding: 11px 14px;
-  border: 2px solid #191a2e;
-  border-radius: 5px;
-  background: #fffaf1;
-  color: #191a2e;
-  box-shadow: 5px 6px 0 #191a2e;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-}
 .taken {
   position: absolute;
   inset: 0;
@@ -476,27 +396,30 @@
   list-style: none;
   pointer-events: none;
 }
+.taken li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
 .taken a {
   position: absolute;
   display: flex;
   align-items: center;
-  min-height: 44px;
   width: max-content;
-  max-width: 170px;
+  max-width: 150px;
+  min-height: 44px;
+  padding: 0 10px;
   translate: -50% -50%;
-  pointer-events: auto;
-}
-.taken a {
+  border-radius: 99px;
+  background: linear-gradient(#fffaf1, #fffaf1) center / 100% 28px no-repeat;
   color: #191a2e;
   font-size: 13px;
   font-weight: 700;
+  pointer-events: auto;
 }
-.taken a {
-  padding: 0 10px;
-  background: linear-gradient(#fffaf1, #fffaf1) center / 100% 28px no-repeat;
-  border-radius: 99px;
-}
-.morning:not([data-awake='true']) :is(.tag, .taken) {
+.morning:not([data-awake='true']) .taken {
   visibility: hidden;
 }
 
@@ -531,8 +454,7 @@
   text-underline-offset: 5px;
 }
 .foot :is(a, button):focus-visible,
-.taken a:focus-visible,
-.tag button:focus-visible {
+.taken a:focus-visible {
   outline: 3px solid #ffd23f;
   outline-offset: 2px;
 }
@@ -557,55 +479,77 @@
   .night .title {
     padding-top: 140px;
   }
-  .counter {
-    --w: 94%;
+  .box {
+    right: 6%;
+    bottom: 300px;
+    height: 330px;
   }
-  .post {
-    bottom: 178px;
+  .desk {
+    bottom: 104px;
+    left: 14px;
+    width: calc(100% - 28px);
   }
-  .parts:not([data-live='true']) {
-    bottom: 178px;
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    height: auto;
+    rotate: -1deg;
   }
-  .counter:not([data-built='live'])[data-writing='true'] .post {
-    translate: -50% 0;
+  .write {
+    height: 188px;
+    margin: 12px 14px 0;
+    padding: 0;
+    border: 0;
   }
-  .counter:not([data-built='live'])[data-writing='true'] .parts {
-    translate: none;
+  .address {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 0 14px;
+    margin: 6px 14px 0;
+    padding: 8px 0 14px;
+    border-top: 1.5px solid #191a2e;
+  }
+  .code {
+    display: none;
+  }
+  .stamp {
+    width: 56px;
+    margin-top: 2px;
+  }
+  .address label {
+    margin-top: 0;
+  }
+  .address label > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .address input {
+    min-height: 46px;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin-top: 12px;
   }
   .direct {
-    bottom: 14px;
+    bottom: 6px;
+    left: 0;
+    justify-content: center;
+    width: 100%;
+    padding: 0 12px;
     gap: 0 18px;
     font-size: 14px;
   }
-  .partName {
-    padding: 2px 5px;
+  .note {
+    gap: 16px;
+    padding: 20px 18px;
   }
-  .slip {
-    top: auto;
-    right: 8px;
-    bottom: 8px;
-    left: 8px;
-    width: auto;
-    max-height: 66svh;
-    translate: none;
-    rotate: none;
-    animation-name: raised;
-  }
-  @keyframes raised {
-    from {
-      translate: 0 110%;
-    }
-  }
-  .slip textarea {
-    min-height: 82px;
+  .note > i {
+    width: 58px;
+    height: 58px;
   }
   .field {
     bottom: 112px;
-  }
-  .sun {
-    bottom: 44%;
-    left: 64%;
-    width: 62vw;
   }
   .foot {
     flex-flow: row wrap;
@@ -623,12 +567,40 @@
     justify-content: space-between;
   }
   .name {
-    height: 30%;
-    bottom: 16%;
+    bottom: 6%;
+    height: 26%;
+  }
+  .field > ul:not(.taken) {
+    inset: auto 11% 8%;
+    height: 46%;
+  }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .box,
+  .counter > .canvas {
+    display: none;
+  }
+  .night .title {
+    padding-top: 126px;
+  }
+  .desk {
+    bottom: 92px;
+  }
+  .write {
+    height: 118px;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .foot {
+    font-size: 12.5px;
+  }
+  .foot p {
+    gap: 9px;
   }
 }
 
-/* ── Nothing plays: the counter, then the morning, one after the other ── */
+/* ── Nothing plays: the card, then the morning, one after the other ── */
 @media (prefers-reduced-motion: reduce) {
   .ending {
     margin-top: -24px;
@@ -646,45 +618,8 @@
     inset: auto;
     min-height: 100svh;
   }
-  .night {
-    padding: 24px 0 40px var(--band);
-  }
-  .night .title {
-    margin-left: 0;
-  }
-  .counter {
-    position: relative;
-    inset: auto;
-    min-height: 460px;
-  }
-  .slip {
-    position: relative;
-    inset: auto;
-    max-height: none;
-    margin: 24px auto;
-    translate: none;
-    rotate: none;
+  .note {
     animation: none;
-  }
-  .counter:not([data-built='live'])[data-writing='true'] .post {
-    translate: -50% 0;
-  }
-  .counter:not([data-built='live'])[data-writing='true'] .parts {
-    translate: none;
-  }
-  .rays {
-    animation: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
-  .counter {
-    min-height: 560px;
-  }
-  .night {
-    padding-top: 130px;
-  }
-  .night .title {
-    padding-top: 24px;
   }
 }
 @media (scripting: none) {
@@ -692,17 +627,5 @@
   .morning {
     position: relative;
     min-height: 100svh;
-  }
-  .counter {
-    position: relative;
-    min-height: 460px;
-  }
-}
-@media (max-width: 359px) {
-  .foot {
-    font-size: 12.5px;
-  }
-  .foot p {
-    gap: 9px;
   }
 }
