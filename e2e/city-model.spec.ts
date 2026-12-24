@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-import { buildCity } from '../features/landing-page/city/model/city-map'
+import {
+  buildCity,
+  islandSize,
+} from '../features/landing-page/city/model/city-map'
 import {
   createTraffic,
   createWalkers,
@@ -47,6 +50,36 @@ for (const [name, stacked] of [
     )
     expect(kit.plots.length).toBeGreaterThan(300)
     expect(clashes).toEqual([])
+  })
+
+  test(`${name} city: no bridge deck runs into the island`, () => {
+    const kit = new ModelKit()
+    const plan = { stacked, light: stacked }
+    buildCity(kit, prints, plan)
+    const [rx, rz] = islandSize(plan)
+    const inside = kit.plots
+      .filter((p) => p.kind === 'bridge')
+      .flatMap((p) =>
+        [p.x0, p.x1].flatMap((x) =>
+          [p.z0, p.z1].filter((z) => (x / rx) ** 2 + (z / rz) ** 2 < 0.999),
+        ),
+      )
+    expect(inside).toEqual([])
+  })
+
+  test(`${name} city: nothing blocks a footbridge`, () => {
+    const kit = new ModelKit()
+    buildCity(kit, prints, { stacked, light: stacked })
+    const foot = kit.plots.filter((p) => p.kind === 'bridge' && p.x1 - p.x0 < 6)
+    expect(foot).toHaveLength(2)
+    // The landing, and on to the buildings across the quay road.
+    const blocked = foot.flatMap((b) => {
+      const [z0, z1] = b.z0 > 0 ? [b.z1, b.z1 + 22] : [b.z0 - 4, b.z0]
+      return kit.plots.filter(
+        (p) => p !== b && p.x0 < b.x1 && p.x1 > b.x0 && p.z0 < z1 && p.z1 > z0,
+      )
+    })
+    expect(blocked.map((p) => `${p.kind} at ${p.x0}, ${p.z0}`)).toEqual([])
   })
 
   test(`${name} city: cars keep clear of each other and of people`, () => {

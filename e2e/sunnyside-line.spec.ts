@@ -129,3 +129,54 @@ for (const [width, height] of [
     ).toBeLessThanOrEqual(0)
   })
 }
+
+test('a place opens from the keyboard and gives focus back', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const crossing = page.getByRole('button', {
+    name: 'Look closer at The Crossing',
+  })
+  await crossing.focus()
+  await page.keyboard.press('Enter')
+  const back = page.getByRole('button', { name: 'Back to the city' })
+  await expect(back).toBeFocused()
+  await expect(
+    page.getByRole('heading', { name: 'The Crossing' }),
+  ).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(back).toHaveCount(0)
+  await expect(crossing).toBeFocused()
+})
+
+test('a phone picks a place from the list', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  })
+  const page = await context.newPage()
+  await page.goto('/')
+  await page.locator('#home summary', { hasText: 'Places' }).tap()
+  await page
+    .locator('#home li')
+    .getByRole('button', { name: 'The Crossing' })
+    .tap()
+  await expect(
+    page.getByRole('button', { name: 'Back to the city' }),
+  ).toBeVisible()
+  await context.close()
+})
+
+test('hide leaves only the header and the way back', async ({ page }) => {
+  await page.goto('/')
+  const hide = page.getByRole('button', { name: 'Hide', exact: true })
+  await hide.click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeHidden()
+  await expect(page.getByRole('group', { name: 'Time of day' })).toBeHidden()
+  await expect(
+    page.getByRole('navigation', { name: 'Page chapters' }),
+  ).toBeHidden()
+  await page.getByRole('button', { name: 'Show', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})

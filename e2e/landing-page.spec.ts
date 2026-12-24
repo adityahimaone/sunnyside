@@ -42,15 +42,7 @@ test('the scenes are in story order', async ({ page }) => {
       (s) => s.id,
     ),
   )
-  expect(ids).toEqual([
-    'home',
-    'about',
-    'showcase',
-    'work',
-    'skills',
-    'contact',
-    'outro',
-  ])
+  expect(ids).toEqual(['home', 'about', 'work', 'skills', 'contact', 'outro'])
 })
 
 for (const motion of ['no-preference', 'reduce'] as const) {
@@ -62,7 +54,7 @@ for (const motion of ['no-preference', 'reduce'] as const) {
     })
     page.on('pageerror', (e) => errors.push(String(e)))
     await open(page)
-    for (const id of ['about', 'showcase', 'work', 'skills', 'contact'])
+    for (const id of ['about', 'work', 'skills', 'contact'])
       await visit(page, id, 0.5)
     const real = errors.filter(
       (e) => !/Failed to load resource|MIME type|net::ERR_/.test(e),
@@ -75,7 +67,6 @@ test('there is only ever one sun', async ({ page }) => {
   await open(page)
   for (const [id, share] of [
     ['about', 0.3],
-    ['showcase', 0.5],
     ['work', 0.6],
     ['skills', 0.5],
     ['contact', 0],
@@ -175,7 +166,7 @@ for (const width of [320, 390, 820, 1440]) {
   test(`no scene overflows sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await open(page)
-    for (const id of ['about', 'showcase', 'work', 'skills', 'contact']) {
+    for (const id of ['about', 'work', 'skills', 'contact']) {
       await visit(page, id, 0.5)
       const extra = await page.evaluate(
         () =>

@@ -137,7 +137,8 @@
 
 @media (min-width: 860px) {
   .island {
-    width: min(95vw, 43.5rem);
+    /* The brand and the actions, plus the room each chapter link takes. */
+    width: min(95vw, calc(12.25rem + var(--links, 5) * 6.25rem));
   }
 }
 

@@ -26,6 +26,8 @@ Agreed on 2026-12-23 ([ADR 0010](./adr/0010-hero-only-city-as-a-scale-model.md))
 - **Keys**: The cobalt panel beside the Name Obi that sets Day, Sunset or Night and pauses the city. _Avoid_: toolbar.
 - **Look Test**: One finished street corner, approved before the rest of the city is built.
 
+- **Spot**: One of eight places in Hinata the camera can fly to, pressed where it stands, with an outline on hover or focus. Built 2026-12-24. _Avoid_: hotspot, pin, landmark.
+
 ## Interactive Stage & Chapter Terms
 
 - **Backdrop Wordmark**: The single-stroke SVG marker script (`"himaone"`) rendered behind the hero stage (`HeroCity`). Draws in during the `writing` phase (`0–1.0s`), parts horizontally during `dropping`/`compact`, and settles behind the 3D miniature.

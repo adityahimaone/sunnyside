@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react'
 
 import { WORK_PROJECTS } from '@/data/projects'
 
-import { STOPS } from '../journey/stops'
+import { HIDDEN, STOPS } from '../journey/stops'
 import { goTo } from '../hero/go-to'
 import styles from '../hero/hero.module.css'
 import { Pattern } from '../obi/parts'
@@ -61,43 +61,45 @@ export function DeparturesBoard({ systems }: { systems: number }) {
         </span>
       </div>
       <ol className={styles.boardRows}>
-        {STOPS.slice(1).map((stop, row) => (
-          <li key={stop.id}>
-            <a
-              href={`#${stop.id}`}
-              className={styles.boardRow}
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) return
-                event.preventDefault()
-                goTo(stop.id, reduced)
-              }}
-            >
-              <BoardTag id={stop.id} />
-              <span className={styles.srOnly}>{stop.name}. </span>
-              <span className={styles.flaps} aria-hidden>
-                {stop.name
-                  .toUpperCase()
-                  .padEnd(CELLS)
-                  .split('')
-                  .map((letter, i) => (
-                    <span
-                      key={i}
-                      className={styles.flap}
-                      style={{ '--i': row * 4 + i } as CSSProperties}
-                    >
-                      <span>{letter}</span>
-                    </span>
-                  ))}
-              </span>
-              <span className={styles.boardNote}>
-                {note(stop.id, stop.note)}
-              </span>
-              <span className={styles.boardStatus} data-status={stop.status}>
-                {stop.status}
-              </span>
-            </a>
-          </li>
-        ))}
+        {STOPS.slice(1)
+          .filter((stop) => !HIDDEN.includes(stop.id))
+          .map((stop, row) => (
+            <li key={stop.id}>
+              <a
+                href={`#${stop.id}`}
+                className={styles.boardRow}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey) return
+                  event.preventDefault()
+                  goTo(stop.id, reduced)
+                }}
+              >
+                <BoardTag id={stop.id} />
+                <span className={styles.srOnly}>{stop.name}. </span>
+                <span className={styles.flaps} aria-hidden>
+                  {stop.name
+                    .toUpperCase()
+                    .padEnd(CELLS)
+                    .split('')
+                    .map((letter, i) => (
+                      <span
+                        key={i}
+                        className={styles.flap}
+                        style={{ '--i': row * 4 + i } as CSSProperties}
+                      >
+                        <span>{letter}</span>
+                      </span>
+                    ))}
+                </span>
+                <span className={styles.boardNote}>
+                  {note(stop.id, stop.note)}
+                </span>
+                <span className={styles.boardStatus} data-status={stop.status}>
+                  {stop.status}
+                </span>
+              </a>
+            </li>
+          ))}
       </ol>
       <p className={styles.boardFoot}>
         Keep scrolling, or pick a stop and ride straight to it.

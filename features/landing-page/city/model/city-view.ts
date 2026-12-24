@@ -10,6 +10,7 @@ import { ModelKit, paint, paving } from './model-kit'
 import { TOWN } from './paper-town'
 import { keiCar, lampPost, tree } from './parts'
 import { printCity, PrintSheet } from './print-sheet'
+import { type SpotId, SPOTS, spotViews } from './spots'
 import { createDaylight, createPace } from './stage'
 import { createNoise, createSurface } from './surface'
 import { bakeGlow, bakeShade, type Bounds } from './volumes'
@@ -17,12 +18,24 @@ import { bakeGlow, bakeShade, type Bounds } from './volumes'
 export type CityShot = 'city' | 'wall'
 /** Where the wall's board lands on the screen, in CSS pixels. */
 export type BoardFrame = { x: number; y: number; width: number }
+/** A place's outline on the screen: SVG points in CSS pixels, and its box. */
+export type SpotMark = {
+  id: SpotId
+  points: string
+  box: readonly [number, number, number, number]
+}
 export type City = {
   /** 0 is the whole city in late-morning sun, 1 the Station Wall at dusk. */
   setRide: (progress: number) => void
   /** 0 day, 1 sunset, 2 night. `null` gives the hour back to the scroll. */
   setHour: (hour: number | null) => void
   setShot: (shot: CityShot) => void
+  /** A step closer (1) or further (-1), within a small range. */
+  zoom: (step: number) => void
+  /** A step higher (1) or lower (-1), down to the front railway. */
+  tilt: (step: number) => void
+  /** Fly to a place, or `null` to come back to the whole city. */
+  visit: (spot: SpotId | null) => void
   /** Stand the town up out of the clouds, over this many seconds. */
   open: (seconds: number) => void
   /** Hold the trains. The camera still answers the scroll. */
@@ -37,6 +50,23 @@ const FOV = 30
 /** The air over the city, and the finer air around the Station Wall. */
 const CITY: Bounds = { min: [-300, -4, -270], size: [600, 96, 480] }
 const NEAR: Bounds = { min: [-34, -1, -96], size: [70, 24, 54] }
+
+type Dot = readonly [number, number, ...number[]]
+/** The outline round a set of points: the monotone chain. */
+function hull(points: readonly Dot[]): Dot[] {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const turn = (o: Dot, a: Dot, b: Dot) =>
+    (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+  const half = (list: Dot[]) => {
+    const out: Dot[] = []
+    for (const p of list) {
+      while (out.length > 1 && turn(out.at(-2)!, out.at(-1)!, p) <= 0) out.pop()
+      out.push(p)
+    }
+    return out.slice(0, -1)
+  }
+  return [...half(sorted), ...half(sorted.reverse())]
+}
 
 const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10)
 
@@ -58,6 +88,8 @@ export function mountCity(
     ready: () => void
     lost?: () => void
     board?: (frame: BoardFrame) => void
+    /** `null` while there is nothing to press. */
+    spots?: (marks: SpotMark[] | null) => void
   },
 ): City | null {
   let renderer: THREE.WebGLRenderer
@@ -205,9 +237,13 @@ export function mountCity(
   let along = start.shot === 'wall' ? 1 : 0
   let alongTo = along
   let dragX = 0
-  let dragY = 0
+  /** -1 low behind the front railway, 0 the opening view, 1 high. */
+  let dragT = 0
+  /** -1 pulled back, 1 closer. */
+  let dragZ = 0
   let lookX = 0
-  let lookY = 0
+  let lookT = 0
+  let lookZ = 0
   let clock = 0
   let last = 0
   let raf = 0
@@ -222,6 +258,62 @@ export function mountCity(
   let rise = start.folded && !start.reduced ? 0 : 1
   let riseFor = 0
   let lagging = 0
+
+  /* ── A place being visited ── */
+  const views = spotViews(stacked)
+  const spotEye = new THREE.Vector3()
+  const spotAim = new THREE.Vector3()
+  let zoom = 0
+  let zoomTo = 0
+  let visiting: SpotId | null = null
+  let said = ''
+  const marked = new THREE.Vector3()
+  const report = () => {
+    if (!on.spots) return
+    const open =
+      ready && rise === 1 && !visiting && zoom === 0 && alongTo < 0.02
+    camera.updateMatrixWorld()
+    const marks = open
+      ? SPOTS.flatMap(({ id }) => {
+          const on = views[id].shape.map((p) => {
+            marked.fromArray(p).project(camera)
+            return [
+              Math.round(((marked.x + 1) / 2) * host.clientWidth),
+              Math.round(((1 - marked.y) / 2) * host.clientHeight),
+              marked.z,
+            ] as const
+          })
+          if (on.some(([, , z]) => z > 1)) return []
+          const ring = hull(on)
+          const xs = ring.map((p) => p[0])
+          const ys = ring.map((p) => p[1])
+          const [x0, y0] = [Math.min(...xs), Math.min(...ys)]
+          const [x1, y1] = [Math.max(...xs), Math.max(...ys)]
+          if (x1 < 0 || y1 < 0 || x0 > host.clientWidth) return []
+          if (y0 > host.clientHeight) return []
+          const box = [x0, y0, x1 - x0, y1 - y0] as const
+          return [
+            { id, box, points: ring.map((p) => `${p[0]},${p[1]}`).join(' ') },
+          ]
+        })
+      : null
+    const next = JSON.stringify(marks)
+    if (next === said) return
+    said = next
+    on.spots(marks)
+  }
+  /* Low and back, behind the Loop's near side: its trains cross the front of
+     the picture with the whole town behind them. */
+  const railEye = new THREE.Vector3(
+    ...(stacked ? [-12, 62, 348] : [-26, 34, 236]),
+  )
+  const railAim = new THREE.Vector3(0, stacked ? 4 : -5, 0)
+  const aimAt = (id: SpotId) => {
+    const v = views[id]
+    spotAim.fromArray(v.at)
+    if (v.eye) spotEye.fromArray(v.eye)
+    else spotEye.copy(shot(v.at, v.az!, v.el!, v.w!, v.h!)[0])
+  }
 
   const eye = new THREE.CatmullRomCurve3()
   const aim = new THREE.CatmullRomCurve3()
@@ -298,6 +390,7 @@ export function mountCity(
     renderer.getDrawingBufferSize(size)
     lens.setSize(size.x, size.y)
     plot()
+    if (visiting) aimAt(visiting)
     if (ready) wake()
   }
   const pace = createPace(
@@ -324,11 +417,24 @@ export function mountCity(
     const e = ease(along)
     eye.getPoint(e, camera.position)
     aim.getPoint(e, target)
+    if (lookT < 0) {
+      camera.position.lerp(railEye, -lookT * (1 - e))
+      target.lerp(railAim, -lookT * (1 - e))
+    }
+    if (zoom > 0) {
+      const z = ease(zoom)
+      camera.position.lerp(spotEye, z)
+      target.lerp(spotAim, z)
+    }
     offset.copy(camera.position).sub(target)
     const range = offset.length()
     turn.setFromVector3(offset)
     turn.theta += lookX * RAD
-    turn.phi = Math.max(0.35, Math.min(1.53, turn.phi - lookY * RAD))
+    turn.phi = Math.max(
+      0.35,
+      Math.min(1.53, turn.phi - Math.max(0, lookT) * 16 * RAD),
+    )
+    turn.radius *= 1 - lookZ * (lookZ > 0 ? 0.2 : 0.14)
     camera.position.setFromSpherical(turn).add(target)
     // One crane shot: it starts in the clouds and comes down, so the clouds go
     // up the screen and the town comes up after them.
@@ -376,6 +482,7 @@ export function mountCity(
     if (start.reduced) {
       dusk = duskTo
       along = alongTo
+      zoom = zoomTo
     } else {
       if (!paused) clock += dt
       if (riseFor && rise < 1) rise = Math.min(1, rise + dt / riseFor)
@@ -392,9 +499,11 @@ export function mountCity(
         Math.abs(alongTo - along) < 0.0004
           ? alongTo
           : along + Math.max(-dt * 0.8, Math.min(dt * 0.8, pull))
+      zoom = near01(zoom, zoomTo, dt / 1.3)
     }
     lookX += (dragX - lookX) * Math.min(1, dt * 7)
-    lookY += (dragY - lookY) * Math.min(1, dt * 7)
+    lookT += (dragT - lookT) * Math.min(1, dt * 7)
+    lookZ += (dragZ - lookZ) * Math.min(1, dt * 7)
     daylight.set(dusk)
     frame()
     if (view) {
@@ -404,6 +513,7 @@ export function mountCity(
       camera.fov = view[2]
       camera.updateProjectionMatrix()
     }
+    report()
     movers.set(clock, Boolean(closeUp))
     people.set(clock, Boolean(closeUp))
     birds.set(clock)
@@ -420,8 +530,10 @@ export function mountCity(
       folded ||
       ((start.reduced || paused) &&
         rise === 1 &&
-        Math.abs(dragX - lookX) + Math.abs(dragY - lookY) < 0.01 &&
+        Math.abs(dragX - lookX) < 0.01 &&
+        Math.abs(dragT - lookT) + Math.abs(dragZ - lookZ) < 0.002 &&
         along === alongTo &&
+        zoom === zoomTo &&
         dusk === duskTo)
     if (!still) wake()
   }
@@ -430,7 +542,24 @@ export function mountCity(
       raf = requestAnimationFrame(tick)
   }
 
-  /* ── Look around, a little ── */
+  /* ── Look around ── */
+  // Narrow on purpose: from further round, the town behind the name is bare.
+  const swing = (degrees: number) => Math.max(-24, Math.min(24, degrees))
+  const within = (v: number) => Math.max(-1, Math.min(1, v))
+  let wasLow = false
+  const nudge = () => {
+    // Right down at the railway there should be a train to see.
+    const low = dragT <= -0.5
+    if (low && !wasLow) movers.local(clock, start.reduced || paused)
+    wasLow = low
+    if (start.reduced) {
+      lookT = dragT
+      lookZ = dragZ
+    }
+    wake()
+  }
+  /** The picture and the outlines laid over it. */
+  const scenery = host.parentElement ?? host
   let held: [number, number, number, number] | null = null
   const canvas = renderer.domElement
   // A finger moving up or down still scrolls the page.
@@ -442,21 +571,27 @@ export function mountCity(
   }
   canvas.addEventListener('webglcontextlost', onLost)
   const onDown = (e: PointerEvent) => {
-    if (alongTo > 0.3) return
-    held = [e.clientX, e.clientY, dragX, dragY]
-    canvas.setPointerCapture(e.pointerId)
+    const on = e.target as Element
+    if (alongTo > 0.3 || (on !== canvas && !on.closest('[data-spot]'))) return
+    held = [e.clientX, e.clientY, dragX, dragT]
   }
   const onMove = (e: PointerEvent) => {
     if (!held) return
-    dragX = Math.max(-22, Math.min(22, held[2] - (e.clientX - held[0]) * 0.06))
-    dragY = Math.max(-6, Math.min(24, held[3] + (e.clientY - held[1]) * 0.06))
-    wake()
+    const [mx, my] = [e.clientX - held[0], e.clientY - held[1]]
+    // A press that never travels is a click, and stays with what was pressed.
+    if (!canvas.hasPointerCapture(e.pointerId)) {
+      if (Math.hypot(mx, my) < 6) return
+      canvas.setPointerCapture(e.pointerId)
+    }
+    dragX = swing(held[2] - mx * 0.08)
+    dragT = within(held[3] + my / 240)
+    nudge()
   }
   const onUp = () => (held = null)
-  canvas.addEventListener('pointerdown', onDown)
-  canvas.addEventListener('pointermove', onMove)
-  canvas.addEventListener('pointerup', onUp)
-  canvas.addEventListener('pointercancel', onUp)
+  scenery.addEventListener('pointerdown', onDown as EventListener)
+  scenery.addEventListener('pointermove', onMove as EventListener)
+  scenery.addEventListener('pointerup', onUp as EventListener)
+  scenery.addEventListener('pointercancel', onUp as EventListener)
   const observer = new ResizeObserver(resize)
   observer.observe(host)
   const onVisible = () => {
@@ -493,7 +628,7 @@ export function mountCity(
         jump: (at: number, t: number) => {
           along = alongTo = at
           dusk = duskTo = t
-          dragX = dragY = lookX = lookY = 0
+          dragX = dragT = dragZ = lookX = lookT = lookZ = 0
           wake()
         },
       },
@@ -507,7 +642,31 @@ export function mountCity(
       const s = Math.max(0, Math.min(1, (t - 0.12) / 0.6))
       scrolled = s * s * (3 - 2 * s)
       duskTo = picked ?? scrolled
-      if (t > 0.02) dragX = dragY = 0
+      if (t > 0.02) {
+        dragX = dragT = dragZ = 0
+        zoomTo = 0
+        visiting = null
+        movers.express(null)
+      }
+      wake()
+    },
+    zoom: (step) => {
+      if (alongTo > 0.3) return
+      dragZ = within(dragZ + step * 0.5)
+      nudge()
+    },
+    tilt: (step) => {
+      if (alongTo > 0.3) return
+      dragT = within(dragT + step * 0.5)
+      nudge()
+    },
+    visit: (spot) => {
+      visiting = spot
+      zoomTo = spot ? 1 : 0
+      dragX = dragT = dragZ = 0
+      if (start.reduced) lookX = lookT = lookZ = 0
+      movers.express(spot === 'fuji' ? clock : null)
+      if (spot) aimAt(spot)
       wake()
     },
     open: (seconds) => {
@@ -532,13 +691,17 @@ export function mountCity(
     },
     setShot: (next) => {
       alongTo = next === 'wall' ? 1 : 0
-      dragX = dragY = 0
+      dragX = dragT = dragZ = 0
       wake()
     },
     dispose: () => {
       gone = true
       cancelAnimationFrame(raf)
       observer.disconnect()
+      scenery.removeEventListener('pointerdown', onDown as EventListener)
+      scenery.removeEventListener('pointermove', onMove as EventListener)
+      scenery.removeEventListener('pointerup', onUp)
+      scenery.removeEventListener('pointercancel', onUp)
       document.removeEventListener('visibilitychange', onVisible)
       for (const mesh of [city, shell, wall]) mesh.geometry.dispose()
       movers.dispose()

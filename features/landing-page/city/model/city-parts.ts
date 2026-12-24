@@ -65,7 +65,14 @@ export function building(
   d: number,
   h: number,
   seed: number,
-  o: { shop?: boolean; style?: FacadeStyle; wall?: string; lit?: number } = {},
+  o: {
+    shop?: boolean
+    style?: FacadeStyle
+    wall?: string
+    lit?: number
+    /** Nothing on the roof but its parapet. */
+    bare?: boolean
+  } = {},
 ) {
   const r = (n: number) => rand(seed * 7.3 + n)
   const style =
@@ -101,7 +108,7 @@ export function building(
       ghost: true,
     })
   }
-  if (w > 7 && d > 7) {
+  if (w > 7 && d > 7 && !o.bare) {
     const [px, pz] = [x + (r(6) - 0.5) * w * 0.4, z - d * (0.06 + r(7) * 0.16)]
     k.crate(w * 0.28, 2.6, d * 0.3, r(10) > 0.91 ? PLANT : HUT, px, tall, pz)
     const units = r(12) > 0.4 ? (h > 20 ? 2 : 1) : 0
@@ -481,21 +488,7 @@ export function giantRow(
           z + deep / 2 + 1.5,
           90,
         )
-    // Feet and back stays: nothing this tall stands on its own.
-    const steel = paint(TOWN.slateHi, 0.5)
-    for (const f of wide > h * 0.4 ? [0.12, 0.88] : [0.5]) {
-      const fx = at + wide * f
-      k.bar(
-        [fx, y + h * 0.62, z - deep / 2],
-        [fx, y, z - h * 0.42],
-        h * 0.012,
-        steel,
-        4,
-      )
-      k.crate(h * 0.07, h * 0.03, h * 0.07, concrete(), fx, y, z - h * 0.42, {
-        ghost: true,
-      })
-    }
+    k.plot('letter', at + wide / 2, z, wide, deep, y, y + h)
     at += wide + gap
   }
   return width

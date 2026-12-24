@@ -291,7 +291,7 @@
 }
 
 /* No room beside the band: the keys sit on top of it. */
-@media (max-width: 1199px) {
+@media (max-width: 1359px) {
   .sill {
     flex-direction: column-reverse;
     align-items: center;
@@ -300,6 +300,234 @@
   .keys {
     align-self: flex-end;
   }
+}
+
+/* ── Places ─────────────────────────────────────────────────────────────── */
+
+/* The place itself is the button: only its outline takes the pointer. */
+.spot {
+  position: absolute;
+  z-index: 1;
+  padding: 0;
+  pointer-events: none;
+}
+
+.spot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spot polygon {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  cursor: pointer;
+  pointer-events: all;
+  transition:
+    stroke 0.15s ease,
+    fill 0.15s ease;
+}
+
+.spot:hover polygon,
+.spot:focus-visible polygon {
+  fill: rgb(255 210 63 / 0.14);
+  stroke: var(--butter);
+  filter: drop-shadow(0 0 2px var(--ink)) drop-shadow(0 0 1px var(--ink));
+}
+
+.hero .spot:focus-visible {
+  outline: none;
+}
+
+.places {
+  position: absolute;
+  /* Its open list lies over the keys on a short screen. */
+  z-index: 4;
+  top: 4.6rem;
+  left: clamp(0.8rem, 2vw, 1.4rem);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.places summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  width: max-content;
+  padding: 0 0.9rem 0 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-hi);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.places summary::-webkit-details-marker {
+  display: none;
+}
+
+.places ul {
+  max-height: calc(100svh - 10rem);
+  margin: 0.6rem 0 0;
+  padding: 0.3rem;
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-hi);
+  box-shadow: 0 5px 0 var(--ink);
+  list-style: none;
+}
+
+.places li button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.places li button:hover {
+  background: var(--butter);
+}
+
+.card {
+  position: absolute;
+  z-index: 3;
+  top: 4.6rem;
+  /* Off to the side: the place is in the middle. */
+  left: clamp(0.8rem, 2vw, 1.4rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100% - 1.6rem);
+  padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper-hi);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.card h2 {
+  font-family: var(--font-syne), sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.card p {
+  font-size: 0.86rem;
+}
+
+.back {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* A pointer finds the places by hovering; touch gets their names. */
+@media (hover: hover) and (min-width: 768px) {
+  .places {
+    display: none;
+  }
+}
+
+/* ── Looking: put it all away, or move the camera ──────────────────────── */
+
+.camera {
+  position: relative;
+  display: grid;
+}
+
+.camera summary {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.28rem;
+  min-width: 3.2rem;
+  height: 100%;
+  color: var(--paper-hi);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  list-style: none;
+}
+
+.camera summary::-webkit-details-marker {
+  display: none;
+}
+
+.camera summary:hover i {
+  background: var(--sky, #a9c8ff);
+}
+
+.camera[open] summary i {
+  translate: 0 3px;
+  background: var(--butter);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Opens upwards: the keys sit at the foot of the screen. */
+.menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 1rem);
+  display: grid;
+  gap: 0.2rem;
+  width: max-content;
+  padding: 0.35rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-hi);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.keys .menu button {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem 0 0.6rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+.keys .menu button:hover {
+  background: var(--butter);
+}
+
+/* Only the header and the way back are left. */
+.hero[data-bare='true']
+  :is(.obi, .hours, .pause, .camera, .places, .spot, .card) {
+  display: none;
+}
+
+.hero[data-bare='true'] .sill {
+  align-items: flex-end;
+}
+
+.hero[data-bare='true'] .keys {
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+:global(body):has(.hero[data-bare='true'])
+  :global(nav[aria-label='Page chapters']) {
+  display: none;
 }
 
 /* ── Clouds ─────────────────────────────────────────────────────────────── */
@@ -320,9 +548,14 @@
 
 .cloud {
   position: absolute;
-  height: auto;
-  overflow: visible;
+  display: block;
   will-change: transform;
+}
+
+.cloud canvas {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .drift {
@@ -334,21 +567,6 @@
   to {
     transform: translate(calc(var(--side) * 1.1vw), -0.7vh);
   }
-}
-
-/* The band on the middle cloud, in the drawing's own units. */
-.cloudCode {
-  font:
-    500 11px var(--font-geist-mono),
-    monospace;
-}
-
-.cloudWord {
-  font:
-    400 40px 'Dela Obi',
-    'Hiragino Sans',
-    'Noto Sans JP',
-    sans-serif;
 }
 
 /* The lift: far clouds leave slowly, near ones quickly, all of them up. The
@@ -581,6 +799,25 @@
   .sill {
     align-items: stretch;
     gap: 0.7rem;
+  }
+
+  .keys {
+    gap: 0.2rem;
+    padding-inline: 0.35rem;
+  }
+
+  .hours {
+    gap: 0.15rem;
+  }
+
+  .keys button,
+  .camera summary {
+    min-width: 2.5rem;
+    font-size: 0.68rem;
+  }
+
+  .keys i {
+    width: 2.35rem;
   }
 
   .obi {

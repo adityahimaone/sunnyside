@@ -148,6 +148,14 @@ none is in the model**.
 | Departures board | Cobalt frame, butter header, and per row the obi of its sleeve from `obi/theme.ts`                               |
 | Clouds           | The middle one wears `A-00 街`                                                                                   |
 
+### Looking around
+
+> Built 24 December 2026. See [`plan.md`, section 17](./plan.md#17-the-city-you-can-look-around).
+
+Eight places show an outline when pointed at and fly the camera in when pressed;
+the view turns 24° each way; each local train has its own enamel; the clouds become soft painted
+ones and lose their obi.
+
 ## Side A Obi — the landing page below the hero
 
 > **Status:** approved direction, 24 December 2026, and built on the landing page. The order and what is left are in [`plan.md`](./plan.md).

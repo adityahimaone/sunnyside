@@ -182,6 +182,7 @@ export function SiteHeader({
             open && styles.islandOpen,
             scrolled && styles.islandScrolled,
           )}
+          style={{ '--links': NAV.length } as React.CSSProperties}
           data-surface={resolvedSurface}
           data-glass-tone={glassTone}
           data-open={open ? 'true' : 'false'}

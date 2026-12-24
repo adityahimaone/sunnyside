@@ -175,7 +175,7 @@ function bogie(k: ModelKit, x: number) {
 export function commuter(head: boolean) {
   const k = new ModelKit()
   const top = 4.1
-  body(k, 18.4, head ? 1.3 : 0, train(TOWN.cobalt, false), top)
+  body(k, 18.4, head ? 1.3 : 0, train('#ffffff', false), top)
   // Underframe, equipment and wheels close the gap to the rails.
   k.crate(16.4, 0.5, 2.5, paint(TOWN.slate, 0.7), -0.3, 0.45, 0)
   k.crate(4.6, 0.55, 2.7, DARK, 0, 0.2, 0)

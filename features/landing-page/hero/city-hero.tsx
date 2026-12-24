@@ -1,18 +1,34 @@
 'use client'
 
-import { ArrowUpRight, Moon, Pause, Play, Sun, Sunset } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Moon,
+  Pause,
+  Play,
+  Sun,
+  Sunset,
+  ChevronDown,
+  ChevronUp,
+  Eye,
+  EyeOff,
+  Minus,
+  Plus,
+  Video,
+} from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { WORK_PROJECTS } from '@/data/projects'
 
 import { DeparturesBoard } from '../city/departures-board'
-import type { City } from '../city/model/city-view'
+import type { City, SpotMark } from '../city/model/city-view'
+import type { SpotId } from '../city/model/spots'
 import { Pattern } from '../obi/parts'
 import { Clouds, type CloudState } from './clouds'
 import { goTo } from './go-to'
 import styles from './hero.module.css'
 import { SLEEVE_ZERO } from './sleeve-zero'
+import { Spots } from './spots'
 
 const SESSION_KEY = 'sunnyside-city-opened'
 /** Seconds the clouds take to lift: the film once a session, then a short cut. */
@@ -51,6 +67,17 @@ export function CityHero({ systems }: { systems: number }) {
   const [hour, setHour] = useState<number | null>(null)
   const hourNow = useRef<number | null>(null)
 
+  const [marks, setMarks] = useState<SpotMark[] | null>(null)
+  const [spot, setSpot] = useState<SpotId | null>(null)
+
+  /** Everything but the header, put away to look at the town. */
+  const [bare, setBare] = useState(false)
+
+  const visit = (next: SpotId | null) => {
+    city.current?.visit(next)
+    setSpot(next)
+  }
+
   useEffect(() => {
     const el = section.current
     const view = host.current
@@ -85,6 +112,10 @@ export function CityHero({ systems }: { systems: number }) {
       const p = -box.top / Math.max(1, box.height - window.innerHeight * 2)
       const ride = Math.max(0, Math.min(1, (p - 0.03) / RIDE))
       city.current?.setRide(ride)
+      if (ride > 0.02) {
+        setSpot(null)
+        setBare(false)
+      }
       const beat = ride > 0.985 ? 'wall' : 'city'
       if (el.dataset.beat !== beat) el.dataset.beat = beat
     }
@@ -148,6 +179,7 @@ export function CityHero({ systems }: { systems: number }) {
               later(open, hurry ? 40 : 180)
             },
             lost: () => setMode('poster'),
+            spots: setMarks,
             board: ({ x, y, width }) => {
               el.style.setProperty('--board-x', `${x.toFixed(1)}px`)
               el.style.setProperty('--board-y', `${y.toFixed(1)}px`)
@@ -182,6 +214,8 @@ export function CityHero({ systems }: { systems: number }) {
         tall = portrait()
         city.current?.dispose()
         city.current = null
+        setSpot(null)
+        setMarks(null)
         void mount()
       }, 350)
     }
@@ -247,12 +281,16 @@ export function CityHero({ systems }: { systems: number }) {
       className={styles.hero}
       data-beat="city"
       data-mode={mode}
+      data-bare={bare}
       aria-labelledby="hero-title"
     >
       <div className={styles.pin}>
         <div className={styles.scene}>
           {mode === 'poster' ? <span className={styles.still} /> : null}
           <div ref={host} className={styles.view} aria-hidden="true" />
+          {mode === 'live' ? (
+            <Spots marks={marks} spot={spot} onVisit={visit} />
+          ) : null}
           {clouds === 'gone' ? null : <Clouds state={clouds} lift={lift} />}
 
           <div className={styles.sill}>
@@ -316,6 +354,55 @@ export function CityHero({ systems }: { systems: number }) {
                   <i>{paused ? <Play aria-hidden /> : <Pause aria-hidden />}</i>
                   <span aria-hidden="true">{paused ? 'Play' : 'Pause'}</span>
                 </button>
+                <button
+                  type="button"
+                  className={styles.hide}
+                  disabled={mode !== 'live'}
+                  aria-pressed={bare}
+                  onClick={() => setBare(!bare)}
+                >
+                  <i>{bare ? <Eye aria-hidden /> : <EyeOff aria-hidden />}</i>
+                  <span>{bare ? 'Show' : 'Hide'}</span>
+                </button>
+                <details
+                  className={styles.camera}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Escape') return
+                    event.currentTarget.open = false
+                    event.currentTarget.querySelector('summary')?.focus()
+                  }}
+                >
+                  <summary>
+                    <i>
+                      <Video aria-hidden />
+                    </i>
+                    <span>Camera</span>
+                  </summary>
+                  <div className={styles.menu} role="group" aria-label="Camera">
+                    {(
+                      [
+                        ['Zoom in', Plus, () => city.current?.zoom(1)],
+                        ['Zoom out', Minus, () => city.current?.zoom(-1)],
+                        ['Tilt up', ChevronUp, () => city.current?.tilt(1)],
+                        [
+                          'Tilt down',
+                          ChevronDown,
+                          () => city.current?.tilt(-1),
+                        ],
+                      ] as const
+                    ).map(([name, Icon, press]) => (
+                      <button
+                        key={name}
+                        type="button"
+                        disabled={mode !== 'live'}
+                        onClick={press}
+                      >
+                        <Icon aria-hidden />
+                        {name}
+                      </button>
+                    ))}
+                  </div>
+                </details>
               </div>
             )}
           </div>

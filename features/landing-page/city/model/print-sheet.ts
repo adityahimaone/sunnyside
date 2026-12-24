@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-import { STOPS } from '../../journey/stops'
+import { HIDDEN, STOPS } from '../../journey/stops'
 
 /**
  * Everything printed in the model, on one sheet: signs, posters, road-side
@@ -227,7 +227,7 @@ export function printCorner(
     c.textAlign = 'right'
     c.font = `800 50px ${f.display}`
     c.fillText('Hinata Station', w - 44, 68)
-    const stops = STOPS.slice(1)
+    const stops = STOPS.slice(1).filter((s) => !HIDDEN.includes(s.id))
     const row = (h - 128) / stops.length
     stops.forEach((stop, i) => {
       const y = 128 + row * (i + 0.5)
